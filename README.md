@@ -9,6 +9,11 @@ A macOS menu bar app that loops background sounds. Think of the built-in Backgro
 but with your own audio: a rain video from YouTube, an MP3 from your Downloads folder, or the
 built-in white, pink and brown noise.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Support/demo-dark.gif">
+  <img src="Support/demo.gif" alt="Picking a rain sound in the Seseragi popover, filling the focus checklist with seseragi todo in a terminal, starting the timer, and ticking an item off from the shell" width="880">
+</picture>
+
 *Seseragi* (せせらぎ) is Japanese for the murmur of a stream: the kind of sound you'd hear while
 forest bathing, and the kind this app is for. It was called SoundFocus until 0.3; upgrading with
 `scripts/build-app.sh --install` replaces the old app and brings your sounds, checklist and
@@ -101,6 +106,7 @@ scripts/build-app.sh --install   # build, copy to /Applications and launch
 scripts/build-app.sh             # only build build/Seseragi.app
 swift run                        # run straight from the package
 swift test                       # tests (plays audio at zero volume)
+scripts/make-demo-gif.sh         # re-render Support/demo.gif (add "dark" for demo-dark.gif)
 ```
 
 The build script signs with your Apple Development certificate when you have one (pick another
@@ -132,6 +138,9 @@ Cookies stay on your Mac; yt-dlp only sends them to the site you're downloading 
   - `SoundStore`: the library and cache on disk.
 - `Sources/Seseragi`: the SwiftUI `MenuBarExtra` app.
 - `Support/Logo`: the logo and icon as SVG. `scripts/make-icon.sh` turns `icon.svg` into the app icon.
+- `Support/demo.gif`: rendered, not recorded. A debug build's hidden `demo` mode draws the real
+  popover offscreen with made-up sounds and a scratch checklist (`DemoRecorder.swift`), so it never
+  touches your library and needs no screen recording permission. Needs ffmpeg.
 
 ## Please note
 

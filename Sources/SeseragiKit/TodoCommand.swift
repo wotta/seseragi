@@ -42,7 +42,7 @@ public struct TodoCommand {
     }
 
     let store: FocusTaskStore
-    var standardOutput: (String) -> Void = { print($0) }
+    public var standardOutput: (String) -> Void = { print($0) }
     var standardError: (String) -> Void = { FileHandle.standardError.write(Data(($0 + "\n").utf8)) }
     /// Tells a running Seseragi to reload the list.
     var notifyApp: () -> Void = {

@@ -22,6 +22,10 @@ enum Launcher {
             exit(TodoCommand.main(Array(arguments.dropFirst())))
         case "skill":
             exit(SkillCommand.main(Array(arguments.dropFirst())))
+        #if DEBUG
+        case "demo":
+            DemoRecorder.main(Array(arguments.dropFirst()))
+        #endif
         case "help", "--help", "-h":
             print(usage)
             exit(0)
@@ -68,7 +72,7 @@ struct SeseragiApp: App {
 }
 
 /// Its own view, so the timer's once-a-second tick redraws only this.
-private struct MenuBarLabel: View {
+struct MenuBarLabel: View {
     let model: AppModel
     let focus: FocusModel
 
