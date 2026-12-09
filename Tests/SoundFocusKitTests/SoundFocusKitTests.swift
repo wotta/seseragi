@@ -414,3 +414,234 @@ struct LoopPlayerTests {
         #expect(player.state == .idle)
     }
 }
+
+// MARK: - Pomodoro
+
+struct PomodoroTests {
+    private let start = Date(timeIntervalSince1970: 1_700_000_000)
+    private let settings: PomodoroSettings = {
+        var settings = PomodoroSettings()
+        settings.focusMinutes = 25
+        settings.shortBreakMinutes = 5
+        settings.longBreakMinutes = 15
+        settings.sessionsPerRound = 2
+        return settings
+    }()
+
+    @Test func focusRunsIntoABreakThenWaitsForYou() {
+        var pomodoro = Pomodoro()
+        pomodoro.startFocus(at: start, settings: settings)
+        #expect(pomodoro.advance(to: start + 24 * 60, settings: settings).isEmpty)
+        #expect(pomodoro.remaining(at: start + 24 * 60) == 60)
+
+        let focusEnd = start + 25 * 60
+        #expect(pomodoro.advance(to: focusEnd + 1, settings: settings) == [.breakStarted(.shortBreak, at: focusEnd)])
+        #expect(pomodoro.state == .running(.shortBreak, until: focusEnd + 5 * 60))
+
+        #expect(pomodoro.advance(to: focusEnd + 5 * 60, settings: settings) == [.breakEnded(at: focusEnd + 5 * 60)])
+        #expect(pomodoro.state == .breakOver)
+        #expect(pomodoro.advance(to: focusEnd + 3_600, settings: settings).isEmpty, "focus doesn't restart on its own")
+    }
+
+    @Test func theLastSessionOfARoundEarnsTheLongBreak() {
+        var pomodoro = Pomodoro()
+        var now = start
+        pomodoro.startFocus(at: now, settings: settings)
+        now += 25 * 60
+        #expect(pomodoro.advance(to: now, settings: settings) == [.breakStarted(.shortBreak, at: now)])
+
+        pomodoro.startFocus(at: now, settings: settings) // Cuts the short break.
+        now += 25 * 60
+        #expect(pomodoro.advance(to: now, settings: settings) == [.breakStarted(.longBreak, at: now)])
+        #expect(pomodoro.completedSessions == 2)
+
+        pomodoro.startFocus(at: now + 60, settings: settings)
+        #expect(pomodoro.completedSessions == 0, "a new round")
+    }
+
+    @Test func sleepingThroughABreakCatchesUpInOneGo() {
+        var pomodoro = Pomodoro()
+        pomodoro.startFocus(at: start, settings: settings)
+        let events = pomodoro.advance(to: start + 3 * 3_600, settings: settings)
+        #expect(events == [.breakStarted(.shortBreak, at: start + 25 * 60), .breakEnded(at: start + 30 * 60)])
+        #expect(pomodoro.state == .breakOver)
+    }
+
+    @Test func pausingKeepsTheTimeLeft() {
+        var pomodoro = Pomodoro()
+        pomodoro.startFocus(at: start, settings: settings)
+        pomodoro.pause(at: start + 10 * 60)
+        #expect(pomodoro.advance(to: start + 7_200, settings: settings).isEmpty)
+        #expect(pomodoro.remaining(at: start + 7_200) == 900)
+
+        pomodoro.resume(at: start + 7_200)
+        #expect(pomodoro.state == .running(.focus, until: start + 7_200 + 15 * 60))
+    }
+
+    @Test func doneEarlyStartsTheBreakRightAway() {
+        var pomodoro = Pomodoro()
+        pomodoro.startFocus(at: start, settings: settings)
+        let events = pomodoro.skipToBreak(at: start + 600, settings: settings)
+        #expect(events == [.breakStarted(.shortBreak, at: start + 600)])
+        #expect(pomodoro.state == .running(.shortBreak, until: start + 600 + 5 * 60))
+        #expect(pomodoro.skipToBreak(at: start + 700, settings: settings).isEmpty, "only focus can be skipped")
+    }
+
+    @Test func roundTripsThroughJSON() throws {
+        var pomodoro = Pomodoro()
+        pomodoro.startFocus(at: start, settings: settings)
+        _ = pomodoro.advance(to: start + 25 * 60, settings: settings)
+        pomodoro.pause(at: start + 26 * 60)
+        let decoded = try JSONDecoder().decode(Pomodoro.self, from: JSONEncoder().encode(pomodoro))
+        #expect(decoded == pomodoro)
+    }
+
+    @Test func screenLockFunctionResolves() {
+        // Only looks the function up; calling it would lock the screen. False means the pmset fallback is in use.
+        #expect(ScreenLock.locksDirectly)
+    }
+}
+
+// MARK: - Checklist
+
+struct FocusTaskStoreTests {
+    @Test func concurrentUpdatesDontLoseEdits() throws {
+        let store = FocusTaskStore(url: try temporaryDirectory().appending(path: "focus-tasks.json"))
+        DispatchQueue.concurrentPerform(iterations: 40) { index in
+            try? store.update { $0.append(FocusTask(title: "Item \(index)")) }
+        }
+        #expect(try store.load().count == 40)
+    }
+}
+
+struct TodoCommandTests {
+    private final class Capture {
+        var out: [String] = []
+        var err: [String] = []
+        var notifications = 0
+    }
+
+    private func makeStore(_ titles: [(String, Bool)] = []) throws -> FocusTaskStore {
+        let store = FocusTaskStore(url: try temporaryDirectory().appending(path: "focus-tasks.json"))
+        try store.update { $0 = titles.map { FocusTask(title: $0.0, isDone: $0.1) } }
+        return store
+    }
+
+    private func run(_ arguments: [String], _ store: FocusTaskStore) -> (status: Int32, capture: Capture) {
+        let capture = Capture()
+        var command = TodoCommand(store: store)
+        command.standardOutput = { capture.out.append($0) }
+        command.standardError = { capture.err.append($0) }
+        command.notifyApp = { capture.notifications += 1 }
+        return (command.run(arguments), capture)
+    }
+
+    @Test func addListAndCheckOff() throws {
+        let store = try makeStore()
+        #expect(run(["add", "Write the release notes", "Review the pull request"], store).status == 0)
+
+        let done = run(["done", "2"], store)
+        #expect(done.status == 0)
+        #expect(done.capture.out == ["Checked off: Review the pull request"])
+        #expect(done.capture.notifications == 1, "the running app is told to reload")
+
+        let list = run([], store)
+        #expect(list.capture.out == ["1. [ ] Write the release notes", "2. [x] Review the pull request"])
+        #expect(list.capture.notifications == 0)
+    }
+
+    @Test func matchesTextAndPrefersTheItemItWouldChange() throws {
+        let store = try makeStore([("Release notes", true), ("Tag the release", false)])
+        #expect(run(["done", "RELEASE"], store).capture.out == ["Checked off: Tag the release"])
+        #expect(run(["done", "release notes"], store).capture.out == ["Already done: Release notes"])
+        #expect(run(["undo", "tag"], store).capture.out == ["Unchecked: Tag the release"])
+    }
+
+    @Test func anAmbiguousOrUnknownItemChangesNothing() throws {
+        let store = try makeStore([("Email Anna", false), ("Email Bob", false)])
+        let ambiguous = run(["done", "1", "email"], store)
+        #expect(ambiguous.status == 1)
+        #expect(ambiguous.capture.err.first?.contains("fits 2 items") == true)
+        #expect(ambiguous.capture.notifications == 0)
+        #expect(try store.load().allSatisfy { !$0.isDone }, "item 1 stays open too")
+
+        #expect(run(["done", "7"], store).status == 1)
+        #expect(run(["done", "dentist"], store).status == 1)
+    }
+
+    @Test func removingSeveralUsesTheNumbersFromBefore() throws {
+        let store = try makeStore([("A", false), ("B", false), ("C", false), ("D", false)])
+        #expect(run(["remove", "1", "3"], store).status == 0)
+        #expect(try store.load().map(\.title) == ["B", "D"])
+    }
+
+    @Test func listsJSONForTools() throws {
+        let store = try makeStore([("Ship it", true)])
+        let output = run(["list", "--json"], store).capture.out.joined()
+        let items = try JSONDecoder().decode([TodoCommand.ListedItem].self, from: Data(output.utf8))
+        #expect(items.map(\.number) == [1])
+        #expect(items.map(\.title) == ["Ship it"])
+        #expect(items.map(\.done) == [true])
+    }
+
+    @Test func usageErrorsExitWithTwo() throws {
+        let store = try makeStore()
+        for arguments in [["frobnicate"], ["done"], ["add", "  "], ["list", "--yaml"]] {
+            #expect(run(arguments, store).status == 2, "\(arguments)")
+        }
+    }
+}
+
+// MARK: - Claude Code skill
+
+struct SkillCommandTests {
+    @Test func installsUpdatesAndUninstalls() throws {
+        let source = try temporaryDirectory().appending(path: "SKILL.md")
+        try Data("---\nname: soundfocus\n---\n".utf8).write(to: source)
+        let destination = try temporaryDirectory().appending(path: "skills/soundfocus", directoryHint: .isDirectory)
+        var output: [String] = []
+        var command = SkillCommand(source: source, destination: destination)
+        command.standardOutput = { output.append($0) }
+        command.standardError = { _ in }
+
+        #expect(command.run(["install"]) == 0)
+        #expect(output.first?.hasPrefix("Installed") == true)
+        #expect(try Data(contentsOf: destination.appending(path: "SKILL.md")) == Data(contentsOf: source))
+        #expect(command.run(["install"]) == 0)
+        #expect(output.contains { $0.hasPrefix("Updated") })
+
+        #expect(command.run(["uninstall"]) == 0)
+        #expect(!FileManager.default.fileExists(atPath: destination.path(percentEncoded: false)))
+    }
+
+    @Test func failsClearlyWithoutTheBundledSkill() throws {
+        var errors: [String] = []
+        var command = SkillCommand(source: nil, destination: try temporaryDirectory())
+        command.standardError = { errors.append($0) }
+        #expect(command.run(["install"]) == 1)
+        #expect(errors.first?.contains("SKILL.md") == true)
+        #expect(command.run(["frobnicate"]) == 2)
+    }
+
+    @Test func followsClaudeConfigDir() {
+        let custom = SkillCommand.defaultDestination(environment: ["CLAUDE_CONFIG_DIR": "/tmp/claude-config"])
+        #expect(custom.path(percentEncoded: false) == "/tmp/claude-config/skills/soundfocus/")
+        let standard = SkillCommand.defaultDestination(environment: [:])
+        #expect(standard.path(percentEncoded: false).hasSuffix("/.claude/skills/soundfocus/"))
+    }
+
+    @Test func theRepositorySkillIsValid() throws {
+        let url = try #require(SkillCommand.bundledSkill())
+        let text = try String(contentsOf: url, encoding: .utf8)
+        let frontMatter = try #require(text.split(separator: "---", maxSplits: 2).first)
+        let fields = Dictionary(uniqueKeysWithValues: frontMatter.split(separator: "\n").compactMap { line -> (String, String)? in
+            guard let colon = line.firstIndex(of: ":") else { return nil }
+            return (String(line[..<colon]), line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces))
+        })
+        #expect(text.hasPrefix("---\n"))
+        #expect(fields["name"] == "soundfocus")
+        let description = try #require(fields["description"])
+        #expect(!description.isEmpty && description.count <= 1_024)
+        #expect(fields["allowed-tools"] == "Bash(soundfocus todo:*)")
+    }
+}

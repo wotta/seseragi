@@ -61,6 +61,7 @@ final class AppModel {
     @ObservationIgnored private var importTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var lastProgressRedraw: [UUID: Date] = [:]
     @ObservationIgnored private var sleepTask: Task<Void, Never>?
+    @ObservationIgnored private var pausedForBreak = false
 
     init() {
         let store = (try? SoundStore.standard()) ?? SoundStore(root: URL.temporaryDirectory.appending(path: "SoundFocus"))
@@ -134,6 +135,22 @@ final class AppModel {
             if let sound = currentSound ?? sounds.first {
                 play(sound)
             }
+        }
+    }
+
+    /// Pomodoro breaks pause the loop. Only a sound the break interrupted comes back afterwards.
+    func pauseForBreak() {
+        guard isPlaying else { return }
+        pausedForBreak = true
+        Task { await player.pause() }
+    }
+
+    func endBreak(resumingPlayback: Bool) {
+        guard pausedForBreak else { return }
+        pausedForBreak = false
+        // Skip it when you played or stopped something by hand during the break.
+        if resumingPlayback, player.state == .paused {
+            togglePlayback()
         }
     }
 

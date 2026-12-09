@@ -16,8 +16,61 @@ built-in white, pink and brown noise.
   files (10-hour rain videos) stream from disk with the next pass already queued.
 - **Download progress** for every import ("45% of 106 MB · 2 min left"), and a download arrow in
   the menu bar while something is importing.
+- **Focus timer.** A pomodoro timer with a checklist, under the **Focus** tab. See below.
 - Fades on play and pause, a sleep timer, follows output device changes (AirPods and the like),
   open at login.
+
+## Focus timer
+
+1. Add what you'll work on to the checklist. Focus can't start with an empty list.
+2. Start Focus. The remaining time shows next to the menu bar icon. Add items or tick them off
+   (click the row) while the timer runs.
+3. When focus ends, a chime plays, the looping sound pauses, and the break starts. The 4th session
+   of a round earns a long break. Done early? ⏭ starts the break now.
+4. When the break ends, the timer waits for you. Open SoundFocus and press **Resume Focus**: ticked-off
+   items are cleared, and the rest carry over, along with the sound the break paused.
+
+Under ⚙ you can change the lengths, the chime, whether breaks pause the sound, and **Lock at break**:
+a 5 or 10 second countdown when a break starts, then the screen locks. A floating panel shows the
+countdown with **Don't Lock** and **Lock Now**.
+
+The timer and checklist are saved as you go, so they survive the lock screen, sleep, and quitting.
+If the Mac slept through the end of a phase, the timer catches up quietly: no chime and no lock
+the moment you open the lid.
+
+### The checklist from the command line
+
+`soundfocus todo` reads and edits the checklist, so scripts and agents (Claude Code, for one) can
+tick items off without opening the popover. A running SoundFocus shows the change right away.
+
+```sh
+soundfocus todo                        # 1. [ ] Write the release notes …
+soundfocus todo add "Review the PR"    # one item per argument
+soundfocus todo done 2                 # by number…
+soundfocus todo done release           # …or by any part of the text that fits one item
+soundfocus todo undo 2
+soundfocus todo remove 3
+soundfocus todo list --json            # for tools
+```
+
+`scripts/build-app.sh --install` links `soundfocus` into `~/.local/bin` when that folder exists.
+Otherwise run `/Applications/SoundFocus.app/Contents/MacOS/SoundFocus todo`. The list lives in
+`~/Library/Application Support/SoundFocus/focus-tasks.json`.
+
+### Claude Code skill
+
+[`skills/soundfocus/SKILL.md`](skills/soundfocus/SKILL.md) teaches Claude Code to use
+`soundfocus todo`: list before changing anything, check items off only when their work is done,
+and say what changed. While the skill is active, those commands run without permission prompts.
+
+```sh
+soundfocus skill install     # into ~/.claude/skills/soundfocus ($CLAUDE_CONFIG_DIR is respected)
+soundfocus skill uninstall
+soundfocus skill             # print it
+```
+
+The app carries its own copy, so this works without the repository. `build-app.sh --install`
+updates an installed skill to match the new build.
 
 ## Requirements
 

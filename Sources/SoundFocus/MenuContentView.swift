@@ -3,16 +3,30 @@ import SwiftUI
 
 struct MenuContentView: View {
     @Environment(AppModel.self) private var model
+    @Environment(FocusModel.self) private var focus
 
     var body: some View {
+        @Bindable var focus = focus
         VStack(spacing: 0) {
             NowPlayingView()
                 .padding(14)
+            Picker("Show", selection: $focus.pane) {
+                Text("Sounds").tag(FocusModel.Pane.sounds)
+                Text("Focus").tag(FocusModel.Pane.focus)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding([.horizontal, .bottom], 12)
             Divider()
-            LibraryView()
-            Divider()
-            AddSoundView()
-                .padding(12)
+            switch focus.pane {
+            case .sounds:
+                LibraryView()
+                Divider()
+                AddSoundView()
+                    .padding(12)
+            case .focus:
+                FocusView()
+            }
             if !model.linksWaitingForYTDLP.isEmpty {
                 YTDLPPrompt()
                     .padding([.horizontal, .bottom], 12)
@@ -57,6 +71,7 @@ private struct NowPlayingView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(model.sounds.isEmpty)
+                .pointingHandOnHover(!model.sounds.isEmpty)
                 .help(model.isPlaying ? "Pause" : "Play")
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -129,6 +144,7 @@ private struct SleepTimerMenu: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
+        .pointingHandOnHover()
         .help("Sleep timer")
     }
 }
@@ -236,6 +252,7 @@ private struct SoundRow: View {
                 .menuIndicator(.hidden)
                 .fixedSize()
                 .foregroundStyle(.secondary)
+                .pointingHandOnHover()
             }
         }
         .padding(.horizontal, 8)
@@ -246,6 +263,7 @@ private struct SoundRow: View {
             if !isRenaming { model.select(sound) }
         }
         .onHover { isHovering = $0 }
+        .pointingHandOnHover(!isRenaming)
         .contextMenu { SoundActions(sound: sound) }
         .help(sound.title)
         .accessibilityElement(children: .contain)
@@ -316,7 +334,7 @@ private struct ImportRow: View {
             } label: {
                 Image(systemName: "xmark.circle.fill")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.hoverIcon)
             .foregroundStyle(.tertiary)
             .help("Cancel")
         }
@@ -360,7 +378,8 @@ private struct AddSoundView: View {
             Button(action: model.submitLink) {
                 Image(systemName: "arrow.down.circle")
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(.hoverIcon)
+            .foregroundStyle(Color.accentColor)
             .disabled(model.linkText.trimmingCharacters(in: .whitespaces).isEmpty)
             .help("Download and cache this link")
             Menu {
@@ -394,6 +413,7 @@ private struct AddSoundView: View {
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
             .fixedSize()
+            .pointingHandOnHover()
             .help("Add files or built-in noise")
         }
     }
@@ -533,7 +553,7 @@ private struct ErrorBanner: View {
             } label: {
                 Image(systemName: "xmark")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.hoverIcon)
             .foregroundStyle(.secondary)
         }
         .padding(10)
@@ -561,6 +581,7 @@ private struct FooterView: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(.secondary)
+            .pointingHandOnHover()
             .help("Show the sound cache in Finder")
             Button("Quit") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q")
