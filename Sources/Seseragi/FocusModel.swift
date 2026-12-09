@@ -46,7 +46,9 @@ final class FocusModel {
     /// Which half of the popover shows. Breaks switch it to the timer, so that's what you find when you're back.
     var pane: Pane
     /// Moves on once a second while a phase runs. The countdowns read the time through this.
-    private(set) var now = Date.now
+    private(set) var now = FocusModel.currentTime()
+    /// Where the timer reads the time. Only the demo recorder swaps it, to run the timer on frame time.
+    static var currentTime: () -> Date = { .now }
 
     @ObservationIgnored private let sounds: AppModel
     @ObservationIgnored private let taskStore: FocusTaskStore
@@ -169,7 +171,7 @@ final class FocusModel {
         guard canStartFocus else { return }
         editTasks { $0.removeAll(where: \.isDone) }
         cancelLock()
-        pomodoro.startFocus(at: .now, settings: settings)
+        pomodoro.startFocus(at: Self.currentTime(), settings: settings)
         savePomodoro()
         sounds.endBreak(resumingPlayback: true)
         startTicking()
@@ -178,10 +180,10 @@ final class FocusModel {
     func togglePause() {
         switch pomodoro.state {
         case .running:
-            pomodoro.pause(at: .now)
+            pomodoro.pause(at: Self.currentTime())
             ticker?.cancel()
         case .paused:
-            pomodoro.resume(at: .now)
+            pomodoro.resume(at: Self.currentTime())
             startTicking()
         case .idle, .breakOver:
             return
@@ -191,7 +193,7 @@ final class FocusModel {
 
     /// Done early: take the break now.
     func skipToBreak() {
-        now = .now
+        now = Self.currentTime()
         let events = pomodoro.skipToBreak(at: now, settings: settings)
         savePomodoro()
         handle(events)
@@ -273,7 +275,7 @@ final class FocusModel {
 
     /// Catches the round up with the clock. Returns when to tick next, or nil when nothing counts down.
     private func tick() -> TimeInterval? {
-        now = .now
+        now = Self.currentTime()
         let events = pomodoro.advance(to: now, settings: settings)
         if !events.isEmpty {
             savePomodoro()

@@ -8,8 +8,12 @@ public struct SoundStore: Sendable {
         self.root = root
     }
 
-    /// `~/Library/Application Support/Seseragi`
+    /// `~/Library/Application Support/Seseragi`, or `$SESERAGI_DATA_DIR` when set (the demo
+    /// recorder uses that, so it never touches your own library or checklist).
     public static func standard() throws -> SoundStore {
+        if let override = ProcessInfo.processInfo.environment["SESERAGI_DATA_DIR"], !override.isEmpty {
+            return SoundStore(root: URL(filePath: override, directoryHint: .isDirectory))
+        }
         let base = try FileManager.default.url(
             for: .applicationSupportDirectory,
             in: .userDomainMask,
