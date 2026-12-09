@@ -71,7 +71,7 @@ $link.Save()
 
 # Keep an installed Claude Code skill in step with this build.
 $skill = Join-Path ($(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' })) 'skills\seseragi\SKILL.md'
-if (Test-Path $skill) { & (Join-Path $bin 'seseragi.exe') skill install | Out-Null }
+if (Test-Path $skill) { & (Join-Path $target 'SeseragiCli.exe') skill install | Out-Null }
 
 Write-Host "Installed Seseragi in $target"
 Write-Host "Open a new terminal to use: seseragi todo"

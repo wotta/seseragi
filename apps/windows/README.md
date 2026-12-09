@@ -23,21 +23,21 @@ the minutes left while the timer runs; pause bars while it's paused. Hover it fo
 
 ## Install
 
-Needs Windows 10 or 11 and the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
-(`winget install Microsoft.DotNet.DesktopRuntime.8`), unless you build it self-contained.
+Download `Seseragi-Setup-<version>.exe` from the [releases](https://github.com/wotta/seseragi/releases)
+and run it. It installs for you only, so it needs no admin rights: into
+`%LOCALAPPDATA%\Programs\Seseragi`, with a Start menu shortcut and an entry under Settings › Apps to
+uninstall it. It brings its own .NET, so there's nothing else to install. Run a newer setup to update;
+it closes a running Seseragi first. Uninstalling keeps your sounds and checklist in `%APPDATA%\Seseragi`.
 
-From a build folder (see below), run:
+The setup isn't code-signed, so Windows SmartScreen warns before it starts: choose **More info › Run anyway**.
 
-```powershell
-.\install.ps1              # into %LOCALAPPDATA%\Programs\Seseragi, with a Start menu shortcut
-.\install.ps1 -Uninstall   # removes the app; keeps your sounds and checklist
-```
-
-Run `install.ps1` again to update. It closes a running Seseragi first.
+There's also a portable zip on each release. Unzip it and run `Seseragi.exe`, or run `install.ps1` in it
+for the same install without the setup program.
 
 ## The checklist from the command line
 
-`install.ps1` puts the `seseragi` command on your PATH (open a new terminal afterwards):
+The setup (or `install.ps1`) puts the `seseragi` command on your PATH, for cmd, PowerShell and Git Bash.
+Open a new terminal afterwards:
 
 ```powershell
 seseragi todo                        # 1. [ ] Write the release notes …
@@ -70,17 +70,32 @@ export a `cookies.txt` with a browser extension and choose it with **Use cookies
 Needs the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
-scripts\build.ps1 -Install             # build into dist\Seseragi and install it
-scripts\build.ps1 -SelfContained       # bundle the .NET runtime
+scripts\build.ps1 -Install             # build into dist\Seseragi and install it (needs the .NET 8 Desktop Runtime)
+scripts\build.ps1 -Installer           # the setup program, dist\Seseragi-Setup-<version>.exe (winget install NSIS.NSIS)
 dotnet test                            # the engine's tests
 ```
 
-From Linux or WSL (it cross-compiles; WSL can install straight onto the Windows side):
+From Linux or WSL it cross-compiles, and WSL can install straight onto the Windows side:
 
 ```sh
 scripts/build.sh --install
-scripts/build.sh --zip                 # dist/Seseragi-windows-x64.zip
+scripts/build.sh --installer --zip     # the setup program and the portable zip (apt install nsis)
 ```
+
+### Releases
+
+[Jenkins](../../Jenkinsfile) tests and builds every push in Docker (`ci/Dockerfile`: the .NET SDK and
+NSIS), and keeps the setup program and zip with each build. Pushing a version tag publishes them on
+GitHub:
+
+```sh
+git tag v0.3.0 && git push origin v0.3.0
+```
+
+The tag's build creates the release (with generated notes) if there isn't one yet and attaches
+`Seseragi-Setup-0.3.0.exe` and `Seseragi-0.3.0-windows-x64.zip` (`ci/publish-release.sh`). It needs the
+Jenkins credential `github-seseragi-releases`: a secret text with a GitHub token that has Contents: read
+and write on this repository.
 
 A Debug build has two developer modes. Point `SESERAGI_DATA_DIR` at a scratch folder so they never
 touch your own library: `Seseragi.exe --render <folder>` draws the popup offscreen to PNGs, and
@@ -94,7 +109,10 @@ output at zero volume) and writes the results.
   and `seseragi skill`. A close port of the Mac app's `SeseragiKit`.
 - `src/Seseragi`: the WPF tray app. `Audio/` loops on WASAPI through
   [NAudio](https://github.com/naudio/NAudio), with Media Foundation decoding.
-- `src/Seseragi.Cli`: the `seseragi` command.
+- `src/Seseragi.Cli`: the `seseragi` command, `SeseragiCli.exe` next to the app (so a bundled .NET is
+  shared, and it doesn't clash with `Seseragi.exe`: Windows names ignore case), with small `seseragi.cmd`
+  and `seseragi` launchers in `bin\`, which goes on PATH.
+- `installer/Seseragi.nsi`: the setup program (NSIS, per user).
 - `tests/Seseragi.Core.Tests`: xUnit tests for the engine.
 
 The app draws its own icons from the logo's geometry (`IconRenderer.cs`, after

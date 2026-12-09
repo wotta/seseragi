@@ -42,4 +42,4 @@ changed, and stderr lists the candidates with their numbers. 2 means a usage err
 The command can't start, pause or skip the timer. That stays in the app.
 
 If `seseragi` isn't on the PATH, use `/Applications/Seseragi.app/Contents/MacOS/Seseragi todo …` on a Mac,
-or `%LOCALAPPDATA%\Programs\Seseragi\bin\seseragi.exe todo …` on Windows.
+or `%LOCALAPPDATA%\Programs\Seseragi\SeseragiCli.exe todo …` on Windows.
