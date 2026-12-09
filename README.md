@@ -1,13 +1,18 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Support/Logo/logo-dark.svg">
-  <img src="Support/Logo/logo.svg" alt="SoundFocus" width="400">
+  <img src="Support/Logo/logo.svg" alt="Seseragi" width="400">
 </picture>
 
-# SoundFocus
+# Seseragi
 
 A macOS menu bar app that loops background sounds. Think of the built-in Background Sounds,
 but with your own audio: a rain video from YouTube, an MP3 from your Downloads folder, or the
 built-in white, pink and brown noise.
+
+*Seseragi* (せせらぎ) is Japanese for the murmur of a stream: the kind of sound you'd hear while
+forest bathing, and the kind this app is for. It was called SoundFocus until 0.3; upgrading with
+`scripts/build-app.sh --install` replaces the old app and brings your sounds, checklist and
+settings along. The old `soundfocus` command keeps working if you had it.
 
 ## Features
 
@@ -15,7 +20,7 @@ built-in white, pink and brown noise.
   else [yt-dlp](https://github.com/yt-dlp/yt-dlp) understands: SoundCloud, Vimeo, …), or paste a
   direct link to an audio file.
 - **Cached once, instant after.** Everything is stored in
-  `~/Library/Application Support/SoundFocus`, so playback starts right away and works offline.
+  `~/Library/Application Support/Seseragi`, so playback starts right away and works offline.
 - **Seamless loops.** Clips up to 2 minutes are decoded into memory and looped sample-accurately,
   with the end crossfaded into the start, so clips that weren't cut to loop don't click. Longer
   files (10-hour rain videos) stream from disk with the next pass already queued.
@@ -33,9 +38,9 @@ built-in white, pink and brown noise.
    (click the row) while the timer runs.
 3. When focus ends, a chime plays, the looping sound pauses, and the break starts. The 4th session
    of a round earns a long break. Done early? ⏭ starts the break now.
-4. When the break ends, the timer waits for you. Open SoundFocus and press **Resume Focus**: ticked-off
+4. When the break ends, the timer waits for you. Open Seseragi and press **Resume Focus**: ticked-off
    items are cleared, and the rest carry over, along with the sound the break paused. It picks up
-   where it stopped, even if you switched headphones or quit SoundFocus in between.
+   where it stopped, even if you switched headphones or quit Seseragi in between.
 
 Under ⚙ you can change the lengths, the chime, whether breaks pause the sound, and **Lock at break**:
 a 5 or 10 second countdown when a break starts, then the screen locks. A floating panel shows the
@@ -47,33 +52,33 @@ the moment you open the lid.
 
 ### The checklist from the command line
 
-`soundfocus todo` reads and edits the checklist, so scripts and agents (Claude Code, for one) can
-tick items off without opening the popover. A running SoundFocus shows the change right away.
+`seseragi todo` reads and edits the checklist, so scripts and agents (Claude Code, for one) can
+tick items off without opening the popover. A running Seseragi shows the change right away.
 
 ```sh
-soundfocus todo                        # 1. [ ] Write the release notes …
-soundfocus todo add "Review the PR"    # one item per argument
-soundfocus todo done 2                 # by number…
-soundfocus todo done release           # …or by any part of the text that fits one item
-soundfocus todo undo 2
-soundfocus todo remove 3
-soundfocus todo list --json            # for tools
+seseragi todo                        # 1. [ ] Write the release notes …
+seseragi todo add "Review the PR"    # one item per argument
+seseragi todo done 2                 # by number…
+seseragi todo done release           # …or by any part of the text that fits one item
+seseragi todo undo 2
+seseragi todo remove 3
+seseragi todo list --json            # for tools
 ```
 
-`scripts/build-app.sh --install` links `soundfocus` into `~/.local/bin` when that folder exists.
-Otherwise run `/Applications/SoundFocus.app/Contents/MacOS/SoundFocus todo`. The list lives in
-`~/Library/Application Support/SoundFocus/focus-tasks.json`.
+`scripts/build-app.sh --install` links `seseragi` into `~/.local/bin` when that folder exists.
+Otherwise run `/Applications/Seseragi.app/Contents/MacOS/Seseragi todo`. The list lives in
+`~/Library/Application Support/Seseragi/focus-tasks.json`.
 
 ### Claude Code skill
 
-[`skills/soundfocus/SKILL.md`](skills/soundfocus/SKILL.md) teaches Claude Code to use
-`soundfocus todo`: list before changing anything, check items off only when their work is done,
+[`skills/seseragi/SKILL.md`](skills/seseragi/SKILL.md) teaches Claude Code to use
+`seseragi todo`: list before changing anything, check items off only when their work is done,
 and say what changed. While the skill is active, those commands run without permission prompts.
 
 ```sh
-soundfocus skill install     # into ~/.claude/skills/soundfocus ($CLAUDE_CONFIG_DIR is respected)
-soundfocus skill uninstall
-soundfocus skill             # print it
+seseragi skill install     # into ~/.claude/skills/seseragi ($CLAUDE_CONFIG_DIR is respected)
+seseragi skill uninstall
+seseragi skill             # print it
 ```
 
 The app carries its own copy, so this works without the repository. `build-app.sh --install`
@@ -83,7 +88,7 @@ updates an installed skill to match the new build.
 
 - macOS 14 or later. Building needs Xcode 26 or later (Swift 6.2).
 - **yt-dlp** for video links. A Homebrew install (`brew install yt-dlp`) is used when present;
-  otherwise SoundFocus offers to download the standalone build from yt-dlp's GitHub releases into
+  otherwise Seseragi offers to download the standalone build from yt-dlp's GitHub releases into
   its own folder, and updates that copy when a download fails.
 - **ffmpeg** (optional, `brew install ffmpeg`) converts formats macOS can't play, such as
   WebM/Opus. Without it, only natively supported formats work.
@@ -93,48 +98,48 @@ updates an installed skill to match the new build.
 
 ```sh
 scripts/build-app.sh --install   # build, copy to /Applications and launch
-scripts/build-app.sh             # only build build/SoundFocus.app
+scripts/build-app.sh             # only build build/Seseragi.app
 swift run                        # run straight from the package
 swift test                       # tests (plays audio at zero volume)
 ```
 
 The build script signs with your Apple Development certificate when you have one (pick another
 with `SIGN_IDENTITY`), so macOS keeps permissions such as Full Disk Access across rebuilds.
-Without one it signs ad hoc. Only one copy of SoundFocus runs at a time; a `swift run` build
+Without one it signs ad hoc. Only one copy of Seseragi runs at a time; a `swift run` build
 keeps its own settings and runs with your terminal's permissions.
 
 ## "Sign in to confirm you're not a bot"
 
-YouTube refuses anonymous downloads from some networks. SoundFocus then asks which browser's
+YouTube refuses anonymous downloads from some networks. Seseragi then asks which browser's
 YouTube login to use. Change it later under **+ › YouTube Sign-In**.
 
 - **Firefox** works without any extra permission.
 - **Chrome, Brave, Edge and other Chromium browsers**: macOS asks once for the browser's
   "Safe Storage" keychain item. Choose Always Allow.
-- **Safari** needs Full Disk Access for SoundFocus (System Settings › Privacy & Security).
+- **Safari** needs Full Disk Access for Seseragi (System Settings › Privacy & Security).
 - **Browsers yt-dlp can't read (Dia, Arc, …)**: export a `cookies.txt` with a browser extension
-  and choose it with "Use cookies.txt…". SoundFocus keeps its own private copy, so you can
+  and choose it with "Use cookies.txt…". Seseragi keeps its own private copy, so you can
   delete the export.
 
 Cookies stay on your Mac; yt-dlp only sends them to the site you're downloading from.
 
 ## How it's built
 
-- `Sources/SoundFocusKit`: the engine, with tests.
+- `Sources/SeseragiKit`: the engine, with tests.
   - `LoopPlayer`: gapless looping on `AVAudioEngine`, fades, device changes.
   - `LoopBuffer`: in-memory loops with a crossfaded seam.
   - `Importer`, `YTDLP`, `ExternalTools`: getting audio into the cache.
   - `SoundStore`: the library and cache on disk.
-- `Sources/SoundFocus`: the SwiftUI `MenuBarExtra` app.
+- `Sources/Seseragi`: the SwiftUI `MenuBarExtra` app.
 - `Support/Logo`: the logo and icon as SVG. `scripts/make-icon.sh` turns `icon.svg` into the app icon.
 
 ## Please note
 
-Downloading from YouTube can go against YouTube's Terms of Service. SoundFocus is meant for
+Downloading from YouTube can go against YouTube's Terms of Service. Seseragi is meant for
 personal use: respect the people whose recordings you loop.
 
 ## License
 
-[MIT](LICENSE). SoundFocus doesn't include yt-dlp or ffmpeg; it runs the copies on your Mac.
+[MIT](LICENSE). Seseragi doesn't include yt-dlp or ffmpeg; it runs the copies on your Mac.
 Those have their own licenses (yt-dlp: Unlicense, its standalone macOS build GPLv3+;
 Homebrew's ffmpeg: GPLv3+).

@@ -79,7 +79,7 @@ public enum YTDLP {
     }
 
     /// Failures the user can fix themselves get their own error; everything else is yt-dlp's message.
-    public static func failure(_ stderr: [String], status: Int32) -> SoundFocusError {
+    public static func failure(_ stderr: [String], status: Int32) -> SeseragiError {
         let summary = errorSummary(stderr, status: status)
         if summary.localizedCaseInsensitiveContains("sign in to confirm") {
             return .signInRequired

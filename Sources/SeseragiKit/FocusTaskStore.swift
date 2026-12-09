@@ -22,11 +22,11 @@ extension Array where Element == FocusTask {
     }
 }
 
-/// The focus checklist on disk, shared by the app and `soundfocus todo`. Every change is a
+/// The focus checklist on disk, shared by the app and `seseragi todo`. Every change is a
 /// read-modify-write under a lock, so neither one overwrites the other's edits.
 public struct FocusTaskStore: Sendable {
-    /// Posted (between processes) after `soundfocus todo` changes the list, so the app reloads it.
-    public static let didChangeNotification = Notification.Name("app.soundfocus.focusTasksChanged")
+    /// Posted (between processes) after `seseragi todo` changes the list, so the app reloads it.
+    public static let didChangeNotification = Notification.Name("app.seseragi.focusTasksChanged")
 
     public let url: URL
 

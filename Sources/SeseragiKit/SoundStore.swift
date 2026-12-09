@@ -8,7 +8,7 @@ public struct SoundStore: Sendable {
         self.root = root
     }
 
-    /// `~/Library/Application Support/SoundFocus`
+    /// `~/Library/Application Support/Seseragi`
     public static func standard() throws -> SoundStore {
         let base = try FileManager.default.url(
             for: .applicationSupportDirectory,
@@ -16,7 +16,21 @@ public struct SoundStore: Sendable {
             appropriateFor: nil,
             create: true
         )
-        return SoundStore(root: base.appending(path: "SoundFocus", directoryHint: .isDirectory))
+        let root = base.appending(path: "Seseragi", directoryHint: .isDirectory)
+        adoptLegacyFolder(base.appending(path: legacyFolderName, directoryHint: .isDirectory), as: root)
+        return SoundStore(root: root)
+    }
+
+    /// The app was called SoundFocus before 0.3.
+    static let legacyFolderName = "SoundFocus"
+
+    /// Moves the folder from before the rename into place, once: only while the new one doesn't
+    /// exist yet, so nothing is ever overwritten.
+    static func adoptLegacyFolder(_ legacy: URL, as root: URL) {
+        let manager = FileManager.default
+        guard !manager.fileExists(atPath: root.path(percentEncoded: false)),
+              manager.fileExists(atPath: legacy.path(percentEncoded: false)) else { return }
+        try? manager.moveItem(at: legacy, to: root)
     }
 
     public var soundsDirectory: URL { root.appending(path: "Sounds", directoryHint: .isDirectory) }

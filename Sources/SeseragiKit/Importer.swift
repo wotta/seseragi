@@ -68,7 +68,7 @@ public struct Importer: Sendable {
         let (download, response) = try await URLSession.shared.download(from: url, delegate: delegate)
         defer { try? FileManager.default.removeItem(at: download) }
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw SoundFocusError.httpStatus(http.statusCode)
+            throw SeseragiError.httpStatus(http.statusCode)
         }
 
         let suggested = response.suggestedFilename.map { URL(filePath: $0).pathExtension } ?? ""
@@ -146,7 +146,7 @@ public struct Importer: Sendable {
                 let updated = update.status == 0 && !(update.stdout + update.stderr).contains { $0.contains("up to date") }
                 if updated { continue }
             }
-            throw output.status == 0 ? SoundFocusError.nothingDownloaded : failure
+            throw output.status == 0 ? SeseragiError.nothingDownloaded : failure
         }
     }
 
@@ -167,7 +167,7 @@ public struct Importer: Sendable {
         }
         guard let ffmpeg = tools.ffmpeg() else {
             try? FileManager.default.removeItem(at: file)
-            throw SoundFocusError.unsupportedFormat(file.pathExtension)
+            throw SeseragiError.unsupportedFormat(file.pathExtension)
         }
         onUpdate(.converting)
 
@@ -182,7 +182,7 @@ public struct Importer: Sendable {
 
         guard result.status == 0, let duration = Self.playableDuration(of: converted) else {
             try? FileManager.default.removeItem(at: converted)
-            throw SoundFocusError.toolFailed(result.stderr.last ?? "ffmpeg couldn't convert this file.")
+            throw SeseragiError.toolFailed(result.stderr.last ?? "ffmpeg couldn't convert this file.")
         }
         return (converted, duration)
     }

@@ -1,4 +1,4 @@
-import SoundFocusKit
+import SeseragiKit
 import SwiftUI
 
 struct MenuContentView: View {
@@ -426,7 +426,7 @@ private struct YTDLPPrompt: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Video links need yt-dlp", systemImage: "arrow.down.app")
                 .font(.subheadline.weight(.semibold))
-            Text("SoundFocus can download the open-source yt-dlp tool from GitHub to grab the audio. Use Homebrew? Run `brew install yt-dlp` instead.")
+            Text("Seseragi can download the open-source yt-dlp tool from GitHub to grab the audio. Use Homebrew? Run `brew install yt-dlp` instead.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -518,7 +518,7 @@ private struct SignInPrompt: View {
     private var explanation: String {
         switch model.cookieProblem {
         case .needsFullDiskAccess:
-            return "macOS only shares Safari's cookies with apps that have Full Disk Access. Switch SoundFocus on in that list (choose Quit & Reopen if asked), then press Retry. Or pick another browser."
+            return "macOS only shares Safari's cookies with apps that have Full Disk Access. Switch Seseragi on in that list (choose Quit & Reopen if asked), then press Retry. Or pick another browser."
         case .unreadable(let detail):
             return "Couldn't read cookies from \(model.cookieSource?.title ?? "the browser"): \(detail)"
         case nil:
@@ -527,7 +527,7 @@ private struct SignInPrompt: View {
         if let source = model.cookieSource {
             return "Still blocked using \(source.title). Check that you're signed in to YouTube there, or try another browser."
         }
-        var text = "SoundFocus can borrow your YouTube login from a browser you're signed in to. The cookies stay on this Mac and only go to YouTube."
+        var text = "Seseragi can borrow your YouTube login from a browser you're signed in to. The cookies stay on this Mac and only go to YouTube."
         if let unsupported = model.unsupportedDefaultBrowser {
             text += " \(unsupported) can't share them directly: use another browser, or export a cookies.txt from \(unsupported)."
         }

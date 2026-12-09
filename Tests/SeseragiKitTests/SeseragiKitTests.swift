@@ -1,12 +1,12 @@
 import AVFoundation
 import Foundation
 import Testing
-@testable import SoundFocusKit
+@testable import SeseragiKit
 
 // MARK: - Helpers
 
 private func temporaryDirectory() throws -> URL {
-    let url = URL.temporaryDirectory.appending(path: "SoundFocusTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+    let url = URL.temporaryDirectory.appending(path: "SeseragiTests-\(UUID().uuidString)", directoryHint: .isDirectory)
     try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
     return url
 }
@@ -312,7 +312,7 @@ struct ImporterTests {
         let source = try temporaryDirectory().appending(path: "notes.ogg")
         try Data("definitely not audio".utf8).write(to: source)
 
-        await #expect(throws: SoundFocusError.unsupportedFormat("ogg")) {
+        await #expect(throws: SeseragiError.unsupportedFormat("ogg")) {
             try await importer.importFile(at: source, id: UUID())
         }
         let leftovers = try FileManager.default.contentsOfDirectory(atPath: importer.store.soundsDirectory.path(percentEncoded: false))
@@ -632,8 +632,8 @@ struct TodoCommandTests {
 struct SkillCommandTests {
     @Test func installsUpdatesAndUninstalls() throws {
         let source = try temporaryDirectory().appending(path: "SKILL.md")
-        try Data("---\nname: soundfocus\n---\n".utf8).write(to: source)
-        let destination = try temporaryDirectory().appending(path: "skills/soundfocus", directoryHint: .isDirectory)
+        try Data("---\nname: seseragi\n---\n".utf8).write(to: source)
+        let destination = try temporaryDirectory().appending(path: "skills/seseragi", directoryHint: .isDirectory)
         var output: [String] = []
         var command = SkillCommand(source: source, destination: destination)
         command.standardOutput = { output.append($0) }
@@ -660,9 +660,9 @@ struct SkillCommandTests {
 
     @Test func followsClaudeConfigDir() {
         let custom = SkillCommand.defaultDestination(environment: ["CLAUDE_CONFIG_DIR": "/tmp/claude-config"])
-        #expect(custom.path(percentEncoded: false) == "/tmp/claude-config/skills/soundfocus/")
+        #expect(custom.path(percentEncoded: false) == "/tmp/claude-config/skills/seseragi/")
         let standard = SkillCommand.defaultDestination(environment: [:])
-        #expect(standard.path(percentEncoded: false).hasSuffix("/.claude/skills/soundfocus/"))
+        #expect(standard.path(percentEncoded: false).hasSuffix("/.claude/skills/seseragi/"))
     }
 
     @Test func theRepositorySkillIsValid() throws {
@@ -674,10 +674,10 @@ struct SkillCommandTests {
             return (String(line[..<colon]), line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces))
         })
         #expect(text.hasPrefix("---\n"))
-        #expect(fields["name"] == "soundfocus")
+        #expect(fields["name"] == "seseragi")
         let description = try #require(fields["description"])
         #expect(!description.isEmpty && description.count <= 1_024)
-        #expect(fields["allowed-tools"] == "Bash(soundfocus todo:*)")
+        #expect(fields["allowed-tools"] == "Bash(seseragi todo:*)")
     }
 }
 
@@ -706,6 +706,34 @@ struct ChecklistOrderTests {
         var tasks = list("A", "B")
         tasks.moveTask(id: UUID(), to: 0)
         #expect(tasks.map(\.title) == ["A", "B"])
+    }
+}
+
+struct LegacyFolderTests {
+    @Test func movesTheOldFolderIntoPlace() throws {
+        let base = try temporaryDirectory()
+        let legacy = base.appending(path: "SoundFocus", directoryHint: .isDirectory)
+        let root = base.appending(path: "Seseragi", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: legacy, withIntermediateDirectories: true)
+        try Data("[]".utf8).write(to: legacy.appending(path: "library.json"))
+
+        SoundStore.adoptLegacyFolder(legacy, as: root)
+        #expect(SoundStore(root: root).hasLibrary)
+        #expect(!FileManager.default.fileExists(atPath: legacy.path(percentEncoded: false)))
+    }
+
+    @Test func neverReplacesAnExistingFolder() throws {
+        let base = try temporaryDirectory()
+        let legacy = base.appending(path: "SoundFocus", directoryHint: .isDirectory)
+        let root = base.appending(path: "Seseragi", directoryHint: .isDirectory)
+        for folder in [legacy, root] {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        }
+        try Data("old".utf8).write(to: legacy.appending(path: "library.json"))
+
+        SoundStore.adoptLegacyFolder(legacy, as: root)
+        #expect(!SoundStore(root: root).hasLibrary)
+        #expect(SoundStore(root: legacy).hasLibrary)
     }
 }
 

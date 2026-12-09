@@ -15,7 +15,7 @@ public enum LoopBuffer {
         guard let buffer = AVAudioPCMBuffer(
             pcmFormat: file.processingFormat,
             frameCapacity: AVAudioFrameCount(clamping: file.length)
-        ) else { throw SoundFocusError.cannotDecode }
+        ) else { throw SeseragiError.cannotDecode }
         try file.read(into: buffer)
 
         let duration = Double(buffer.frameLength) / buffer.format.sampleRate

@@ -16,7 +16,7 @@ public enum NoiseGenerator {
         let frames = AVAudioFrameCount(duration * sampleRate)
         guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 2),
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
-              let channels = buffer.floatChannelData else { throw SoundFocusError.cannotDecode }
+              let channels = buffer.floatChannelData else { throw SeseragiError.cannotDecode }
         buffer.frameLength = frames
 
         var random = SplitMix64(seed: .random(in: .min ... .max))

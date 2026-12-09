@@ -1,7 +1,7 @@
 import AppKit
 import Observation
 import ServiceManagement
-import SoundFocusKit
+import SeseragiKit
 import UniformTypeIdentifiers
 
 @MainActor
@@ -77,11 +77,11 @@ final class AppModel {
     }
 
     init() {
-        let store = (try? SoundStore.standard()) ?? SoundStore(root: URL.temporaryDirectory.appending(path: "SoundFocus"))
+        let store = (try? SoundStore.standard()) ?? SoundStore(root: URL.temporaryDirectory.appending(path: "Seseragi"))
         self.store = store
         try? store.prepare()
         guard InstanceLock.acquire(at: store.lockURL) else {
-            FileHandle.standardError.write(Data("SoundFocus is already running. Quit the other copy first.\n".utf8))
+            FileHandle.standardError.write(Data("Seseragi is already running. Quit the other copy first.\n".utf8))
             exit(0)
         }
         tools = ExternalTools(managedDirectory: store.toolsDirectory)
@@ -165,7 +165,7 @@ final class AppModel {
         case .paused:
             togglePlayback()
         case .idle:
-            // SoundFocus was quit during the break: start the sound again where it was.
+            // Seseragi was quit during the break: start the sound again where it was.
             if let sound = sounds.first(where: { $0.id == pause.soundID }) {
                 play(sound, from: pause.position)
             }
@@ -428,7 +428,7 @@ final class AppModel {
         let status = SMAppService.mainApp.status
         launchesAtLogin = status == .enabled
         if status == .requiresApproval {
-            errorMessage = "Allow SoundFocus under System Settings › General › Login Items."
+            errorMessage = "Allow Seseragi under System Settings › General › Login Items."
             SMAppService.openSystemSettingsLoginItems()
         }
     }
@@ -471,9 +471,9 @@ final class AppModel {
                 let latestTitle = jobs.first { $0.id == id }?.title ?? title
                 if Task.isCancelled || error is CancellationError {
                     // Cancelled by the user: nothing to report.
-                } else if let source, error as? SoundFocusError == .signInRequired {
+                } else if let source, error as? SeseragiError == .signInRequired {
                     needsSignIn(source)
-                } else if let source, case .cookiesUnreadable(let detail)? = error as? SoundFocusError {
+                } else if let source, case .cookiesUnreadable(let detail)? = error as? SeseragiError {
                     // Keep the link in the sign-in prompt, where the user can fix this and retry.
                     cookieProblem = detail.contains("Cookies.binarycookies") ? .needsFullDiskAccess : .unreadable(detail)
                     needsSignIn(source)

@@ -1,9 +1,9 @@
 import Foundation
 
-/// `soundfocus skill …`: installs the Claude Code skill that teaches Claude to use `soundfocus todo`.
+/// `seseragi skill …`: installs the Claude Code skill that teaches Claude to use `seseragi todo`.
 public struct SkillCommand {
     public static let usage = """
-        Usage: soundfocus skill [command]
+        Usage: seseragi skill [command]
 
         The Claude Code skill that lets Claude read and tick off your focus checklist.
 
@@ -13,10 +13,10 @@ public struct SkillCommand {
           uninstall   Remove it.
           path        Print where it's installed.
 
-        Installs into ~/.claude/skills/soundfocus, or $CLAUDE_CONFIG_DIR/skills/soundfocus when that's set.
+        Installs into ~/.claude/skills/seseragi, or $CLAUDE_CONFIG_DIR/skills/seseragi when that's set.
         """
 
-    /// The SKILL.md that ships with SoundFocus.
+    /// The SKILL.md that ships with Seseragi.
     let source: URL?
     /// The skill's folder in Claude's configuration.
     let destination: URL
@@ -30,7 +30,7 @@ public struct SkillCommand {
         self.destination = destination
     }
 
-    /// `SoundFocus skill …`. Returns the exit status.
+    /// `Seseragi skill …`. Returns the exit status.
     public static func main(_ arguments: [String]) -> Int32 {
         SkillCommand(source: bundledSkill(), destination: defaultDestination()).run(arguments)
     }
@@ -38,11 +38,11 @@ public struct SkillCommand {
     static func defaultDestination(environment: [String: String] = ProcessInfo.processInfo.environment) -> URL {
         let configuration = environment["CLAUDE_CONFIG_DIR"].flatMap { $0.isEmpty ? nil : URL(filePath: $0, directoryHint: .isDirectory) }
             ?? FileManager.default.homeDirectoryForCurrentUser.appending(path: ".claude", directoryHint: .isDirectory)
-        return configuration.appending(path: "skills/soundfocus", directoryHint: .isDirectory)
+        return configuration.appending(path: "skills/seseragi", directoryHint: .isDirectory)
     }
 
-    /// In SoundFocus.app's Resources (build-app.sh puts it there), or in the source tree for `swift run`
-    /// builds. Symlinks are resolved first, so this also works through `~/.local/bin/soundfocus`.
+    /// In Seseragi.app's Resources (build-app.sh puts it there), or in the source tree for `swift run`
+    /// builds. Symlinks are resolved first, so this also works through `~/.local/bin/seseragi`.
     static func bundledSkill() -> URL? {
         var candidates: [URL] = []
         if let executable = Bundle.main.executableURL?.resolvingSymlinksInPath() {
@@ -50,7 +50,7 @@ public struct SkillCommand {
             candidates.append(contents.appending(path: "Resources/SKILL.md"))
         }
         let repository = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        candidates.append(repository.appending(path: "skills/soundfocus/SKILL.md"))
+        candidates.append(repository.appending(path: "skills/seseragi/SKILL.md"))
         return candidates.first { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) }
     }
 
@@ -89,13 +89,13 @@ public struct SkillCommand {
         let existed = FileManager.default.fileExists(atPath: installedFile.path(percentEncoded: false))
         try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
         try skill.write(to: installedFile, options: .atomic)
-        standardOutput("\(existed ? "Updated" : "Installed") the SoundFocus skill: \(installedFile.path(percentEncoded: false))")
+        standardOutput("\(existed ? "Updated" : "Installed") the Seseragi skill: \(installedFile.path(percentEncoded: false))")
         standardOutput("New Claude Code sessions can use it.")
     }
 
     private func uninstall() throws {
         guard FileManager.default.fileExists(atPath: installedFile.path(percentEncoded: false)) else {
-            standardOutput("The SoundFocus skill isn't installed.")
+            standardOutput("The Seseragi skill isn't installed.")
             return
         }
         try FileManager.default.removeItem(at: installedFile)
@@ -103,13 +103,13 @@ public struct SkillCommand {
         if (try? FileManager.default.contentsOfDirectory(atPath: destination.path(percentEncoded: false)))?.isEmpty == true {
             try FileManager.default.removeItem(at: destination)
         }
-        standardOutput("Removed the SoundFocus skill.")
+        standardOutput("Removed the Seseragi skill.")
     }
 
     private func requireSource() throws -> URL {
         guard let source else {
             throw CocoaError(.fileNoSuchFile, userInfo: [
-                NSLocalizedDescriptionKey: "Couldn't find the SKILL.md that comes with SoundFocus. Reinstall it with scripts/build-app.sh --install.",
+                NSLocalizedDescriptionKey: "Couldn't find the SKILL.md that comes with Seseragi. Reinstall it with scripts/build-app.sh --install.",
             ])
         }
         return source

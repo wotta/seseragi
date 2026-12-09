@@ -1,4 +1,4 @@
-import SoundFocusKit
+import SeseragiKit
 import SwiftUI
 
 /// The pomodoro timer above its checklist.

@@ -1,11 +1,11 @@
 import AppKit
 import Observation
-import SoundFocusKit
+import SeseragiKit
 import SwiftUI
 
 /// The pomodoro timer and its checklist. Both are saved on every change, so you can walk away
 /// (lock screen, sleep, quit) and resume with whatever you hadn't ticked off yet. The checklist
-/// lives in a file that `soundfocus todo` edits too; the app reloads it when told to.
+/// lives in a file that `seseragi todo` edits too; the app reloads it when told to.
 @MainActor
 @Observable
 final class FocusModel {
@@ -16,13 +16,13 @@ final class FocusModel {
     private enum DefaultsKey {
         static let pomodoro = "pomodoro"
         static let settings = "pomodoroSettings"
-        /// Where builds before `soundfocus todo` kept the checklist.
+        /// Where builds before `seseragi todo` kept the checklist.
         static let legacyTasks = "focusTasks"
     }
 
     private static let screenUnlocked = Notification.Name("com.apple.screenIsUnlocked")
 
-    /// A phase that ended longer ago than this ended while the Mac slept or SoundFocus wasn't
+    /// A phase that ended longer ago than this ended while the Mac slept or Seseragi wasn't
     /// running. Catch up quietly then: no chime, and certainly no lock right as you come back.
     private static let liveWindow: TimeInterval = 30
 
@@ -59,7 +59,7 @@ final class FocusModel {
     init(sounds: AppModel) {
         self.sounds = sounds
         let taskStore = (try? FocusTaskStore.standard())
-            ?? FocusTaskStore(url: URL.temporaryDirectory.appending(path: "SoundFocus/focus-tasks.json"))
+            ?? FocusTaskStore(url: URL.temporaryDirectory.appending(path: "Seseragi/focus-tasks.json"))
         let tasks = Self.loadTasks(from: taskStore)
         let pomodoro: Pomodoro = Self.load(DefaultsKey.pomodoro) ?? Pomodoro()
         self.taskStore = taskStore
@@ -131,7 +131,7 @@ final class FocusModel {
         editTasks { $0.moveTask(id: task.id, to: .max) }
     }
 
-    /// Every edit is made to the file, under its lock, so edits from `soundfocus todo` aren't lost.
+    /// Every edit is made to the file, under its lock, so edits from `seseragi todo` aren't lost.
     private func editTasks(_ change: (inout [FocusTask]) -> Void) {
         do {
             tasks = try taskStore.update { tasks in
@@ -316,8 +316,8 @@ final class FocusModel {
     }
 }
 
-/// Listens for a notification posted by another process: `soundfocus todo`, or the system's
-/// screen unlock. Delivered immediately, so it also arrives while SoundFocus is in the background.
+/// Listens for a notification posted by another process: `seseragi todo`, or the system's
+/// screen unlock. Delivered immediately, so it also arrives while Seseragi is in the background.
 @MainActor
 private final class DistributedObserver: NSObject {
     private let action: () -> Void

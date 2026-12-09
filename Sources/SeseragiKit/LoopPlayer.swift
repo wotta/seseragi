@@ -174,7 +174,7 @@ public final class LoopPlayer {
         }
         let file = try AVAudioFile(forReading: url)
         let duration = Double(file.length) / file.processingFormat.sampleRate
-        guard duration > 0 else { throw SoundFocusError.cannotDecode }
+        guard duration > 0 else { throw SeseragiError.cannotDecode }
 
         if duration <= LoopBuffer.maximumDuration {
             let buffer = try await LoopBuffer.load(from: url)

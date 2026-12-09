@@ -9,7 +9,7 @@ public struct Sound: Codable, Identifiable, Hashable, Sendable {
         case link
         /// Extracted from a video page (YouTube, SoundCloud, …) with yt-dlp.
         case video
-        /// Rendered by SoundFocus itself (white/pink/brown noise).
+        /// Rendered by Seseragi itself (white/pink/brown noise).
         case generated
     }
 
@@ -41,7 +41,7 @@ public struct Sound: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
-public enum SoundFocusError: LocalizedError, Equatable {
+public enum SeseragiError: LocalizedError, Equatable {
     case unsupportedFormat(String)
     case httpStatus(Int)
     case toolFailed(String)
@@ -55,7 +55,7 @@ public enum SoundFocusError: LocalizedError, Equatable {
         switch self {
         case .unsupportedFormat(let ext):
             let type = ext.isEmpty ? "This file type" : "A .\(ext) file"
-            return "\(type) can't be played. Install ffmpeg (brew install ffmpeg) so SoundFocus can convert it."
+            return "\(type) can't be played. Install ffmpeg (brew install ffmpeg) so Seseragi can convert it."
         case .httpStatus(let code):
             return "The server answered with HTTP \(code)."
         case .toolFailed(let message):

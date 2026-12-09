@@ -1,6 +1,6 @@
 import Foundation
 
-/// Finds the command-line helpers SoundFocus leans on (yt-dlp, ffmpeg, a JS runtime for yt-dlp)
+/// Finds the command-line helpers Seseragi leans on (yt-dlp, ffmpeg, a JS runtime for yt-dlp)
 /// and can install a private copy of yt-dlp when none is around.
 public struct ExternalTools: Sendable {
     public struct JavaScriptRuntime: Sendable, Equatable {
@@ -61,7 +61,7 @@ public struct ExternalTools: Sendable {
         let (download, response) = try await URLSession.shared.download(from: Self.ytdlpDownloadURL)
         defer { try? fileManager.removeItem(at: download) }
         if let http = response as? HTTPURLResponse, http.statusCode != 200 {
-            throw SoundFocusError.httpStatus(http.statusCode)
+            throw SeseragiError.httpStatus(http.statusCode)
         }
 
         let target = managedYTDLP
@@ -74,7 +74,7 @@ public struct ExternalTools: Sendable {
         let check = try await ProcessRunner.run(target, arguments: ["--version"], environment: environment)
         guard check.status == 0 else {
             try? fileManager.removeItem(at: target)
-            throw SoundFocusError.toolFailed("The downloaded yt-dlp doesn't run on this Mac.")
+            throw SeseragiError.toolFailed("The downloaded yt-dlp doesn't run on this Mac.")
         }
         return target
     }

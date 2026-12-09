@@ -59,7 +59,7 @@ public enum CookieBrowser: String, CaseIterable, Codable, Hashable, Identifiable
         case .firefox:
             nil
         case .safari:
-            "Safari's cookies need Full Disk Access for SoundFocus (System Settings › Privacy & Security)."
+            "Safari's cookies need Full Disk Access for Seseragi (System Settings › Privacy & Security)."
         case .chrome, .brave, .edge, .chromium, .opera, .vivaldi:
             "macOS will ask to share “\(keychainItem)” from your keychain. Choose Always Allow."
         }
@@ -70,7 +70,7 @@ public enum CookieBrowser: String, CaseIterable, Codable, Hashable, Identifiable
     }
 
     /// Safari keeps its cookies in its sandbox container, which macOS only opens to apps with
-    /// Full Disk Access (and yt-dlp runs under SoundFocus's permissions). Chromium browsers ask
+    /// Full Disk Access (and yt-dlp runs under Seseragi's permissions). Chromium browsers ask
     /// through the keychain instead, and Firefox just works, so they always report `.available`.
     public var access: Access {
         guard self == .safari else { return .available }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Makes sure only one SoundFocus process uses a store at a time. The bundled app and a
+/// Makes sure only one Seseragi process uses a store at a time. The bundled app and a
 /// `swift run` build share the same data folder, and two copies would overwrite each other's library.
 public enum InstanceLock {
     /// Takes an exclusive lock on `url` for the rest of the process's life.

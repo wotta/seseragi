@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <title>SoundFocus</title>
-  <!-- Sound in focus: a waveform inside a ring. macOS icon grid: an 824 pt squircle on a 1024 canvas. -->
+  <title>Seseragi</title>
+  <!-- Seseragi (せせらぎ): a small, murmuring stream. macOS icon grid: an 824 pt squircle on a 1024 canvas. -->
   <rect x="100" y="100" width="824" height="824" rx="185" fill="#403c3e"/>
-  <circle cx="512" cy="512" r="258" fill="none" stroke="#FAF1F7" stroke-width="38"/>
-  <g fill="#E11486">
-    <rect x="320" y="437" width="56" height="150" rx="28"/>
-    <rect x="402" y="372" width="56" height="280" rx="28"/>
-    <rect x="484" y="327" width="56" height="370" rx="28"/>
-    <rect x="566" y="392" width="56" height="240" rx="28"/>
-    <rect x="648" y="442" width="56" height="140" rx="28"/>
+  <!-- An open ring, like an ensō brush circle, with a small stream running through it. -->
+  <path d="M743.3 389.0A262 262 0 1 1 593.0 262.8" fill="none" stroke="#FAF1F7" stroke-width="36" stroke-linecap="round"/>
+  <g fill="none" stroke-width="40" stroke-linecap="round">
+    <path d="M356 418q52.0 -34 104 0t104 0t104 0" stroke="#E0F5FF"/>
+    <path d="M320 512q64.0 -40 128 0t128 0t128 0" stroke="#E11486"/>
+    <path d="M372 606q52.0 -34 104 0t104 0t104 0" stroke="#E0F5FF"/>
   </g>
 </svg>

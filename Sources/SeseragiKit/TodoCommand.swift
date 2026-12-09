@@ -1,11 +1,11 @@
 import Foundation
 
-/// `soundfocus todo …`: the focus checklist from the command line, for scripts and agents.
+/// `seseragi todo …`: the focus checklist from the command line, for scripts and agents.
 public struct TodoCommand {
     public static let usage = """
-        Usage: soundfocus todo [command] [arguments]
+        Usage: seseragi todo [command] [arguments]
 
-        Reads and edits the SoundFocus focus checklist. A running SoundFocus shows changes right away.
+        Reads and edits the Seseragi focus checklist. A running Seseragi shows changes right away.
 
         Commands:
           list [--json]     Show the checklist. This is the default.
@@ -25,7 +25,7 @@ public struct TodoCommand {
         let status: Int32
 
         static func usage(_ message: String) -> Failure {
-            Failure(message: "\(message)\nRun `soundfocus todo help` for usage.", status: 2)
+            Failure(message: "\(message)\nRun `seseragi todo help` for usage.", status: 2)
         }
 
         static func noMatch(_ message: String) -> Failure {
@@ -44,7 +44,7 @@ public struct TodoCommand {
     let store: FocusTaskStore
     var standardOutput: (String) -> Void = { print($0) }
     var standardError: (String) -> Void = { FileHandle.standardError.write(Data(($0 + "\n").utf8)) }
-    /// Tells a running SoundFocus to reload the list.
+    /// Tells a running Seseragi to reload the list.
     var notifyApp: () -> Void = {
         DistributedNotificationCenter.default().postNotificationName(
             FocusTaskStore.didChangeNotification, object: nil, userInfo: nil, deliverImmediately: true
@@ -55,12 +55,12 @@ public struct TodoCommand {
         self.store = store
     }
 
-    /// `SoundFocus todo …`. Returns the exit status.
+    /// `Seseragi todo …`. Returns the exit status.
     public static func main(_ arguments: [String]) -> Int32 {
         do {
             return TodoCommand(store: try FocusTaskStore.standard()).run(arguments)
         } catch {
-            FileHandle.standardError.write(Data("Couldn't find the SoundFocus folder: \(error.localizedDescription)\n".utf8))
+            FileHandle.standardError.write(Data("Couldn't find the Seseragi folder: \(error.localizedDescription)\n".utf8))
             return 1
         }
     }
@@ -110,7 +110,7 @@ public struct TodoCommand {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             standardOutput(String(decoding: try encoder.encode(items), as: UTF8.self))
         } else if tasks.isEmpty {
-            standardOutput("The checklist is empty. Add to it with: soundfocus todo add \"…\"")
+            standardOutput("The checklist is empty. Add to it with: seseragi todo add \"…\"")
         } else {
             for (index, task) in tasks.enumerated() {
                 standardOutput("\(index + 1). [\(task.isDone ? "x" : " ")] \(task.title)")

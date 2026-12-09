@@ -1,5 +1,5 @@
 import AppKit
-import SoundFocusKit
+import SeseragiKit
 import SwiftUI
 
 /// The command-line tools run and exit without touching the UI or the running app's single-instance
@@ -7,12 +7,12 @@ import SwiftUI
 @main
 enum Launcher {
     static let usage = """
-        Usage: soundfocus [todo | skill] …
+        Usage: seseragi [todo | skill] …
 
-        Without arguments, starts the SoundFocus menu bar app.
+        Without arguments, starts the Seseragi menu bar app.
 
-          soundfocus todo …    Read and edit the focus checklist. See: soundfocus todo help
-          soundfocus skill …   Install the Claude Code skill for it. See: soundfocus skill help
+          seseragi todo …    Read and edit the focus checklist. See: seseragi todo help
+          seseragi skill …   Install the Claude Code skill for it. See: seseragi skill help
         """
 
     @MainActor static func main() {
@@ -26,17 +26,18 @@ enum Launcher {
             print(usage)
             exit(0)
         default:
-            SoundFocusApp.main()
+            SeseragiApp.main()
         }
     }
 }
 
-struct SoundFocusApp: App {
+struct SeseragiApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model: AppModel
     @State private var focus: FocusModel
 
     init() {
+        Self.adoptLegacySettings()
         let model = AppModel()
         _model = State(initialValue: model)
         _focus = State(initialValue: FocusModel(sounds: model))
@@ -51,6 +52,18 @@ struct SoundFocusApp: App {
             MenuBarLabel(model: model, focus: focus)
         }
         .menuBarExtraStyle(.window)
+    }
+
+    /// Seseragi was called SoundFocus before 0.3, so its settings live under the old name. Copies
+    /// them over once, the first time the new name has no settings of its own.
+    private static func adoptLegacySettings() {
+        let defaults = UserDefaults.standard
+        // A `swift run` build has no bundle identifier; its settings go by the executable's name.
+        let current = Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName
+        let legacyDomain = Bundle.main.bundleIdentifier == nil ? "SoundFocus" : "app.soundfocus.SoundFocus"
+        guard defaults.persistentDomain(forName: current)?.isEmpty ?? true,
+              let legacy = defaults.persistentDomain(forName: legacyDomain), !legacy.isEmpty else { return }
+        defaults.setPersistentDomain(legacy, forName: current)
     }
 }
 
@@ -71,7 +84,7 @@ private struct MenuBarLabel: View {
                     .monospacedDigit()
             }
         }
-        .accessibilityLabel("SoundFocus")
+        .accessibilityLabel("Seseragi")
     }
 
     /// Replaces the logo while something needs showing: an import's download arrow first, then a

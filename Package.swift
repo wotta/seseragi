@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "SoundFocus",
+    name: "Seseragi",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "SoundFocus", targets: ["SoundFocus"]),
+        .executable(name: "Seseragi", targets: ["Seseragi"]),
     ],
     targets: [
-        .target(name: "SoundFocusKit"),
-        .executableTarget(name: "SoundFocus", dependencies: ["SoundFocusKit"]),
-        .testTarget(name: "SoundFocusKitTests", dependencies: ["SoundFocusKit"]),
+        .target(name: "SeseragiKit"),
+        .executableTarget(name: "Seseragi", dependencies: ["SeseragiKit"]),
+        .testTarget(name: "SeseragiKitTests", dependencies: ["SeseragiKit"]),
     ]
 )
