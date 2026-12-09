@@ -23,7 +23,8 @@ if (-not $Version) { $Version = ([xml](Get-Content (Join-Path $root 'Directory.B
 $contained = if ($SelfContained) { 'true' } else { 'false' }
 $common = @('-c', 'Release', '-r', 'win-x64', '--self-contained', $contained, "-p:Version=$Version", '--nologo')
 
-Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
+# All of dist, so a setup or zip from an earlier build is never mistaken for this one.
+Remove-Item $dist -Recurse -Force -ErrorAction SilentlyContinue
 # Both programs go in one folder, so a bundled runtime is shared rather than shipped twice.
 dotnet publish (Join-Path $root 'src\Seseragi') @common -o $out
 if ($LASTEXITCODE) { exit $LASTEXITCODE }

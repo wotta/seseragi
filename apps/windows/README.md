@@ -89,11 +89,14 @@ NSIS), and keeps the setup program and zip with each build. Pushing a version ta
 GitHub:
 
 ```sh
-git tag v0.3.0 && git push origin v0.3.0
+git tag v0.5.0 && git push origin v0.5.0
 ```
 
-The tag's build creates the release (with generated notes) if there isn't one yet and attaches
-`Seseragi-Setup-0.3.0.exe` and `Seseragi-0.3.0-windows-x64.zip` (`ci/publish-release.sh`). It needs the
+The tag's build attaches `Seseragi-Setup-0.4.0.exe` and `Seseragi-0.4.0-windows-x64.zip` to the
+release for that tag (`ci/publish-release.sh`). When there's no release yet, it creates one as a
+**draft** with generated notes: try the setup program, then publish the release on GitHub. Jenkins
+only discovers tags when the folder has the "Discover tags" behaviour, and builds them when you press
+Build Now on the tag. It needs the
 Jenkins credential `github-seseragi-releases`: a secret text with a GitHub token that has Contents: read
 and write on this repository.
 
