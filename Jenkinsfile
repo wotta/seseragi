@@ -15,9 +15,6 @@ pipeline {
     timeout(time: 30, unit: 'MINUTES')
   }
 
-  // .NET keeps named mutexes under the temp folder. /tmp in the build container is shared with the
-  // Jenkins container (--volumes-from), where it may belong to someone else, so every dotnet step sets
-  // TMPDIR to a folder in the job's own workspace.
   environment {
     CI = 'true'
     // The container runs as the Jenkins user, whose HOME is not writable; keep .NET's state elsewhere.
@@ -40,18 +37,7 @@ pipeline {
         stage('Tests') {
           steps {
             dir('apps/windows') {
-              sh '''
-                export TMPDIR="$WORKSPACE/.tmp" && mkdir -p "$TMPDIR"
-                # Temporary: find the call that makes dotnet's NuGet-Migrations mutex fail in this container.
-                strace -f -o "$TMPDIR/strace.txt" -e trace=%file,%desc,%ipc dotnet --version || true
-                echo "--- failed calls:"
-                grep -E '= -1 E' "$TMPDIR/strace.txt" | grep -vE 'ENOENT \(No such file' | tail -40 || true
-                echo "--- around the mutex:"
-                grep -n -iE 'NuGet-Migrations|\.dotnet/(shm|lockfiles)' "$TMPDIR/strace.txt" | tail -30 || true
-                echo "--- mounts:"
-                grep -E ' (/tmp|/var/jenkins_home|/dev/shm) ' /proc/self/mounts || true
-                dotnet test
-              '''
+              sh 'dotnet test'
             }
           }
         }
@@ -61,7 +47,6 @@ pipeline {
             dir('apps/windows') {
               // A tag's version is the tag (v0.3.0 → 0.3.0); anything else is a numbered dev build.
               sh '''
-                export TMPDIR="$WORKSPACE/.tmp" && mkdir -p "$TMPDIR"
                 if [ -n "${TAG_NAME:-}" ]; then
                   version="${TAG_NAME#v}"
                 else
