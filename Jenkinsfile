@@ -41,9 +41,16 @@ pipeline {
           steps {
             dir('apps/windows') {
               sh '''
-                echo "session $(cut -d' ' -f6 /proc/self/stat), process group $(cut -d' ' -f5 /proc/self/stat)"
                 export TMPDIR="$WORKSPACE/.tmp" && mkdir -p "$TMPDIR"
-                setsid -w sh -c 'echo "under setsid: session $(cut -d" " -f6 /proc/self/stat)"; exec dotnet test'
+                # Temporary: find the call that makes dotnet's NuGet-Migrations mutex fail in this container.
+                strace -f -o "$TMPDIR/strace.txt" -e trace=%file,%desc,%ipc dotnet --version || true
+                echo "--- failed calls:"
+                grep -E '= -1 E' "$TMPDIR/strace.txt" | grep -vE 'ENOENT \(No such file' | tail -40 || true
+                echo "--- around the mutex:"
+                grep -n -iE 'NuGet-Migrations|\.dotnet/(shm|lockfiles)' "$TMPDIR/strace.txt" | tail -30 || true
+                echo "--- mounts:"
+                grep -E ' (/tmp|/var/jenkins_home|/dev/shm) ' /proc/self/mounts || true
+                dotnet test
               '''
             }
           }
