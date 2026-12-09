@@ -48,6 +48,7 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "Comments" "${URL}"
 
 !include "MUI2.nsh"
+!include "Sections.nsh"
 
 !define MUI_ICON "../src/Seseragi/Assets/Seseragi.ico"
 !define MUI_UNICON "../src/Seseragi/Assets/Seseragi.ico"
@@ -125,6 +126,16 @@ SectionEnd
 Section /o "Start with Windows" SectionAutostart
   WriteRegStr HKCU "${RUN_KEY}" "${RUN_VALUE}" '"$INSTDIR\${EXE}"'
 SectionEnd
+
+; An update keeps "Start with Windows" as it was: the option starts ticked when it's on now, whether
+; an earlier setup or the app's own checkbox turned it on. Also for silent installs (/S).
+Function .onInit
+  ReadRegStr $0 HKCU "${RUN_KEY}" "${RUN_VALUE}"
+  ; A label, not a relative jump: SelectSection expands to several instructions.
+  StrCmp $0 "" autostartDone
+    !insertmacro SelectSection ${SectionAutostart}
+  autostartDone:
+FunctionEnd
 
 ; Leaves %APPDATA%\Seseragi (the sounds, the checklist and the settings) alone, so a reinstall picks
 ; them up again.
