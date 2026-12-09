@@ -29,7 +29,8 @@ built-in white, pink and brown noise.
 3. When focus ends, a chime plays, the looping sound pauses, and the break starts. The 4th session
    of a round earns a long break. Done early? ⏭ starts the break now.
 4. When the break ends, the timer waits for you. Open SoundFocus and press **Resume Focus**: ticked-off
-   items are cleared, and the rest carry over, along with the sound the break paused.
+   items are cleared, and the rest carry over, along with the sound the break paused. It picks up
+   where it stopped, even if you switched headphones or quit SoundFocus in between.
 
 Under ⚙ you can change the lengths, the chime, whether breaks pause the sound, and **Lock at break**:
 a 5 or 10 second countdown when a break starts, then the screen locks. A floating panel shows the

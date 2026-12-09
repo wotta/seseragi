@@ -406,6 +406,41 @@ struct LoopPlayerTests {
         await player.stop()
     }
 
+    @Test func startsPartWayInAndFreezesWhilePaused() async throws {
+        let url = try temporaryDirectory().appending(path: "short.wav")
+        try writeTone(seconds: 5, to: url)
+        let player = LoopPlayer()
+        player.volume = 0
+
+        try await player.play(url, from: 3)
+        // play() returns after its fade-in, a bit over half a second in.
+        let started = try #require(player.position)
+        #expect(started >= 3 && started < 4.5)
+
+        await player.pause()
+        let paused = try #require(player.position)
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(player.position == paused)
+
+        try await player.resume()
+        #expect(try #require(player.position) >= paused)
+
+        await player.stop()
+        #expect(player.position == nil)
+    }
+
+    @Test func streamsPartWayIntoLongFiles() async throws {
+        let url = try temporaryDirectory().appending(path: "long.wav")
+        try writeTone(seconds: LoopBuffer.maximumDuration + 10, to: url)
+        let player = LoopPlayer()
+        player.volume = 0
+
+        try await player.play(url, from: 125)
+        let position = try #require(player.position)
+        #expect(position >= 125 && position < 126.5)
+        await player.stop()
+    }
+
     @Test func missingFilesThrowAndLeaveThePlayerIdle() async {
         let player = LoopPlayer()
         await #expect(throws: (any Error).self) {
@@ -671,6 +706,50 @@ struct ChecklistOrderTests {
         var tasks = list("A", "B")
         tasks.moveTask(id: UUID(), to: 0)
         #expect(tasks.map(\.title) == ["A", "B"])
+    }
+}
+
+struct LoopTimelineTests {
+    @Test func followsTheClockAndWrapsAround() {
+        let timeline = LoopTimeline(length: 10, startingAt: 4, now: 100)
+        #expect(timeline.position(at: 100) == 4)
+        #expect(timeline.position(at: 103) == 7)
+        #expect(timeline.position(at: 108) == 2)
+    }
+
+    @Test func standsStillWhilePaused() {
+        var timeline = LoopTimeline(length: 10, now: 0)
+        timeline.pause(at: 3)
+        #expect(!timeline.isRunning)
+        #expect(timeline.position(at: 50) == 3)
+
+        timeline.resume(at: 50)
+        #expect(timeline.position(at: 52) == 5)
+        timeline.resume(at: 60) // Already running: no jump.
+        #expect(timeline.position(at: 61) == 4)
+    }
+
+    @Test func startingPointsFoldIntoTheLoop() {
+        #expect(LoopTimeline(length: 10, startingAt: 25, now: 0).position(at: 0) == 5)
+        #expect(LoopTimeline(length: 10, startingAt: -1, now: 0).position(at: 0) == 9)
+        #expect(LoopTimeline(length: 0, startingAt: 5, now: 0).position(at: 3) == 0)
+        #expect(LoopTimeline.wrap(.nan, into: 10) == 0)
+    }
+
+    @MainActor
+    @Test func restOfALoopStartsAtTheRequestedFrame() throws {
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 8_000, channels: 2))
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 10))
+        buffer.frameLength = 10
+        for channel in 0..<2 {
+            for i in 0..<10 { buffer.floatChannelData![channel][i] = Float(channel * 100 + i) }
+        }
+
+        let rest = try #require(LoopPlayer.frames(of: buffer, from: 7))
+        #expect(rest.frameLength == 3)
+        #expect((0..<3).map { rest.floatChannelData![0][$0] } == [7, 8, 9])
+        #expect((0..<3).map { rest.floatChannelData![1][$0] } == [107, 108, 109])
+        #expect(LoopPlayer.frames(of: buffer, from: 10) == nil)
     }
 }
 

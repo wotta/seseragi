@@ -28,6 +28,14 @@ final class AppModel {
         static let volume = "volume"
         static let lastSound = "lastSound"
         static let cookieSource = "cookieSource"
+        static let breakPause = "breakPause"
+    }
+
+    /// The sound a pomodoro break paused, and where. Saved, so quitting during a break doesn't
+    /// lose it.
+    private struct BreakPause: Codable {
+        var soundID: Sound.ID
+        var position: TimeInterval
     }
 
     private(set) var sounds: [Sound] = []
@@ -61,7 +69,12 @@ final class AppModel {
     @ObservationIgnored private var importTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var lastProgressRedraw: [UUID: Date] = [:]
     @ObservationIgnored private var sleepTask: Task<Void, Never>?
-    @ObservationIgnored private var pausedForBreak = false
+    @ObservationIgnored private var breakPause: BreakPause? {
+        didSet {
+            let data = breakPause.flatMap { try? JSONEncoder().encode($0) }
+            UserDefaults.standard.set(data, forKey: DefaultsKey.breakPause)
+        }
+    }
 
     init() {
         let store = (try? SoundStore.standard()) ?? SoundStore(root: URL.temporaryDirectory.appending(path: "SoundFocus"))
@@ -82,6 +95,8 @@ final class AppModel {
             volume = saved
         }
         player.volume = Float(volume)
+        breakPause = UserDefaults.standard.data(forKey: DefaultsKey.breakPause)
+            .flatMap { try? JSONDecoder().decode(BreakPause.self, from: $0) }
         launchesAtLogin = SMAppService.mainApp.status == .enabled
         loadLibrary()
     }
@@ -92,12 +107,6 @@ final class AppModel {
     }
 
     var isPlaying: Bool { player.state == .playing }
-
-    /// Shows a download arrow while something is importing, so you can close the popover and still tell.
-    var menuBarSymbol: String {
-        if !jobs.isEmpty { return "arrow.down.circle" }
-        return isPlaying ? "waveform.circle.fill" : "waveform.circle"
-    }
 
     // MARK: Playback
 
@@ -110,13 +119,14 @@ final class AppModel {
         }
     }
 
-    func play(_ sound: Sound) {
+    func play(_ sound: Sound, from position: TimeInterval = 0) {
+        breakPause = nil // Your choice now; the end of the break leaves it alone.
         currentID = sound.id
         UserDefaults.standard.set(sound.id.uuidString, forKey: DefaultsKey.lastSound)
         let url = store.fileURL(for: sound)
         Task {
             do {
-                try await player.play(url)
+                try await player.play(url, from: position)
             } catch {
                 show(error, context: "Couldn't play “\(sound.title)”")
             }
@@ -124,6 +134,7 @@ final class AppModel {
     }
 
     func togglePlayback() {
+        breakPause = nil
         switch player.state {
         case .playing:
             Task { await player.pause() }
@@ -138,19 +149,28 @@ final class AppModel {
         }
     }
 
-    /// Pomodoro breaks pause the loop. Only a sound the break interrupted comes back afterwards.
+    /// Pomodoro breaks pause the loop. Only a sound the break interrupted comes back afterwards,
+    /// from where it stopped. Playing, pausing or removing it by hand during the break cancels that.
     func pauseForBreak() {
-        guard isPlaying else { return }
-        pausedForBreak = true
+        guard isPlaying, let currentID else { return }
+        breakPause = BreakPause(soundID: currentID, position: player.position ?? 0)
         Task { await player.pause() }
     }
 
     func endBreak(resumingPlayback: Bool) {
-        guard pausedForBreak else { return }
-        pausedForBreak = false
-        // Skip it when you played or stopped something by hand during the break.
-        if resumingPlayback, player.state == .paused {
+        guard let pause = breakPause else { return }
+        breakPause = nil
+        guard resumingPlayback else { return }
+        switch player.state {
+        case .paused:
             togglePlayback()
+        case .idle:
+            // SoundFocus was quit during the break: start the sound again where it was.
+            if let sound = sounds.first(where: { $0.id == pause.soundID }) {
+                play(sound, from: pause.position)
+            }
+        case .playing:
+            break
         }
     }
 
@@ -167,6 +187,7 @@ final class AppModel {
             guard !Task.isCancelled, let self else { return }
             sleepDeadline = nil
             sleepTask = nil
+            breakPause = nil
             await player.stop(fadeDuration: 8)
         }
     }
@@ -365,6 +386,9 @@ final class AppModel {
             currentID = nil
             UserDefaults.standard.removeObject(forKey: DefaultsKey.lastSound)
             Task { await player.stop() }
+        }
+        if breakPause?.soundID == sound.id {
+            breakPause = nil
         }
         player.forget(store.fileURL(for: sound))
         sounds.removeAll { $0.id == sound.id }

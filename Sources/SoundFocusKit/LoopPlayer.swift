@@ -27,6 +27,7 @@ public final class LoopPlayer {
     @ObservationIgnored private var fadeTask: Task<Void, Never>?
     @ObservationIgnored private var rebuildTask: Task<Void, Never>?
     @ObservationIgnored private var needsReload = false
+    @ObservationIgnored private var timeline: LoopTimeline?
     @ObservationIgnored private var engineObserver: (any NSObjectProtocol)?
     @ObservationIgnored private var deviceObserver: DefaultOutputDeviceObserver?
 
@@ -37,9 +38,20 @@ public final class LoopPlayer {
         }
     }
 
+    /// Seconds into the current sound: moving while playing, frozen while paused, nil when idle.
+    /// Not observable; read it when you need it.
+    public var position: TimeInterval? {
+        guard state != .idle else { return nil }
+        return timeline?.position(at: Self.uptime)
+    }
+
+    /// Time the Mac has been awake: sleep doesn't move the position.
+    private static var uptime: TimeInterval { ProcessInfo.processInfo.systemUptime }
+
     // MARK: Transport
 
-    public func play(_ url: URL) async throws {
+    /// Starts `url` at `position` seconds in (wrapped into the sound's length).
+    public func play(_ url: URL, from position: TimeInterval = 0) async throws {
         transition &+= 1
         let current = transition
         if state == .playing {
@@ -60,7 +72,7 @@ public final class LoopPlayer {
         }
         guard current == transition else { return }
 
-        try start(source, url: url)
+        try start(source, url: url, from: position)
         await fade(to: 1, over: 0.6)
     }
 
@@ -71,6 +83,7 @@ public final class LoopPlayer {
         state = .paused
         await fade(to: 0, over: 0.35)
         guard current == transition else { return }
+        timeline?.pause(at: Self.uptime)
         node.pause()
         engine.pause()
     }
@@ -78,8 +91,10 @@ public final class LoopPlayer {
     public func resume() async throws {
         guard state == .paused, let url = currentURL else { return }
         if needsReload {
+            // The engine was rebuilt during the pause and lost its place; the timeline didn't.
+            let position = position ?? 0
             state = .idle
-            try await play(url)
+            try await play(url, from: position)
             return
         }
         transition &+= 1
@@ -87,6 +102,7 @@ public final class LoopPlayer {
             try engine.start()
         }
         node.play()
+        timeline?.resume(at: Self.uptime)
         state = .playing
         await fade(to: 1, over: 0.5)
     }
@@ -97,6 +113,7 @@ public final class LoopPlayer {
         let wasPlaying = state == .playing
         state = .idle
         currentURL = nil
+        timeline = nil
         if wasPlaying {
             await fade(to: 0, over: fadeDuration)
             guard current == transition else { return }
@@ -120,12 +137,20 @@ public final class LoopPlayer {
 
     private enum LoopSource {
         case memory(AVAudioPCMBuffer)
-        case stream(URL, AVAudioFormat)
+        case stream(URL, AVAudioFormat, frames: AVAudioFramePosition)
 
         var format: AVAudioFormat {
             switch self {
             case .memory(let buffer): buffer.format
-            case .stream(_, let format): format
+            case .stream(_, let format, _): format
+            }
+        }
+
+        /// Frames in one pass of the loop.
+        var frames: AVAudioFramePosition {
+            switch self {
+            case .memory(let buffer): AVAudioFramePosition(buffer.frameLength)
+            case .stream(_, _, let frames): frames
             }
         }
     }
@@ -156,10 +181,10 @@ public final class LoopPlayer {
             cachedLoop = (url, buffer)
             return .memory(buffer)
         }
-        return .stream(url, file.processingFormat)
+        return .stream(url, file.processingFormat, frames: file.length)
     }
 
-    private func start(_ source: LoopSource, url: URL) throws {
+    private func start(_ source: LoopSource, url: URL, from position: TimeInterval) throws {
         engine.disconnectNodeOutput(node)
         engine.connect(node, to: engine.mainMixerNode, format: source.format)
         if !engine.isRunning {
@@ -167,30 +192,56 @@ public final class LoopPlayer {
             try engine.start()
         }
 
+        let sampleRate = source.format.sampleRate
+        let length = Double(source.frames) / sampleRate
+        let startTime = LoopTimeline.wrap(position, into: length)
+        let startFrame = min(AVAudioFramePosition(startTime * sampleRate), max(source.frames - 1, 0))
+
         switch source {
         case .memory(let buffer):
+            // The rest of this pass first, then the whole loop from the top, forever.
+            if startFrame > 0, let rest = Self.frames(of: buffer, from: AVAudioFrameCount(startFrame)) {
+                node.scheduleBuffer(rest, at: nil, options: [], completionHandler: nil)
+            }
             node.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
-        case .stream(let url, _):
+        case .stream(let url, _, _):
             // Always keep one full pass queued behind the playing one: that's what makes it gapless.
             streamingURL = url
-            enqueuePass(streamTicket)
+            enqueuePass(streamTicket, from: startFrame)
             enqueuePass(streamTicket)
         }
 
         node.volume = 0
         node.play()
+        timeline = LoopTimeline(length: length, startingAt: startTime, now: Self.uptime)
         currentURL = url
         state = .playing
         needsReload = false
     }
 
-    private func enqueuePass(_ ticket: Int) {
+    /// A copy of `buffer` from `start` to its end; nil when that's empty or the layout isn't the
+    /// deinterleaved float that `LoopBuffer` decodes to.
+    static func frames(of buffer: AVAudioPCMBuffer, from start: AVAudioFrameCount) -> AVAudioPCMBuffer? {
+        guard start < buffer.frameLength, !buffer.format.isInterleaved,
+              let source = buffer.floatChannelData,
+              let copy = AVAudioPCMBuffer(pcmFormat: buffer.format, frameCapacity: buffer.frameLength - start),
+              let target = copy.floatChannelData else { return nil }
+        let count = Int(buffer.frameLength - start)
+        for channel in 0..<Int(buffer.format.channelCount) {
+            target[channel].update(from: source[channel] + Int(start), count: count)
+        }
+        copy.frameLength = AVAudioFrameCount(count)
+        return copy
+    }
+
+    private func enqueuePass(_ ticket: Int, from startFrame: AVAudioFramePosition = 0) {
         guard ticket == streamTicket, let url = streamingURL,
               let file = try? AVAudioFile(forReading: url) else { return }
+        let startFrame = min(max(startFrame, 0), max(file.length - 1, 0))
         node.scheduleSegment(
             file,
-            startingFrame: 0,
-            frameCount: AVAudioFrameCount(clamping: file.length),
+            startingFrame: startFrame,
+            frameCount: AVAudioFrameCount(clamping: file.length - startFrame),
             at: nil,
             completionCallbackType: .dataConsumed
         ) { [weak self] _ in
@@ -242,6 +293,7 @@ public final class LoopPlayer {
     /// A fresh engine always binds to the current default output device.
     private func rebuildEngine() {
         let resumeURL = state == .playing ? currentURL : nil
+        let resumePosition = position ?? 0
         transition &+= 1
         fadeTask?.cancel()
         stopNode()
@@ -259,7 +311,7 @@ public final class LoopPlayer {
         }
         if let resumeURL {
             state = .idle
-            Task { try? await play(resumeURL) }
+            Task { try? await play(resumeURL, from: resumePosition) }
         }
     }
 }
