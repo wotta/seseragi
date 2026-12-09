@@ -335,3 +335,26 @@ public class RowReorderTests
     public void TheTargetStaysInTheList() =>
         Assert.Equal(0, new RowReorder(From: 1, Count: 3, Pitch: 30, Translation: -500).Target);
 }
+
+public class SkillCommandTests : IDisposable
+{
+    readonly string folder = Directory.CreateTempSubdirectory("seseragi-skill").FullName;
+    public void Dispose() => Directory.Delete(folder, recursive: true);
+
+    [Fact]
+    public void UpdateIfInstalledOnlyTouchesAnInstalledSkill()
+    {
+        var source = Path.Combine(folder, "SKILL.md");
+        File.WriteAllText(source, "new");
+        var destination = Path.Combine(folder, "claude", "skills", "seseragi");
+        var command = new SkillCommand(source, destination) { StandardOutput = _ => { }, StandardError = _ => { } };
+
+        Assert.Equal(0, command.Run(["update-if-installed"]));
+        Assert.False(Directory.Exists(destination));
+
+        Directory.CreateDirectory(destination);
+        File.WriteAllText(Path.Combine(destination, "SKILL.md"), "old");
+        Assert.Equal(0, command.Run(["update-if-installed"]));
+        Assert.Equal("new", File.ReadAllText(Path.Combine(destination, "SKILL.md")));
+    }
+}

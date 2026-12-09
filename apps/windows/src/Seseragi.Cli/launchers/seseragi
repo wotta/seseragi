@@ -1,0 +1,3 @@
+#!/bin/sh
+# The `seseragi` command for Git Bash (which is what Claude Code runs on Windows); cmd and PowerShell use seseragi.cmd.
+exec "$(dirname "$0")/../SeseragiCli.exe" "$@"

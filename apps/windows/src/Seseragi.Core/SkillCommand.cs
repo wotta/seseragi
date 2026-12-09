@@ -56,6 +56,10 @@ public sealed class SkillCommand(string? source, string destination)
                 case "install": Install(); break;
                 case "uninstall": Uninstall(); break;
                 case "path": StandardOutput(InstalledFile); break;
+                // For the installer: refreshes the skill after an update, and adds nothing when it isn't installed.
+                case "update-if-installed":
+                    if (File.Exists(InstalledFile)) Install();
+                    break;
                 case "help" or "--help" or "-h": StandardOutput(Usage); break;
                 default:
                     StandardError($"Unknown command “{arguments[0]}”.\n\n{Usage}");
