@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The engine without any UI or audio output: the library, imports, the focus timer and the
+       command-line tools. Platform-neutral, so its tests run anywhere. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Seseragi.Core.Tests" />
+  </ItemGroup>
+</Project>

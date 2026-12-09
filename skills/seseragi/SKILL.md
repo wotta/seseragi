@@ -6,7 +6,7 @@ allowed-tools: Bash(seseragi todo:*)
 
 # Seseragi checklist
 
-Seseragi is a macOS menu bar app with a pomodoro timer. Its focus checklist holds what the user
+Seseragi is a menu bar app (macOS) or system tray app (Windows) with a pomodoro timer. Its focus checklist holds what the user
 plans to work on during focus sessions. `seseragi todo` reads and edits that list. The app shows
 changes right away, and the command works whether the app is running or not.
 
@@ -41,4 +41,5 @@ changed, and stderr lists the candidates with their numbers. 2 means a usage err
 
 The command can't start, pause or skip the timer. That stays in the app.
 
-If `seseragi` isn't on the PATH, use `/Applications/Seseragi.app/Contents/MacOS/Seseragi todo …`.
+If `seseragi` isn't on the PATH, use `/Applications/Seseragi.app/Contents/MacOS/Seseragi todo …` on a Mac,
+or `%LOCALAPPDATA%\Programs\Seseragi\SeseragiCli.exe todo …` on Windows.

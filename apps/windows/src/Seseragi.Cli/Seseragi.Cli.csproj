@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- `seseragi todo` and `seseragi skill`: a console program of its own, since the tray app has no console.
+       It's published next to Seseragi.exe (sharing a bundled .NET runtime) as SeseragiCli.exe; the
+       `seseragi` command is a small launcher in bin\, which goes on PATH. Not seseragi.exe next to the app:
+       Windows names are case-insensitive, so it would clash with Seseragi.exe. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>SeseragiCli</AssemblyName>
+    <RootNamespace>Seseragi.Cli</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Seseragi.Core\Seseragi.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\skills\seseragi\SKILL.md" Link="SKILL.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

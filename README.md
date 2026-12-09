@@ -19,6 +19,9 @@ forest bathing, and the kind this app is for. It was called SoundFocus until 0.3
 `scripts/build-app.sh --install` replaces the old app and brings your sounds, checklist and
 settings along. The old `soundfocus` command keeps working if you had it.
 
+**On Windows?** There's a system tray version with the same features: see
+[apps/windows](apps/windows/README.md).
+
 ## Features
 
 - **Any source.** Drop audio or video files on the popover, paste a YouTube link (or anything
@@ -130,6 +133,9 @@ YouTube login to use. Change it later under **+ › YouTube Sign-In**.
 Cookies stay on your Mac; yt-dlp only sends them to the site you're downloading from.
 
 ## How it's built
+
+The macOS app is at the root of the repository; versions for other platforms live in
+[`apps/`](apps/README.md).
 
 - `Sources/SeseragiKit`: the engine, with tests.
   - `LoopPlayer`: gapless looping on `AVAudioEngine`, fades, device changes.
