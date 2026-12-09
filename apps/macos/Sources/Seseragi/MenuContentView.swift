@@ -583,6 +583,10 @@ private struct FooterView: View {
             .foregroundStyle(.secondary)
             .pointingHandOnHover()
             .help("Show the sound cache in Finder")
+            Link("GitHub", destination: URL(string: "https://github.com/wotta/seseragi")!)
+                .foregroundStyle(.secondary)
+                .pointingHandOnHover()
+                .help("Seseragi on GitHub: github.com/wotta/seseragi")
             Button("Quit") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q")
         }
