@@ -41,10 +41,9 @@ pipeline {
           steps {
             dir('apps/windows') {
               sh '''
-                echo "user $(id) TMPDIR=${TMPDIR:-unset} WORKSPACE=$WORKSPACE"
-                ls -ld /tmp /tmp/.dotnet /tmp/.dotnet/shm 2>&1 || true
+                echo "session $(cut -d' ' -f6 /proc/self/stat), process group $(cut -d' ' -f5 /proc/self/stat)"
                 export TMPDIR="$WORKSPACE/.tmp" && mkdir -p "$TMPDIR"
-                dotnet test
+                setsid -w sh -c 'echo "under setsid: session $(cut -d" " -f6 /proc/self/stat)"; exec dotnet test'
               '''
             }
           }
