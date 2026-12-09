@@ -17,10 +17,9 @@ pipeline {
 
   environment {
     CI = 'true'
-    // The container runs as the Jenkins user, whose HOME is not writable; keep .NET's state in folders of
-    // its own under /tmp, apart from /tmp/.dotnet, where .NET keeps its named mutexes.
-    HOME = '/tmp/home'
-    DOTNET_CLI_HOME = '/tmp/dotnet-cli'
+    // The container runs as the Jenkins user, whose HOME is not writable; keep .NET's state elsewhere.
+    HOME = '/tmp'
+    DOTNET_CLI_HOME = '/tmp'
     DOTNET_CLI_TELEMETRY_OPTOUT = '1'
     DOTNET_NOLOGO = '1'
     // NuGet downloads shared by all builds on the jenkins_home volume.
