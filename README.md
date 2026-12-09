@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Support/Logo/logo-dark.svg">
-  <img src="Support/Logo/logo.svg" alt="Seseragi" width="400">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
+  <img src="assets/logo/logo.svg" alt="Seseragi" width="400">
 </picture>
 
 # Seseragi
@@ -10,13 +10,13 @@ but with your own audio: a rain video from YouTube, an MP3 from your Downloads f
 built-in white, pink and brown noise.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Support/demo-dark.gif">
-  <img src="Support/demo.gif" alt="Picking a rain sound in the Seseragi popover, filling the focus checklist with seseragi todo in a terminal, starting the timer, and ticking an item off from the shell" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="apps/macos/Support/demo-dark.gif">
+  <img src="apps/macos/Support/demo.gif" alt="Picking a rain sound in the Seseragi popover, filling the focus checklist with seseragi todo in a terminal, starting the timer, and ticking an item off from the shell" width="880">
 </picture>
 
 *Seseragi* (せせらぎ) is Japanese for the murmur of a stream: the kind of sound you'd hear while
 forest bathing, and the kind this app is for. It was called SoundFocus until 0.3; upgrading with
-`scripts/build-app.sh --install` replaces the old app and brings your sounds, checklist and
+`apps/macos/scripts/build-app.sh --install` replaces the old app and brings your sounds, checklist and
 settings along. The old `soundfocus` command keeps working if you had it.
 
 **On Windows?** There's a system tray version with the same features: see
@@ -73,7 +73,7 @@ seseragi todo remove 3
 seseragi todo list --json            # for tools
 ```
 
-`scripts/build-app.sh --install` links `seseragi` into `~/.local/bin` when that folder exists.
+`apps/macos/scripts/build-app.sh --install` links `seseragi` into `~/.local/bin` when that folder exists.
 Otherwise run `/Applications/Seseragi.app/Contents/MacOS/Seseragi todo`. The list lives in
 `~/Library/Application Support/Seseragi/focus-tasks.json`.
 
@@ -104,7 +104,10 @@ updates an installed skill to match the new build.
 
 ## Build and run
 
+The macOS app lives in `apps/macos`; run these from there.
+
 ```sh
+cd apps/macos
 scripts/build-app.sh --install   # build, copy to /Applications and launch
 scripts/build-app.sh             # only build build/Seseragi.app
 swift run                        # run straight from the package
@@ -134,17 +137,18 @@ Cookies stay on your Mac; yt-dlp only sends them to the site you're downloading 
 
 ## How it's built
 
-The macOS app is at the root of the repository; versions for other platforms live in
-[`apps/`](apps/README.md).
+Each platform has its own folder in [`apps/`](apps/README.md): `apps/macos` (this app, Swift) and
+`apps/windows` (C#). What they share stays at the root: this README, the license, the Claude Code
+skill in `skills/`, and the logo in `assets/logo`.
 
-- `Sources/SeseragiKit`: the engine, with tests.
+- `apps/macos/Sources/SeseragiKit`: the engine, with tests.
   - `LoopPlayer`: gapless looping on `AVAudioEngine`, fades, device changes.
   - `LoopBuffer`: in-memory loops with a crossfaded seam.
   - `Importer`, `YTDLP`, `ExternalTools`: getting audio into the cache.
   - `SoundStore`: the library and cache on disk.
-- `Sources/Seseragi`: the SwiftUI `MenuBarExtra` app.
-- `Support/Logo`: the logo and icon as SVG. `scripts/make-icon.sh` turns `icon.svg` into the app icon.
-- `Support/demo.gif`: rendered, not recorded. A debug build's hidden `demo` mode draws the real
+- `apps/macos/Sources/Seseragi`: the SwiftUI `MenuBarExtra` app.
+- `assets/logo`: the logo and icon as SVG. `apps/macos/scripts/make-icon.sh` turns `icon.svg` into the app icon.
+- `apps/macos/Support/demo.gif`: rendered, not recorded. A debug build's hidden `demo` mode draws the real
   popover offscreen with made-up sounds and a scratch checklist (`DemoRecorder.swift`), so it never
   touches your library and needs no screen recording permission. Needs ffmpeg.
 

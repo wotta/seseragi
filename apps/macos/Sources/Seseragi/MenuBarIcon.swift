@@ -1,6 +1,6 @@
 import AppKit
 
-/// The logo mark (a small stream in an open ring, see `Support/Logo/icon.svg`) drawn as a menu bar
+/// The logo mark (a small stream in an open ring, see `assets/logo/icon.svg`) drawn as a menu bar
 /// template image, so macOS tints it for light and dark menu bars like any other menu bar icon.
 enum MenuBarIcon {
     static let idle = make(filled: false)

@@ -49,7 +49,9 @@ public struct SkillCommand {
             let contents = executable.deletingLastPathComponent().deletingLastPathComponent()
             candidates.append(contents.appending(path: "Resources/SKILL.md"))
         }
-        let repository = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        // Sources/SeseragiKit/SkillCommand.swift inside apps/macos: five folders up is the repository root.
+        var repository = URL(filePath: #filePath)
+        for _ in 0..<5 { repository = repository.deletingLastPathComponent() }
         candidates.append(repository.appending(path: "skills/seseragi/SKILL.md"))
         return candidates.first { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) }
     }

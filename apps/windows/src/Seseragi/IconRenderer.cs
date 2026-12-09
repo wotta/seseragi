@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Seseragi;
 
 /// <summary>
-/// Draws the logo (a small stream in an open ring, see <c>Support/Logo/icon.svg</c>) with GDI+: the full-color
+/// Draws the logo (a small stream in an open ring, see <c>assets/logo/icon.svg</c>) with GDI+: the full-color
 /// app icon, and the one-color tray icon in its states.
 /// </summary>
 static class IconRenderer
