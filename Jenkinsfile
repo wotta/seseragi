@@ -15,6 +15,9 @@ pipeline {
     timeout(time: 30, unit: 'MINUTES')
   }
 
+  // .NET keeps named mutexes under the temp folder. /tmp in the build container is shared with the
+  // Jenkins container (--volumes-from), where it may belong to someone else, so every dotnet step sets
+  // TMPDIR to a folder in the job's own workspace.
   environment {
     CI = 'true'
     // The container runs as the Jenkins user, whose HOME is not writable; keep .NET's state elsewhere.
@@ -33,17 +36,16 @@ pipeline {
           dir 'apps/windows/ci'
         }
       }
-      // .NET keeps named mutexes under the temp folder, and /tmp in this container can be shared with
-      // the Jenkins container (--volumes-from), where another user may own /tmp/.dotnet. The job's own
-      // @tmp folder always belongs to the Jenkins user.
-      environment {
-        TMPDIR = "${env.WORKSPACE}@tmp"
-      }
       stages {
         stage('Tests') {
           steps {
             dir('apps/windows') {
-              sh 'dotnet test'
+              sh '''
+                echo "user $(id) TMPDIR=${TMPDIR:-unset} WORKSPACE=$WORKSPACE"
+                ls -ld /tmp /tmp/.dotnet /tmp/.dotnet/shm 2>&1 || true
+                export TMPDIR="$WORKSPACE/.tmp" && mkdir -p "$TMPDIR"
+                dotnet test
+              '''
             }
           }
         }
@@ -53,6 +55,7 @@ pipeline {
             dir('apps/windows') {
               // A tag's version is the tag (v0.3.0 → 0.3.0); anything else is a numbered dev build.
               sh '''
+                export TMPDIR="$WORKSPACE/.tmp" && mkdir -p "$TMPDIR"
                 if [ -n "${TAG_NAME:-}" ]; then
                   version="${TAG_NAME#v}"
                 else
