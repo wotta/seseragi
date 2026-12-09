@@ -26,7 +26,12 @@ find "$out" -name '*.pdb' -delete
 echo "Built $out"
 
 if $zip; then
-    (cd "$root/dist" && rm -f Seseragi-windows-x64.zip && zip -qr Seseragi-windows-x64.zip Seseragi)
+    rm -f "$root/dist/Seseragi-windows-x64.zip"
+    if command -v zip >/dev/null; then
+        (cd "$root/dist" && zip -qr Seseragi-windows-x64.zip Seseragi)
+    else
+        (cd "$root/dist" && python3 -m zipfile -c Seseragi-windows-x64.zip Seseragi)
+    fi
     echo "Packed $root/dist/Seseragi-windows-x64.zip"
 fi
 
