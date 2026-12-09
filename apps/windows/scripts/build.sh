@@ -26,7 +26,9 @@ done
 dotnet=$(command -v dotnet || echo "$HOME/.dotnet/dotnet")
 common=(-c Release -r win-x64 --self-contained "$contained" "-p:Version=$version" --nologo)
 
-rm -rf "$out"
+# All of dist: Jenkins reuses its workspace, and a setup or zip left from an earlier build would be
+# archived (and released) along with the new ones.
+rm -rf "$root/dist"
 # Both programs go in one folder, so a bundled runtime is shared rather than shipped twice.
 "$dotnet" publish "$root/src/Seseragi" "${common[@]}" -o "$out"
 "$dotnet" publish "$root/src/Seseragi.Cli" "${common[@]}" -o "$out"
