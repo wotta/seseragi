@@ -61,7 +61,11 @@ private struct MenuBarLabel: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            Image(systemName: symbol)
+            if let symbol = statusSymbol {
+                Image(systemName: symbol)
+            } else {
+                Image(nsImage: model.isPlaying ? MenuBarIcon.playing : MenuBarIcon.idle)
+            }
             if let time = focus.menuBarTime {
                 Text(time)
                     .monospacedDigit()
@@ -70,12 +74,11 @@ private struct MenuBarLabel: View {
         .accessibilityLabel("SoundFocus")
     }
 
-    /// Imports keep their download arrow; otherwise breaks and a paused timer show through.
-    private var symbol: String {
-        if model.jobs.isEmpty, let symbol = focus.menuBarSymbol {
-            return symbol
-        }
-        return model.menuBarSymbol
+    /// Replaces the logo while something needs showing: an import's download arrow first, then a
+    /// break or a paused timer.
+    private var statusSymbol: String? {
+        if !model.jobs.isEmpty { return "arrow.down.circle" }
+        return focus.menuBarSymbol
     }
 }
 

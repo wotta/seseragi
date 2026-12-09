@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Support/Logo/logo-dark.svg">
+  <img src="Support/Logo/logo.svg" alt="SoundFocus" width="400">
+</picture>
+
 # SoundFocus
 
 A macOS menu bar app that loops background sounds. Think of the built-in Background Sounds,
@@ -121,6 +126,7 @@ Cookies stay on your Mac; yt-dlp only sends them to the site you're downloading 
   - `Importer`, `YTDLP`, `ExternalTools`: getting audio into the cache.
   - `SoundStore`: the library and cache on disk.
 - `Sources/SoundFocus`: the SwiftUI `MenuBarExtra` app.
+- `Support/Logo`: the logo and icon as SVG. `scripts/make-icon.sh` turns `icon.svg` into the app icon.
 
 ## Please note
 

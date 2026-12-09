@@ -11,6 +11,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/SoundFocus" "$APP/Contents/MacOS/SoundFocus"
 cp Support/Info.plist "$APP/Contents/Info.plist"
+cp Support/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # For `soundfocus skill install`, which must work without this repository.
 cp skills/soundfocus/SKILL.md "$APP/Contents/Resources/SKILL.md"
 # Sign with a real identity when there is one: macOS ties permissions such as Full Disk Access
