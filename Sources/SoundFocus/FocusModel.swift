@@ -119,6 +119,18 @@ final class FocusModel {
         editTasks { tasks in tasks.removeAll { $0.id == task.id } }
     }
 
+    func move(_ task: FocusTask, to index: Int) {
+        editTasks { $0.moveTask(id: task.id, to: index) }
+    }
+
+    func moveToTop(_ task: FocusTask) {
+        editTasks { $0.moveTask(id: task.id, to: 0) }
+    }
+
+    func moveToBottom(_ task: FocusTask) {
+        editTasks { $0.moveTask(id: task.id, to: .max) }
+    }
+
     /// Every edit is made to the file, under its lock, so edits from `soundfocus todo` aren't lost.
     private func editTasks(_ change: (inout [FocusTask]) -> Void) {
         do {

@@ -22,7 +22,8 @@ built-in white, pink and brown noise.
 
 ## Focus timer
 
-1. Add what you'll work on to the checklist. Focus can't start with an empty list.
+1. Add what you'll work on to the checklist. Focus can't start with an empty list. Drag items to
+   put the most important ones on top, or right-click › Move to Top.
 2. Start Focus. The remaining time shows next to the menu bar icon. Add items or tick them off
    (click the row) while the timer runs.
 3. When focus ends, a chime plays, the looping sound pauses, and the break starts. The 4th session

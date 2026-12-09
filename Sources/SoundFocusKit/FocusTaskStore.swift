@@ -13,6 +13,15 @@ public struct FocusTask: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
+extension Array where Element == FocusTask {
+    /// Moves an item to `index` (clamped to the list), the others shifting to make room.
+    public mutating func moveTask(id: UUID, to index: Int) {
+        guard let from = firstIndex(where: { $0.id == id }) else { return }
+        let task = remove(at: from)
+        insert(task, at: Swift.min(Swift.max(index, 0), count))
+    }
+}
+
 /// The focus checklist on disk, shared by the app and `soundfocus todo`. Every change is a
 /// read-modify-write under a lock, so neither one overwrites the other's edits.
 public struct FocusTaskStore: Sendable {

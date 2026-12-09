@@ -645,3 +645,52 @@ struct SkillCommandTests {
         #expect(fields["allowed-tools"] == "Bash(soundfocus todo:*)")
     }
 }
+
+// MARK: - Reordering
+
+struct ChecklistOrderTests {
+    private func list(_ titles: String...) -> [FocusTask] { titles.map { FocusTask(title: $0) } }
+
+    @Test func movesToAnIndex() {
+        var tasks = list("A", "B", "C", "D")
+        tasks.moveTask(id: tasks[0].id, to: 2) // A dragged down two rows
+        #expect(tasks.map(\.title) == ["B", "C", "A", "D"])
+        tasks.moveTask(id: tasks[3].id, to: 1) // D dragged up two rows
+        #expect(tasks.map(\.title) == ["B", "D", "C", "A"])
+    }
+
+    @Test func movesToTopAndBottom() {
+        var tasks = list("A", "B", "C")
+        tasks.moveTask(id: tasks[2].id, to: 0)
+        #expect(tasks.map(\.title) == ["C", "A", "B"])
+        tasks.moveTask(id: tasks[0].id, to: .max)
+        #expect(tasks.map(\.title) == ["A", "B", "C"])
+    }
+
+    @Test func unknownItemsChangeNothing() {
+        var tasks = list("A", "B")
+        tasks.moveTask(id: UUID(), to: 0)
+        #expect(tasks.map(\.title) == ["A", "B"])
+    }
+}
+
+struct RowReorderTests {
+    @Test func landsWhereThePointerIsRoundedToARow() {
+        var drag = RowReorder(from: 0, count: 4, pitch: 30)
+        drag.translation = 14
+        #expect(drag.target == 0, "less than half a row: stays")
+        drag.translation = 16
+        #expect(drag.target == 1)
+        drag.translation = 500
+        #expect(drag.target == 3, "clamped to the last row")
+        drag.translation = -40
+        #expect(drag.target == 0, "clamped to the first row")
+    }
+
+    @Test func rowsItPassesSlideOutOfTheWay() {
+        var down = RowReorder(from: 1, count: 5, pitch: 30, translation: 62) // Lands on 3.
+        #expect((0..<5).map { down.offset(ofRowAt: $0) } == [0, 62, -30, -30, 0])
+        down.translation = -31 // Lands on 0.
+        #expect((0..<5).map { down.offset(ofRowAt: $0) } == [30, -31, 0, 0, 0])
+    }
+}

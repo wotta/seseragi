@@ -297,20 +297,41 @@ private struct NumberField: View {
 
 // MARK: - Checklist
 
+/// Rows reorder with a plain drag gesture inside the list rather than system drag and drop, which
+/// doesn't get going inside the menu bar popover.
 private struct ChecklistView: View {
+    private struct Drag: Equatable {
+        let id: UUID
+        var rows: RowReorder
+    }
+
     @Environment(FocusModel.self) private var focus
+    /// Gesture state, so a drag that gets cancelled (the popover closing, say) undoes itself.
+    @GestureState(resetTransaction: Transaction(animation: .snappy(duration: 0.2))) private var drag: Drag?
 
     private static let rowHeight: CGFloat = 28
     private static let rowSpacing: CGFloat = 2
     private static let maxHeight: CGFloat = 220
+    private static let coordinateSpace = "checklist"
 
     var body: some View {
         if !focus.tasks.isEmpty {
             ScrollView {
                 LazyVStack(spacing: Self.rowSpacing) {
-                    ForEach(focus.tasks) { TaskRow(task: $0) }
+                    ForEach(Array(focus.tasks.enumerated()), id: \.element.id) { index, task in
+                        let isDragged = drag?.id == task.id
+                        TaskRow(task: task, isFirst: index == 0, isDragged: isDragged)
+                            .offset(y: drag?.rows.offset(ofRowAt: index) ?? 0)
+                            .zIndex(isDragged ? 1 : 0)
+                            // The dragged row sticks to the pointer; the others glide out of its way.
+                            .animation(isDragged ? nil : .snappy(duration: 0.18), value: drag?.rows.target)
+                            // High priority so it wins over the row's click once the pointer moves;
+                            // a plain click still ticks the item off.
+                            .highPriorityGesture(reorderGesture(for: task, at: index))
+                    }
                 }
                 .padding(6)
+                .coordinateSpace(.named(Self.coordinateSpace))
             }
             .scrollBounceBehavior(.basedOnSize)
             .frame(height: listHeight)
@@ -321,10 +342,32 @@ private struct ChecklistView: View {
         let rows = CGFloat(focus.tasks.count)
         return min(rows * (Self.rowHeight + Self.rowSpacing) + 12, Self.maxHeight)
     }
+
+    private func reorderGesture(for task: FocusTask, at index: Int) -> some Gesture {
+        let rows = RowReorder(from: index, count: focus.tasks.count, pitch: Self.rowHeight + Self.rowSpacing)
+        // Measured in the list's space: the row itself moves, so its own space would feed back.
+        return DragGesture(minimumDistance: 4, coordinateSpace: .named(Self.coordinateSpace))
+            .updating($drag) { value, drag, _ in
+                if drag == nil {
+                    drag = Drag(id: task.id, rows: rows)
+                }
+                drag?.rows.translation = value.translation.height
+            }
+            .onEnded { value in
+                var landing = rows
+                landing.translation = value.translation.height
+                guard landing.target != index else { return }
+                withAnimation(.snappy(duration: 0.2)) {
+                    focus.move(task, to: landing.target)
+                }
+            }
+    }
 }
 
 private struct TaskRow: View {
     let task: FocusTask
+    let isFirst: Bool
+    var isDragged = false
     @Environment(FocusModel.self) private var focus
     @State private var isHovering = false
 
@@ -340,7 +383,14 @@ private struct TaskRow: View {
                 .lineLimit(1)
                 .truncationMode(.tail)
             Spacer(minLength: 0)
-            if isHovering {
+            if isHovering || isDragged {
+                Image(systemName: "line.3.horizontal")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .help("Drag to reorder")
+                    .accessibilityHidden(true)
+            }
+            if isHovering, !isDragged {
                 Button {
                     focus.remove(task)
                 } label: {
@@ -353,13 +403,19 @@ private struct TaskRow: View {
         }
         .padding(.horizontal, 8)
         .frame(height: 28)
-        .background(isHovering ? Color.primary.opacity(0.06) : .clear, in: .rect(cornerRadius: 6))
+        .background(background, in: .rect(cornerRadius: 6))
+        .shadow(color: .black.opacity(isDragged ? 0.2 : 0), radius: 6, y: 2)
+        .scaleEffect(isDragged ? 1.02 : 1)
         .contentShape(.rect)
         .onTapGesture { focus.toggle(task) }
         .onHover { isHovering = $0 }
         .pointingHandOnHover()
         .contextMenu {
             Button(task.isDone ? "Mark as Not Done" : "Mark as Done") { focus.toggle(task) }
+            Divider()
+            Button("Move to Top") { withAnimation(.snappy) { focus.moveToTop(task) } }
+                .disabled(isFirst)
+            Button("Move to Bottom") { withAnimation(.snappy) { focus.moveToBottom(task) } }
             Divider()
             Button("Remove", role: .destructive) { focus.remove(task) }
         }
@@ -369,6 +425,14 @@ private struct TaskRow: View {
         .accessibilityValue(task.isDone ? "Done" : "Not done")
         .accessibilityAddTraits(.isToggle)
         .accessibilityAction { focus.toggle(task) }
+        .accessibilityAction(named: "Move to Top") { focus.moveToTop(task) }
+        .accessibilityAction(named: "Move to Bottom") { focus.moveToBottom(task) }
+    }
+
+    /// Opaque while dragged, so it covers the rows it slides over.
+    private var background: AnyShapeStyle {
+        if isDragged { return AnyShapeStyle(.background) }
+        return AnyShapeStyle(isHovering ? Color.primary.opacity(0.06) : Color.clear)
     }
 }
 
