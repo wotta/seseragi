@@ -33,6 +33,12 @@ pipeline {
           dir 'apps/windows/ci'
         }
       }
+      // .NET keeps named mutexes under the temp folder, and /tmp in this container can be shared with
+      // the Jenkins container (--volumes-from), where another user may own /tmp/.dotnet. The job's own
+      // @tmp folder always belongs to the Jenkins user.
+      environment {
+        TMPDIR = "${env.WORKSPACE}@tmp"
+      }
       stages {
         stage('Tests') {
           steps {
