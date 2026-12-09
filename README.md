@@ -1,0 +1,79 @@
+# SoundFocus
+
+A macOS menu bar app that loops background sounds. Think of the built-in Background Sounds,
+but with your own audio: a rain video from YouTube, an MP3 from your Downloads folder, or the
+built-in white, pink and brown noise.
+
+## Features
+
+- **Any source.** Drop audio or video files on the popover, paste a YouTube link (or anything
+  else [yt-dlp](https://github.com/yt-dlp/yt-dlp) understands: SoundCloud, Vimeo, …), or paste a
+  direct link to an audio file.
+- **Cached once, instant after.** Everything is stored in
+  `~/Library/Application Support/SoundFocus`, so playback starts right away and works offline.
+- **Seamless loops.** Clips up to 2 minutes are decoded into memory and looped sample-accurately,
+  with the end crossfaded into the start, so clips that weren't cut to loop don't click. Longer
+  files (10-hour rain videos) stream from disk with the next pass already queued.
+- **Download progress** for every import ("45% of 106 MB · 2 min left"), and a download arrow in
+  the menu bar while something is importing.
+- Fades on play and pause, a sleep timer, follows output device changes (AirPods and the like),
+  open at login.
+
+## Requirements
+
+- macOS 14 or later. Building needs Xcode 26 or later (Swift 6.2).
+- **yt-dlp** for video links. A Homebrew install (`brew install yt-dlp`) is used when present;
+  otherwise SoundFocus offers to download the standalone build from yt-dlp's GitHub releases into
+  its own folder, and updates that copy when a download fails.
+- **ffmpeg** (optional, `brew install ffmpeg`) converts formats macOS can't play, such as
+  WebM/Opus. Without it, only natively supported formats work.
+- YouTube needs a JavaScript runtime for yt-dlp. Deno, Bun or Node is picked up automatically.
+
+## Build and run
+
+```sh
+scripts/build-app.sh --install   # build, copy to /Applications and launch
+scripts/build-app.sh             # only build build/SoundFocus.app
+swift run                        # run straight from the package
+swift test                       # tests (plays audio at zero volume)
+```
+
+The build script signs with your Apple Development certificate when you have one (pick another
+with `SIGN_IDENTITY`), so macOS keeps permissions such as Full Disk Access across rebuilds.
+Without one it signs ad hoc. Only one copy of SoundFocus runs at a time; a `swift run` build
+keeps its own settings and runs with your terminal's permissions.
+
+## "Sign in to confirm you're not a bot"
+
+YouTube refuses anonymous downloads from some networks. SoundFocus then asks which browser's
+YouTube login to use. Change it later under **+ › YouTube Sign-In**.
+
+- **Firefox** works without any extra permission.
+- **Chrome, Brave, Edge and other Chromium browsers**: macOS asks once for the browser's
+  "Safe Storage" keychain item. Choose Always Allow.
+- **Safari** needs Full Disk Access for SoundFocus (System Settings › Privacy & Security).
+- **Browsers yt-dlp can't read (Dia, Arc, …)**: export a `cookies.txt` with a browser extension
+  and choose it with "Use cookies.txt…". SoundFocus keeps its own private copy, so you can
+  delete the export.
+
+Cookies stay on your Mac; yt-dlp only sends them to the site you're downloading from.
+
+## How it's built
+
+- `Sources/SoundFocusKit`: the engine, with tests.
+  - `LoopPlayer`: gapless looping on `AVAudioEngine`, fades, device changes.
+  - `LoopBuffer`: in-memory loops with a crossfaded seam.
+  - `Importer`, `YTDLP`, `ExternalTools`: getting audio into the cache.
+  - `SoundStore`: the library and cache on disk.
+- `Sources/SoundFocus`: the SwiftUI `MenuBarExtra` app.
+
+## Please note
+
+Downloading from YouTube can go against YouTube's Terms of Service. SoundFocus is meant for
+personal use: respect the people whose recordings you loop.
+
+## License
+
+[MIT](LICENSE). SoundFocus doesn't include yt-dlp or ffmpeg; it runs the copies on your Mac.
+Those have their own licenses (yt-dlp: Unlicense, its standalone macOS build GPLv3+;
+Homebrew's ffmpeg: GPLv3+).

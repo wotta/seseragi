@@ -1,0 +1,109 @@
+import Foundation
+
+/// On-disk layout: `library.json`, the cached audio in `Sounds/`, and helper binaries in `Tools/`.
+public struct SoundStore: Sendable {
+    public let root: URL
+
+    public init(root: URL) {
+        self.root = root
+    }
+
+    /// `~/Library/Application Support/SoundFocus`
+    public static func standard() throws -> SoundStore {
+        let base = try FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )
+        return SoundStore(root: base.appending(path: "SoundFocus", directoryHint: .isDirectory))
+    }
+
+    public var soundsDirectory: URL { root.appending(path: "Sounds", directoryHint: .isDirectory) }
+    public var toolsDirectory: URL { root.appending(path: "Tools", directoryHint: .isDirectory) }
+    var libraryURL: URL { root.appending(path: "library.json") }
+    public var lockURL: URL { root.appending(path: ".lock") }
+
+    /// False only before the very first save, which makes it the reliable "first run" signal.
+    public var hasLibrary: Bool {
+        FileManager.default.fileExists(atPath: libraryURL.path(percentEncoded: false))
+    }
+
+    public func prepare() throws {
+        for directory in [soundsDirectory, toolsDirectory] {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        }
+    }
+
+    public func load() throws -> [Sound] {
+        guard FileManager.default.fileExists(atPath: libraryURL.path(percentEncoded: false)) else { return [] }
+        let data = try Data(contentsOf: libraryURL)
+        do {
+            return try Self.decoder().decode([Sound].self, from: data)
+        } catch {
+            // Keep the unreadable file around instead of overwriting it on the next save.
+            let stamp = Int(Date.now.timeIntervalSince1970)
+            let backup = root.appending(path: "library-unreadable-\(stamp).json")
+            try? FileManager.default.moveItem(at: libraryURL, to: backup)
+            throw error
+        }
+    }
+
+    public func save(_ sounds: [Sound]) throws {
+        let data = try Self.encoder().encode(sounds)
+        try data.write(to: libraryURL, options: .atomic)
+    }
+
+    public func fileURL(for sound: Sound) -> URL {
+        soundsDirectory.appending(path: sound.fileName)
+    }
+
+    public func delete(_ sound: Sound) {
+        try? FileManager.default.removeItem(at: fileURL(for: sound))
+    }
+
+    /// Removes whatever a failed or cancelled import left behind. Every import names its files `<id>…`.
+    public func discardFiles(for id: UUID) {
+        let prefix = id.uuidString
+        for url in cachedFiles() where url.lastPathComponent.hasPrefix(prefix) {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
+    /// Deletes cached files no library entry points at (leftovers from a crash mid-download).
+    public func removeOrphans(keeping sounds: [Sound]) {
+        let referenced = Set(sounds.map(\.fileName))
+        for url in cachedFiles() where !referenced.contains(url.lastPathComponent) {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
+    public func cacheSize() -> Int64 {
+        cachedFiles().reduce(into: 0) { total, url in
+            let values = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey])
+            total += Int64(values?.totalFileAllocatedSize ?? 0)
+        }
+    }
+
+    private func cachedFiles() -> [URL] {
+        let contents = try? FileManager.default.contentsOfDirectory(
+            at: soundsDirectory,
+            includingPropertiesForKeys: [.totalFileAllocatedSizeKey],
+            options: [.skipsHiddenFiles]
+        )
+        return contents ?? []
+    }
+
+    private static func encoder() -> JSONEncoder {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        return encoder
+    }
+
+    private static func decoder() -> JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return decoder
+    }
+}

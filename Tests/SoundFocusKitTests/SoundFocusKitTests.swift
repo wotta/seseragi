@@ -1,0 +1,416 @@
+import AVFoundation
+import Foundation
+import Testing
+@testable import SoundFocusKit
+
+// MARK: - Helpers
+
+private func temporaryDirectory() throws -> URL {
+    let url = URL.temporaryDirectory.appending(path: "SoundFocusTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    return url
+}
+
+/// A quiet mono sine wave, cheap to write even when long.
+private func writeTone(seconds: Double, sampleRate: Double = 8_000, to url: URL) throws {
+    let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
+    let frames = AVAudioFrameCount(seconds * sampleRate)
+    let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames)!
+    buffer.frameLength = frames
+    let samples = buffer.floatChannelData![0]
+    for i in 0..<Int(frames) {
+        samples[i] = 0.1 * sin(2 * .pi * 220 * Float(i) / Float(sampleRate))
+    }
+    let file = try AVAudioFile(forWriting: url, settings: format.settings)
+    try file.write(from: buffer)
+}
+
+// MARK: - Links
+
+struct LinkKindTests {
+    @Test func youTubeLinksGoToYTDLP() {
+        let url = URL(string: "https://www.youtube.com/watch?v=jNQXAC9IVRw")!
+        #expect(LinkKind(url.absoluteString) == .video(url))
+    }
+
+    @Test func linksWithoutSchemeGetHTTPS() {
+        #expect(LinkKind("  youtu.be/jNQXAC9IVRw \n")?.url.absoluteString == "https://youtu.be/jNQXAC9IVRw")
+    }
+
+    @Test func audioFileLinksAreDownloadedDirectly() {
+        let url = URL(string: "https://example.com/sounds/Rain.MP3?dl=1")!
+        #expect(LinkKind(url.absoluteString) == .directAudio(url))
+    }
+
+    @Test(arguments: ["", "rain", "ftp://example.com/rain.mp3", "rain sounds 10 hours", "file:///tmp/rain.mp3"])
+    func rejectsThingsThatAreNotWebLinks(_ text: String) {
+        #expect(LinkKind(text) == nil)
+    }
+}
+
+// MARK: - Loop seam
+
+struct LoopBufferTests {
+    @Test func crossfadeHidesTheSeam() throws {
+        // A rising ramp jumps from 1 back to 0 at the loop point: the worst-case click.
+        let format = AVAudioFormat(standardFormatWithSampleRate: 1_000, channels: 1)!
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1_000)!
+        buffer.frameLength = 1_000
+        let samples = buffer.floatChannelData![0]
+        for i in 0..<1_000 { samples[i] = Float(i) / 1_000 }
+
+        LoopBuffer.applySeamCrossfade(to: buffer, frames: 100)
+
+        #expect(buffer.frameLength == 900)
+        #expect(abs(samples[0] - samples[899]) < 0.01, "wrap-around from last to first sample")
+        var largestStep: Float = 0
+        for i in 1..<900 { largestStep = max(largestStep, abs(samples[i] - samples[i - 1])) }
+        #expect(largestStep < 0.025, "no sample-to-sample jump anywhere in the loop")
+    }
+
+    @Test func fadeIsCappedAtAQuarterOfTheClip() {
+        let format = AVAudioFormat(standardFormatWithSampleRate: 1_000, channels: 1)!
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 100)!
+        buffer.frameLength = 100
+        LoopBuffer.applySeamCrossfade(to: buffer, frames: 1_000)
+        #expect(buffer.frameLength == 75)
+    }
+
+    @Test func decodedNoiseLoopIsTrimmedByTheCrossfade() throws {
+        let url = try temporaryDirectory().appending(path: "brown.wav")
+        try NoiseGenerator.write(.brown, to: url)
+
+        let buffer = try LoopBuffer.make(from: url)
+
+        let fullLength = AVAudioFrameCount(NoiseGenerator.duration * 44_100)
+        let fade = AVAudioFrameCount(LoopBuffer.crossfadeDuration(forLoopOf: NoiseGenerator.duration) * 44_100)
+        #expect(buffer.format.channelCount == 2)
+        #expect(buffer.frameLength == fullLength - fade)
+    }
+}
+
+// MARK: - Noise
+
+struct NoiseGeneratorTests {
+    @Test(arguments: NoiseColor.allCases)
+    func staysInRangeAndIsNotSilent(_ color: NoiseColor) {
+        var random = SplitMix64(seed: 42)
+        var samples = [Float](repeating: 0, count: 44_100)
+        samples.withUnsafeMutableBufferPointer { pointer in
+            NoiseGenerator.render(color, into: pointer.baseAddress!, count: pointer.count, random: &random)
+        }
+        let rms = (samples.reduce(0) { $0 + $1 * $1 } / Float(samples.count)).squareRoot()
+        #expect(samples.allSatisfy { (-1...1).contains($0) })
+        #expect(rms > 0.03 && rms < 0.4, "rms \(rms)")
+    }
+}
+
+// MARK: - Store
+
+struct SoundStoreTests {
+    @Test func savesAndLoadsTheLibrary() throws {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        let sound = Sound(
+            id: UUID(), title: "Rain", fileName: "rain.m4a", origin: .video,
+            sourceURL: URL(string: "https://youtu.be/x"), duration: 3600,
+            addedAt: Date(timeIntervalSince1970: 1_700_000_000)
+        )
+        try store.save([sound])
+        #expect(try store.load() == [sound])
+    }
+
+    @Test func cleansUpFailedImportsAndOrphans() throws {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        let keep = Sound(id: UUID(), title: "Keep", fileName: "keep.wav", origin: .file, duration: 1)
+        let failed = UUID()
+        for name in ["keep.wav", "\(failed.uuidString).webm.part", "\(failed.uuidString)-aac.m4a", "stray.mp3"] {
+            FileManager.default.createFile(atPath: store.soundsDirectory.appending(path: name).path(percentEncoded: false), contents: Data([1]))
+        }
+
+        store.discardFiles(for: failed)
+        let afterDiscard = try FileManager.default.contentsOfDirectory(atPath: store.soundsDirectory.path(percentEncoded: false))
+        #expect(Set(afterDiscard) == ["keep.wav", "stray.mp3"])
+
+        store.removeOrphans(keeping: [keep])
+        let afterOrphans = try FileManager.default.contentsOfDirectory(atPath: store.soundsDirectory.path(percentEncoded: false))
+        #expect(afterOrphans == ["keep.wav"])
+    }
+
+    @Test func firstRunIsDetectedFromTheLibraryFileNotUserDefaults() throws {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        #expect(!store.hasLibrary)
+        try store.save([]) // Removing every sound must not count as a first run again.
+        #expect(store.hasLibrary)
+    }
+
+    @Test func onlyOneProcessCanHoldTheStore() throws {
+        let lock = try temporaryDirectory().appending(path: ".lock")
+        #expect(InstanceLock.acquire(at: lock))
+        // flock locks belong to the open file, so a second open conflicts even within one process.
+        #expect(!InstanceLock.acquire(at: lock))
+    }
+
+    @Test func unreadableLibraryIsMovedAsideNotOverwritten() throws {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        try Data("not json".utf8).write(to: store.libraryURL)
+
+        #expect(throws: (any Error).self) { try store.load() }
+        let files = try FileManager.default.contentsOfDirectory(atPath: store.root.path(percentEncoded: false))
+        #expect(files.contains { $0.hasPrefix("library-unreadable-") })
+        #expect(try store.load().isEmpty)
+    }
+}
+
+// MARK: - Processes
+
+struct ProcessRunnerTests {
+    @Test func capturesBothStreamsAndExitCode() async throws {
+        let lines = LineCollector()
+        let output = try await ProcessRunner.run(
+            URL(filePath: "/bin/sh"),
+            arguments: ["-c", "echo one; echo two; echo oops >&2; exit 3"],
+            onLine: { lines.append($0) }
+        )
+        #expect(output.status == 3)
+        #expect(output.stdout == ["one", "two"])
+        #expect(output.stderr == ["oops"])
+        #expect(Set(lines.all) == ["one", "two", "oops"])
+    }
+
+    @Test func cancellingTheTaskKillsTheProcess() async throws {
+        let task = Task { try await ProcessRunner.run(URL(filePath: "/bin/sleep"), arguments: ["30"]) }
+        try await Task.sleep(for: .milliseconds(300))
+        let start = ContinuousClock.now
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(ContinuousClock.now - start < .seconds(5))
+    }
+}
+
+private final class LineCollector: @unchecked Sendable {
+    private let lock = NSLock()
+    private var lines: [String] = []
+    func append(_ line: String) { lock.withLock { lines.append(line) } }
+    var all: [String] { lock.withLock { lines } }
+}
+
+// MARK: - yt-dlp
+
+struct YTDLPTests {
+    @Test func parsesOurTaggedOutput() {
+        #expect(YTDLP.Event(line: "SFTITLE Rain on a tent: 10 hours") == .title("Rain on a tent: 10 hours"))
+        #expect(YTDLP.Event(line: "SFFILE /tmp/a b.m4a") == .file("/tmp/a b.m4a"))
+        #expect(YTDLP.Event(line: "SFPROG 512 2048 12") == .progress(received: 512, total: 2048, secondsLeft: 12))
+        #expect(YTDLP.Event(line: "SFPROG 512 2048 NA") == .progress(received: 512, total: 2048, secondsLeft: nil))
+        #expect(YTDLP.Event(line: "SFPROG 1024 8945229.7 3.0") == .progress(received: 1024, total: 8_945_229, secondsLeft: 3))
+        #expect(YTDLP.Event(line: "SFPROG 512 NA NA") == nil, "no total yet: nothing to show a bar for")
+        #expect(YTDLP.Event(line: "SFPOST started ExtractAudio") == .postprocessing("ExtractAudio"))
+        #expect(YTDLP.Event(line: "SFPOST finished ExtractAudio") == nil)
+        #expect(YTDLP.Event(line: "[youtube] Extracting URL") == nil)
+    }
+
+    @Test func extractsToM4AWhenFFmpegIsAround() {
+        let url = URL(string: "https://youtu.be/abc")!
+        let args = YTDLP.arguments(
+            for: url, outputTemplate: "/cache/ID.%(ext)s",
+            ffmpeg: URL(filePath: "/opt/homebrew/bin/ffmpeg"),
+            jsRuntime: .init(name: "node", url: URL(filePath: "/usr/local/bin/node"))
+        )
+        #expect(args.suffix(2) == ["--", url.absoluteString])
+        #expect(args.contains("-x"))
+        #expect(args.contains("/opt/homebrew/bin/ffmpeg"))
+        #expect(args.contains("node:/usr/local/bin/node"))
+        #expect(args.contains("/cache/ID.%(ext)s"))
+    }
+
+    @Test func sticksToNativeFormatsWithoutFFmpeg() {
+        let args = YTDLP.arguments(for: URL(string: "https://youtu.be/abc")!, outputTemplate: "x", ffmpeg: nil, jsRuntime: nil)
+        #expect(!args.contains("-x"))
+        #expect(!args.contains("--js-runtimes"))
+        #expect(args.contains("bestaudio[ext=m4a]/best[ext=mp4]"))
+    }
+
+    @Test func passesCookiesOnlyWhenChosen() {
+        let url = URL(string: "https://youtu.be/abc")!
+        let none = YTDLP.arguments(for: url, outputTemplate: "x", ffmpeg: nil, jsRuntime: nil)
+        #expect(!none.contains("--cookies-from-browser") && !none.contains("--cookies"))
+
+        let browser = YTDLP.arguments(for: url, outputTemplate: "x", ffmpeg: nil, jsRuntime: nil, cookies: .browser(.chrome))
+        #expect(browser.firstRange(of: ["--cookies-from-browser", "chrome"]) != nil)
+        #expect(browser.suffix(2) == ["--", url.absoluteString])
+
+        let file = YTDLP.arguments(for: url, outputTemplate: "x", ffmpeg: nil, jsRuntime: nil, cookies: .file(URL(filePath: "/tmp/c ookies.txt")))
+        #expect(file.firstRange(of: ["--cookies", "/tmp/c ookies.txt"]) != nil)
+    }
+
+    @Test func recognisesProblemsTheUserCanFix() {
+        let botCheck = [
+            "WARNING: [youtube] abc: Some formats may be missing",
+            "ERROR: [youtube] abc: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication.",
+        ]
+        #expect(YTDLP.failure(botCheck, status: 1) == .signInRequired)
+        #expect(YTDLP.failure(["ERROR: [youtube] abc: Sign in to confirm your age. This video may be inappropriate"], status: 1) == .signInRequired)
+        #expect(YTDLP.failure(["ERROR: could not find firefox cookies database in /Users/x/Library"], status: 1)
+            == .cookiesUnreadable("could not find firefox cookies database in /Users/x/Library"))
+        #expect(YTDLP.failure(["ERROR: [youtube] abc: Video unavailable"], status: 1) == .toolFailed("Video unavailable"))
+    }
+
+    @Test func onlySafariNeedsAFileSystemCheck() {
+        for browser in CookieBrowser.allCases where browser != .safari {
+            #expect(browser.access == .available)
+        }
+        // Safari depends on this process's Full Disk Access; it must never claim cookies are there when they're not.
+        let safari = CookieBrowser.safari.access
+        #expect([.available, .needsFullDiskAccess, .noCookies].contains(safari))
+    }
+
+    @Test func cookieSourceSurvivesARoundTripThroughDefaults() throws {
+        for source in [CookieSource.browser(.brave), .file(URL(filePath: "/tmp/cookies.txt"))] {
+            let data = try JSONEncoder().encode(source)
+            #expect(try JSONDecoder().decode(CookieSource.self, from: data) == source)
+        }
+    }
+
+    @Test func summarisesErrors() {
+        let stderr = ["WARNING: something", "ERROR: [youtube] jNQXAC9IVRw: Video unavailable. This video is private"]
+        #expect(YTDLP.errorSummary(stderr, status: 1) == "Video unavailable. This video is private")
+        #expect(YTDLP.errorSummary(["ERROR: Unsupported URL: https://example.com"], status: 1) == "Unsupported URL: https://example.com")
+        #expect(YTDLP.errorSummary([], status: 2) == "yt-dlp stopped with exit code 2.")
+    }
+}
+
+// MARK: - Importing
+
+struct ImporterTests {
+    private func makeImporter() throws -> Importer {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        // No search directories: behave as if neither yt-dlp nor ffmpeg is installed.
+        return Importer(store: store, tools: ExternalTools(managedDirectory: store.toolsDirectory, searchDirectories: []))
+    }
+
+    @Test func copiesPlayableFilesIntoTheCache() async throws {
+        let importer = try makeImporter()
+        let source = try temporaryDirectory().appending(path: "Soft Rain.wav")
+        try writeTone(seconds: 3, to: source)
+        let id = UUID()
+
+        let imported = try await importer.importFile(at: source, id: id)
+
+        #expect(imported.title == "Soft Rain")
+        #expect(imported.fileName == "\(id.uuidString).wav")
+        #expect(abs(imported.duration - 3) < 0.01)
+        #expect(FileManager.default.fileExists(atPath: importer.store.soundsDirectory.appending(path: imported.fileName).path(percentEncoded: false)))
+    }
+
+    @Test func rejectsUnplayableFilesWhenFFmpegIsMissing() async throws {
+        let importer = try makeImporter()
+        let source = try temporaryDirectory().appending(path: "notes.ogg")
+        try Data("definitely not audio".utf8).write(to: source)
+
+        await #expect(throws: SoundFocusError.unsupportedFormat("ogg")) {
+            try await importer.importFile(at: source, id: UUID())
+        }
+        let leftovers = try FileManager.default.contentsOfDirectory(atPath: importer.store.soundsDirectory.path(percentEncoded: false))
+        #expect(leftovers.isEmpty)
+    }
+
+    @Test func convertsWithFFmpegWhenAvailable() async throws {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        let tools = ExternalTools(managedDirectory: store.toolsDirectory)
+        try #require(tools.ffmpeg() != nil, "ffmpeg not installed")
+        let importer = Importer(store: store, tools: tools)
+
+        // WebM/Opus (YouTube's usual audio format) is something AVAudioFile can't open, so this has to go through ffmpeg.
+        let source = try temporaryDirectory().appending(path: "tone.webm")
+        let result = try await ProcessRunner.run(tools.ffmpeg()!, arguments: [
+            "-nostdin", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2",
+            "-c:a", "libopus", source.path(percentEncoded: false),
+        ])
+        try #require(result.status == 0, "ffmpeg can't write opus: \(result.stderr)")
+
+        let id = UUID()
+        let imported = try await importer.importFile(at: source, id: id)
+        #expect(imported.fileName == "\(id.uuidString)-aac.m4a")
+        #expect(abs(imported.duration - 2) < 0.1)
+    }
+
+    @Test func generatesNoise() async throws {
+        let importer = try makeImporter()
+        let imported = try await importer.generateNoise(.pink, id: UUID())
+        #expect(imported.title == "Pink Noise")
+        #expect(Importer.playableDuration(of: importer.store.soundsDirectory.appending(path: imported.fileName)) == NoiseGenerator.duration)
+    }
+}
+
+// MARK: - Playback
+
+/// Drives the real audio engine at zero volume.
+@MainActor
+@Suite(.serialized, .enabled(if: ProcessInfo.processInfo.environment["CI"] == nil))
+struct LoopPlayerTests {
+    @Test func loopsShortClipsFromMemory() async throws {
+        let url = try temporaryDirectory().appending(path: "short.wav")
+        try writeTone(seconds: 5, to: url)
+        let player = LoopPlayer()
+        player.volume = 0
+
+        try await player.play(url)
+        #expect(player.state == .playing)
+        #expect(player.currentURL == url)
+
+        await player.pause()
+        #expect(player.state == .paused)
+        try await player.resume()
+        #expect(player.state == .playing)
+
+        await player.stop()
+        #expect(player.state == .idle)
+        #expect(player.currentURL == nil)
+    }
+
+    @Test func streamsLongFilesFromDisk() async throws {
+        let url = try temporaryDirectory().appending(path: "long.wav")
+        try writeTone(seconds: LoopBuffer.maximumDuration + 10, to: url)
+        let player = LoopPlayer()
+        player.volume = 0
+
+        try await player.play(url)
+        #expect(player.state == .playing)
+        await player.stop()
+        #expect(player.state == .idle)
+    }
+
+    @Test func switchingSoundsKeepsOnlyTheLastOne() async throws {
+        let directory = try temporaryDirectory()
+        let first = directory.appending(path: "a.wav")
+        let second = directory.appending(path: "b.wav")
+        try writeTone(seconds: 3, to: first)
+        try writeTone(seconds: 3, to: second)
+        let player = LoopPlayer()
+        player.volume = 0
+
+        // The second request arrives while the first one is still decoding: last request wins.
+        let firstRequest = Task { try await player.play(first) }
+        await Task.yield()
+        try await player.play(second)
+        try await firstRequest.value
+
+        #expect(player.state == .playing)
+        #expect(player.currentURL == second)
+        await player.stop()
+    }
+
+    @Test func missingFilesThrowAndLeaveThePlayerIdle() async {
+        let player = LoopPlayer()
+        await #expect(throws: (any Error).self) {
+            try await player.play(URL(filePath: "/nonexistent/sound.wav"))
+        }
+        #expect(player.state == .idle)
+    }
+}
