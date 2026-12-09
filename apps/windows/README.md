@@ -116,4 +116,4 @@ output at zero volume) and writes the results.
 - `tests/Seseragi.Core.Tests`: xUnit tests for the engine.
 
 The app draws its own icons from the logo's geometry (`IconRenderer.cs`, after
-`Support/Logo/icon.svg`); `Seseragi.exe --write-icon <path>` writes the `.ico` the build uses.
+`assets/logo/icon.svg`); `Seseragi.exe --write-icon <path>` writes the `.ico` the build uses.

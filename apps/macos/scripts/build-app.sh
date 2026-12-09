@@ -13,7 +13,7 @@ cp "$BIN_DIR/Seseragi" "$APP/Contents/MacOS/Seseragi"
 cp Support/Info.plist "$APP/Contents/Info.plist"
 cp Support/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # For `seseragi skill install`, which must work without this repository.
-cp skills/seseragi/SKILL.md "$APP/Contents/Resources/SKILL.md"
+cp ../../skills/seseragi/SKILL.md "$APP/Contents/Resources/SKILL.md"
 # Sign with a real identity when there is one: macOS ties permissions such as Full Disk Access
 # to the signature, and an ad-hoc signature changes with every build. Override with SIGN_IDENTITY.
 IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk -F'"' '/Apple Development/ { print $2; exit }')}"
