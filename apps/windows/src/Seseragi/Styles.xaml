@@ -185,12 +185,12 @@
                     <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="1" CornerRadius="5">
                         <Grid>
-                            <!-- Typed text starts 2 px in; the placeholder 2 px further, so the caret sits just
-                                 before it, as in Windows' own fields, rather than on its first letter. -->
+                            <!-- WPF applies the TextBox's Padding inside the content host itself, plus 2 px of its
+                                 own; the placeholder gets the same, so it sits exactly where typed text will. -->
                             <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}" Foreground="{DynamicResource TertiaryForeground}"
-                                       Margin="{TemplateBinding Padding}" Padding="4,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                       Margin="{TemplateBinding Padding}" Padding="2,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
                                        Visibility="Collapsed" TextTrimming="CharacterEllipsis" />
-                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
