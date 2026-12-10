@@ -16,6 +16,12 @@ Everything the Mac app does, the Windows way:
 - **Follows your output device.** Plug in headphones and the sound moves along, from where it was.
 - **Focus timer** with checklist, chime, "Pause sounds during breaks" and **Lock at break** (a 5 or
   10 second countdown, then Windows locks).
+- **Sound Studio.** **+ › Create a Sound…** opens a window to mix your own sound from real recordings:
+  rain, thunder, wind, waves, a campfire, birds, wind chimes, bells, guitar, hand drums, a city and more,
+  each with volume, density and character sliders, presets and a live preview. **Add to Library** renders
+  a 90-second loop that repeats without a seam. The recordings (about 31 MB) download the first time the
+  studio opens, into `%APPDATA%\Seseragi\Studio`; until then it synthesizes every layer. See the
+  [main README](../../README.md#sound-studio).
 - Download progress, a sleep timer, fades on play and pause, **Start with Windows**.
 
 The tray icon shows the logo, filled while a sound plays; a download arrow while something imports;
@@ -109,9 +115,11 @@ output at zero volume) and writes the results.
 
 - `src/Seseragi.Core`: the engine, platform-neutral so its tests run anywhere. The library and
   cache, imports through yt-dlp and ffmpeg, the pomodoro round, the checklist store, `seseragi todo`
-  and `seseragi skill`. A close port of the Mac app's `SeseragiKit`.
+  and `seseragi skill`, and the Sound Studio's renderer (`SoundscapeRenderer`, `SampleLibrary`,
+  `SoundPack`). A close port of the Mac app's `SeseragiKit`.
 - `src/Seseragi`: the WPF tray app. `Audio/` loops on WASAPI through
-  [NAudio](https://github.com/naudio/NAudio), with Media Foundation decoding.
+  [NAudio](https://github.com/naudio/NAudio), with Media Foundation decoding; it also decodes the
+  studio's recordings and plays its live preview (`SoundscapePreview`). `StudioWindow` is the studio.
 - `src/Seseragi.Cli`: the `seseragi` command, `SeseragiCli.exe` next to the app (so a bundled .NET is
   shared, and it doesn't clash with `Seseragi.exe`: Windows names ignore case), with small `seseragi.cmd`
   and `seseragi` launchers in `bin\`, which goes on PATH.

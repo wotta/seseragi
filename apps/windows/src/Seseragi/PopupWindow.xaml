@@ -199,7 +199,7 @@
                     <TextBlock Style="{StaticResource Icon}" FontSize="22" Text="&#xE9E9;" Foreground="{DynamicResource TertiaryForeground}" />
                     <TextBlock Text="No sounds yet" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
                     <TextBlock Style="{StaticResource Caption}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,4,0,0"
-                               Text="Drop audio files here, paste a YouTube link below, or add built-in noise with +." />
+                               Text="Drop audio files here, paste a YouTube link below, or create a sound of your own with +." />
                 </StackPanel>
                 <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" Padding="6"
                               Visibility="{Binding Sounds.IsEmpty, Converter={StaticResource Visible}, ConverterParameter=invert}">
@@ -221,7 +221,7 @@
                             ToolTip="Download and cache this link" IsEnabled="{Binding Sounds.LinkText, Converter={StaticResource Truthy}}">
                         <TextBlock Style="{StaticResource Icon}" FontSize="16" Text="&#xE896;" Foreground="{DynamicResource Accent}" />
                     </Button>
-                    <Button x:Name="AddButton" Grid.Column="2" Style="{StaticResource IconButton}" Click="Add_Click" ToolTip="Add files or built-in noise">
+                    <Button x:Name="AddButton" Grid.Column="2" Style="{StaticResource IconButton}" Click="Add_Click" ToolTip="Create a sound, or add files or built-in noise">
                         <TextBlock Style="{StaticResource Icon}" FontSize="16" Text="&#xE710;" />
                     </Button>
                 </Grid>

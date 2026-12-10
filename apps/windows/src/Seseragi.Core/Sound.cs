@@ -10,7 +10,7 @@ public enum SoundOrigin
     Link,
     /// <summary>Extracted from a video page (YouTube, SoundCloud, …) with yt-dlp.</summary>
     Video,
-    /// <summary>Rendered by Seseragi itself (white/pink/brown noise).</summary>
+    /// <summary>Rendered by Seseragi itself: white/pink/brown noise, or a Sound Studio mix (with a recipe).</summary>
     Generated,
 }
 
@@ -25,6 +25,8 @@ public sealed record Sound
     [JsonPropertyName("sourceURL")] public Uri? SourceUrl { get; init; }
     [JsonPropertyName("duration")] public double Duration { get; init; }
     [JsonPropertyName("addedAt")] public DateTimeOffset AddedAt { get; init; } = DateTimeOffset.Now;
+    /// <summary>How a Sound Studio mix was made, so it can be opened there again. Null for everything else.</summary>
+    [JsonPropertyName("recipe")] public Soundscape? Recipe { get; init; }
 
     /// <summary>"3:20", or "1:02:03" past the hour.</summary>
     public string FormattedDuration
@@ -42,7 +44,7 @@ public sealed record Sound
     public string SourceLabel => Origin switch
     {
         SoundOrigin.File => "File",
-        SoundOrigin.Generated => "Built-in",
+        SoundOrigin.Generated => Recipe is null ? "Built-in" : "Sound Studio",
         _ => SourceUrl is { } url ? StripWww(url.Host) : "Web",
     };
 

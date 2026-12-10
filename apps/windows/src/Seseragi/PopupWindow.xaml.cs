@@ -19,6 +19,7 @@ public partial class PopupWindow : Window
 
     public AppModel Sounds { get; }
     public FocusModel Timer { get; }
+    public StudioModel Studio { get; }
     public event Action? QuitRequested;
 
     readonly DispatcherTimer statusTimer;
@@ -30,10 +31,11 @@ public partial class PopupWindow : Window
     /// <summary>Set once the constructor has filled in the controls, so doing that doesn't count as a change.</summary>
     bool ready;
 
-    public PopupWindow(AppModel sounds, FocusModel focus)
+    public PopupWindow(AppModel sounds, FocusModel focus, StudioModel studio)
     {
         Sounds = sounds;
         Timer = focus;
+        Studio = studio;
         InitializeComponent();
         DataContext = this;
 
@@ -245,6 +247,7 @@ public partial class PopupWindow : Window
     ContextMenu SoundMenu(SoundRow row)
     {
         var menu = new ContextMenu();
+        if (row.HasRecipe) menu.Items.Add(Item("Open in Sound Studio…", () => OpenStudio(row.Sound)));
         menu.Items.Add(Item("Rename…", () => Sounds.BeginRename(row)));
         menu.Items.Add(Item("Show in File Explorer", () => Sounds.ShowInExplorer(row)));
         if (row.HasSource) menu.Items.Add(Item("Open Original Link", () => Sounds.OpenSource(row)));
@@ -303,6 +306,7 @@ public partial class PopupWindow : Window
     void Add_Click(object sender, RoutedEventArgs e)
     {
         var menu = new ContextMenu();
+        menu.Items.Add(Item("Create a Sound…", () => OpenStudio(null)));
         menu.Items.Add(Item("Choose Audio Files…", ChooseFiles));
         menu.Items.Add(new Separator());
         menu.Items.Add(SectionHeader("Built-in Noise"));
@@ -677,6 +681,13 @@ public partial class PopupWindow : Window
     }
 
     // MARK: Footer
+
+    /// <summary>The studio is a window of its own: the popup gets out of its way.</summary>
+    void OpenStudio(Sound? remixing)
+    {
+        Hide();
+        Studio.Show(remixing);
+    }
 
     void RevealCache_Click(object sender, RoutedEventArgs e) => Sounds.RevealCache();
     void GitHub_Click(object sender, RoutedEventArgs e) => AppModel.Open(Repository);

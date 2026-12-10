@@ -13,6 +13,7 @@ public partial class App : Application
     EventWaitHandle? showSignal;
     AppModel? model;
     FocusModel? focus;
+    StudioModel? studio;
     TrayIcon? tray;
     PopupWindow? popup;
 
@@ -30,6 +31,7 @@ public partial class App : Application
 
         var store = SoundStore.Standard();
         store.Prepare();
+        SampleLibrary.Configure(new Audio.MediaFoundationSampleDecoder());
 
 #if DEBUG
         if (e.Args.Length == 2 && e.Args[0] == "--self-test")
@@ -49,9 +51,10 @@ public partial class App : Application
             var demoModel = new AppModel(Dispatcher, store);
             var demoFocus = new FocusModel(Dispatcher, demoModel, new FocusTaskStore(Path.Combine(store.Root, "focus-tasks.json")));
             demoModel.Player.Volume = 0; // Rendering plays a sound for a moment; keep it silent.
+            var demoStudio = new StudioModel(demoModel);
             Dispatcher.BeginInvoke(async () =>
             {
-                try { await DevTools.RenderAsync(folder, demoModel, demoFocus); }
+                try { await DevTools.RenderAsync(folder, demoModel, demoFocus, demoStudio); }
                 catch (Exception error) { File.WriteAllText(Path.Combine(folder, "error.txt"), error.ToString()); }
                 demoFocus.Dispose();
                 demoModel.Player.Dispose();
@@ -76,7 +79,8 @@ public partial class App : Application
         Theme.Apply(Resources);
         model = new AppModel(Dispatcher, store);
         focus = new FocusModel(Dispatcher, model, new FocusTaskStore(Path.Combine(store.Root, "focus-tasks.json")));
-        popup = new PopupWindow(model, focus);
+        studio = new StudioModel(model);
+        popup = new PopupWindow(model, focus, studio);
         tray = new TrayIcon(model, focus);
         tray.Clicked += point => popup.Toggle(point);
         tray.OpenRequested += () => popup.ShowNearTray(System.Windows.Forms.Cursor.Position);
@@ -110,6 +114,7 @@ public partial class App : Application
             {
                 Theme.Apply(Resources);
                 tray?.Refresh(force: true);
+                foreach (var window in Windows.OfType<StudioWindow>()) window.ApplyTitleBarTheme();
             });
         }
     }
@@ -117,6 +122,7 @@ public partial class App : Application
     async void Quit()
     {
         popup?.Hide();
+        studio?.Close();
         if (model is not null) await model.Player.StopAsync(0.3);
         Shutdown();
     }
@@ -126,6 +132,7 @@ public partial class App : Application
         SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
         tray?.Dispose();
         focus?.Dispose();
+        studio?.Preview.Dispose();
         model?.Player.Dispose();
         instance?.Dispose();
         base.OnExit(e);
