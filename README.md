@@ -34,9 +34,36 @@ settings along. The old `soundfocus` command keeps working if you had it.
   files (10-hour rain videos) stream from disk with the next pass already queued.
 - **Download progress** for every import ("45% of 106 MB · 2 min left"), and a download arrow in
   the menu bar while something is importing.
+- **Sound Studio.** Make a sound of your own: **+ › Create a Sound…** (macOS). See below.
 - **Focus timer.** A pomodoro timer with a checklist, under the **Focus** tab. See below.
 - Fades on play and pause, a sleep timer, follows output device changes (AirPods and the like),
   open at login.
+
+## Sound Studio
+
+Mix your own background sound from real recordings: rain, thunder, wind, ocean waves, a stream,
+a campfire, falling leaves, birds and crickets; wind chimes, temple bells, a singing bowl, guitar
+and hand drums; and a city. Each layer has three sliders: volume, how much is going on
+(drops, gusts, strikes, tempo) and its character (pitch, brightness, how close it is). The
+bells, bowl and guitar are retuned to a shared key and play a pentatonic scale, so they never
+clash.
+
+Press **Preview** to hear it while you move the sliders, start from a preset, or roll the dice for
+a new variation of the same mix. **Add to Library** renders a 90-second loop that repeats without a
+seam. Textures are stitched from random slices of several recordings and events are scattered
+with small changes in pitch, level and place, so no two mixes are alike. To change a sound later,
+choose **Open in Sound Studio…** from its menu.
+
+The recordings are CC0, from [Freesound](https://freesound.org): see
+[assets/sounds/CREDITS.md](assets/sounds/CREDITS.md). They aren't in the repository or the app:
+the studio downloads them (about 31 MB) the first time it opens, into `Studio/` in the app's data
+folder. Until then, or without a connection, it synthesizes every layer.
+
+`assets/sounds/fetch-sounds.py` downloads, trims and normalises them from a list of Freesound ids,
+so swapping one is a one-line change. `assets/sounds/pack-sounds.py` zips the result for a
+`sounds-v<N>` GitHub release; put its version, size and SHA-256 in `SoundPack.swift`.
+
+The Sound Studio is on macOS for now.
 
 ## Focus timer
 
@@ -144,6 +171,11 @@ skill in `skills/`, and the logo in `assets/logo`.
 - `apps/macos/Sources/SeseragiKit`: the engine, with tests.
   - `LoopPlayer`: gapless looping on `AVAudioEngine`, fades, device changes.
   - `LoopBuffer`: in-memory loops with a crossfaded seam.
+  - `SoundscapeRenderer`, `SampleLibrary`, `SoundPack`, `SoundscapePreview`: the Sound Studio's
+    engine (real recordings, with a synthesizer as fallback), its recordings and their download,
+    and the live preview.
+    Renders are exactly periodic; the saved WAV is laid out so `LoopBuffer`'s crossfade puts
+    it back together sample for sample.
   - `Importer`, `YTDLP`, `ExternalTools`: getting audio into the cache.
   - `SoundStore`: the library and cache on disk.
 - `apps/macos/Sources/Seseragi`: the SwiftUI `MenuBarExtra` app.

@@ -188,7 +188,7 @@ private struct EmptyLibraryView: View {
                 .foregroundStyle(.tertiary)
             Text("No sounds yet")
                 .font(.subheadline.weight(.medium))
-            Text("Drop audio files here, paste a YouTube link below, or add built-in noise with +.")
+            Text("Drop audio files here, paste a YouTube link below, or create a sound of your own with +.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -284,8 +284,12 @@ private struct SoundRow: View {
 private struct SoundActions: View {
     let sound: Sound
     @Environment(AppModel.self) private var model
+    @Environment(StudioModel.self) private var studio
 
     var body: some View {
+        if sound.recipe != nil {
+            Button("Open in Sound Studio…") { studio.show(remixing: sound) }
+        }
         Button("Rename…") { model.renamingID = sound.id }
         Button("Show in Finder") { model.revealInFinder(sound) }
         if sound.sourceURL != nil {
@@ -368,6 +372,7 @@ private struct ImportRow: View {
 
 private struct AddSoundView: View {
     @Environment(AppModel.self) private var model
+    @Environment(StudioModel.self) private var studio
 
     var body: some View {
         @Bindable var model = model
@@ -383,6 +388,7 @@ private struct AddSoundView: View {
             .disabled(model.linkText.trimmingCharacters(in: .whitespaces).isEmpty)
             .help("Download and cache this link")
             Menu {
+                Button("Create a Sound…") { studio.show() }
                 Button("Choose Audio Files…", action: model.chooseFiles)
                 Section("Built-in Noise") {
                     ForEach(NoiseColor.allCases, id: \.self) { color in
@@ -414,7 +420,7 @@ private struct AddSoundView: View {
             .menuIndicator(.hidden)
             .fixedSize()
             .pointingHandOnHover()
-            .help("Add files or built-in noise")
+            .help("Create a sound, or add files or built-in noise")
         }
     }
 }
@@ -611,7 +617,7 @@ extension Sound {
     var sourceLabel: String {
         switch origin {
         case .file: "File"
-        case .generated: "Built-in"
+        case .generated: recipe == nil ? "Built-in" : "Sound Studio"
         case .link, .video: sourceURL?.host()?.replacing(/^www\./, with: "") ?? "Web"
         }
     }
@@ -619,7 +625,7 @@ extension Sound {
     var symbolName: String {
         switch origin {
         case .file: "music.note"
-        case .generated: "waveform"
+        case .generated: recipe == nil ? "waveform" : "slider.horizontal.3"
         case .link: "link"
         case .video: "play.rectangle"
         }

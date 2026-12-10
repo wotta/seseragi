@@ -1,0 +1,1390 @@
+{
+ "sounds": [
+  {
+   "file": "rain/rain-light-2-rural-200273.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 200273,
+    "name": "Rain light 2 (rural)",
+    "author": "jmbphilmes",
+    "url": "https://freesound.org/people/jmbphilmes/sounds/200273/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "rain/rain-light-1-rural-200271.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 200271,
+    "name": "Rain light 1 (rural)",
+    "author": "jmbphilmes",
+    "url": "https://freesound.org/people/jmbphilmes/sounds/200271/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "rain/light-rain-607070.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 607070,
+    "name": "Light rain",
+    "author": "morsine",
+    "url": "https://freesound.org/people/morsine/sounds/607070/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "rain/rain-03-56308.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 56308,
+    "name": "Rain_03.wav",
+    "author": "Q.K.",
+    "url": "https://freesound.org/people/Q.K./sounds/56308/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "rain/rain-06-56311.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 56311,
+    "name": "Rain_06.wav",
+    "author": "Q.K.",
+    "url": "https://freesound.org/people/Q.K./sounds/56311/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "rain/hard-rain-255900.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 255900,
+    "name": "Hard rain.wav",
+    "author": "barkenov",
+    "url": "https://freesound.org/people/barkenov/sounds/255900/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "rain/1-minute-rain-medium-188655.m4a",
+   "layer": "rain",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 188655,
+    "name": "1 Minute Rain (Medium)",
+    "author": "yzhamua",
+    "url": "https://freesound.org/people/yzhamua/sounds/188655/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/distant-thunder-3-581124.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "distant"
+   ],
+   "source": {
+    "id": 581124,
+    "name": "Distant Thunder 3",
+    "author": "Fission9",
+    "url": "https://freesound.org/people/Fission9/sounds/581124/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/distant-thunder-4-581125.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "distant"
+   ],
+   "source": {
+    "id": 581125,
+    "name": "Distant Thunder 4",
+    "author": "Fission9",
+    "url": "https://freesound.org/people/Fission9/sounds/581125/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/distant-thunder-1-581122.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "distant"
+   ],
+   "source": {
+    "id": 581122,
+    "name": "Distant Thunder 1",
+    "author": "Fission9",
+    "url": "https://freesound.org/people/Fission9/sounds/581122/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/thunder-rumble-486557.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "distant"
+   ],
+   "source": {
+    "id": 486557,
+    "name": "thunder.rumble.ogg",
+    "author": "xUMR",
+    "url": "https://freesound.org/people/xUMR/sounds/486557/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/rolling-distant-thunder-in-heavy-rain-06-778374.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "distant"
+   ],
+   "source": {
+    "id": 778374,
+    "name": "Rolling_Distant_Thunder_In_Heavy_Rain_06",
+    "author": "BlondPanda",
+    "url": "https://freesound.org/people/BlondPanda/sounds/778374/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/thunder-close-505113.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "close"
+   ],
+   "source": {
+    "id": 505113,
+    "name": "Thunder, Close",
+    "author": "Fission9",
+    "url": "https://freesound.org/people/Fission9/sounds/505113/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/thunderclap-534023.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "close"
+   ],
+   "source": {
+    "id": 534023,
+    "name": "Thunderclap",
+    "author": "Fission9",
+    "url": "https://freesound.org/people/Fission9/sounds/534023/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/thunder-clap-and-rumble-3-521096.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "close"
+   ],
+   "source": {
+    "id": 521096,
+    "name": "Thunder Clap And Rumble #3",
+    "author": "Kinoton",
+    "url": "https://freesound.org/people/Kinoton/sounds/521096/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/200817-thunder-pretty-close-crack-4pm-567945.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "close"
+   ],
+   "source": {
+    "id": 567945,
+    "name": "200817 Thunder, pretty close crack 4pm.flac",
+    "author": "TRP",
+    "url": "https://freesound.org/people/TRP/sounds/567945/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "thunder/th-loud-2689.m4a",
+   "layer": "thunder",
+   "kind": "shot",
+   "tags": [
+    "close"
+   ],
+   "source": {
+    "id": 2689,
+    "name": "th_loud.wav",
+    "author": "Pingel",
+    "url": "https://freesound.org/people/Pingel/sounds/2689/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "wind/soft-wind-459977.m4a",
+   "layer": "wind",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 459977,
+    "name": "Soft Wind",
+    "author": "florianreichelt",
+    "url": "https://freesound.org/people/florianreichelt/sounds/459977/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "wind/breeze-181801.m4a",
+   "layer": "wind",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 181801,
+    "name": "breeze.wav",
+    "author": "keweldog",
+    "url": "https://freesound.org/people/keweldog/sounds/181801/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "wind/strong-wind-459981.m4a",
+   "layer": "wind",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 459981,
+    "name": "Strong Wind",
+    "author": "florianreichelt",
+    "url": "https://freesound.org/people/florianreichelt/sounds/459981/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "wind/wind-2-390740.m4a",
+   "layer": "wind",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 390740,
+    "name": "Wind 2.mp3",
+    "author": "FunWithSound",
+    "url": "https://freesound.org/people/FunWithSound/sounds/390740/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "ocean/gentle-small-waves-lapping-on-shore-352356.m4a",
+   "layer": "ocean",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 352356,
+    "name": "Gentle small waves lapping on shore.wav",
+    "author": "Alex_hears_things",
+    "url": "https://freesound.org/people/Alex_hears_things/sounds/352356/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "ocean/gentle-waves-quiet-beach-376795.m4a",
+   "layer": "ocean",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 376795,
+    "name": "Gentle Waves - Quiet Beach",
+    "author": "amholma",
+    "url": "https://freesound.org/people/amholma/sounds/376795/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "ocean/waves-1-241824.m4a",
+   "layer": "ocean",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 241824,
+    "name": "waves_1.wav",
+    "author": "haldigital97",
+    "url": "https://freesound.org/people/haldigital97/sounds/241824/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "ocean/big-waves-hit-land-412308.m4a",
+   "layer": "ocean",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 412308,
+    "name": "Big waves hit land.wav",
+    "author": "straget",
+    "url": "https://freesound.org/people/straget/sounds/412308/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "stream/gentle-stream-natural-stream-sound-446019.m4a",
+   "layer": "stream",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 446019,
+    "name": "Gentle Stream Natural Stream Sound",
+    "author": "BurghRecords",
+    "url": "https://freesound.org/people/BurghRecords/sounds/446019/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "stream/stream-running-into-pond-236981.m4a",
+   "layer": "stream",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 236981,
+    "name": "Stream Running Into Pond",
+    "author": "mhtaylor67",
+    "url": "https://freesound.org/people/mhtaylor67/sounds/236981/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "stream/stream-river-water-up-close-433589.m4a",
+   "layer": "stream",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 433589,
+    "name": "Stream River Water Up Close",
+    "author": "jackthemurray",
+    "url": "https://freesound.org/people/jackthemurray/sounds/433589/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "stream/small-rocks-in-a-creek-191360.m4a",
+   "layer": "stream",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 191360,
+    "name": "Small Rocks in a Creek",
+    "author": "Hitrison",
+    "url": "https://freesound.org/people/Hitrison/sounds/191360/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "fire/campfire-350757.m4a",
+   "layer": "fire",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 350757,
+    "name": "campfire.wav",
+    "author": "aerror",
+    "url": "https://freesound.org/people/aerror/sounds/350757/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "fire/campfire-02-729396.m4a",
+   "layer": "fire",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 729396,
+    "name": "Campfire 02",
+    "author": "HECKFRICKER",
+    "url": "https://freesound.org/people/HECKFRICKER/sounds/729396/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "fire/fire-crackles-563766.m4a",
+   "layer": "fire",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 563766,
+    "name": "fire crackles",
+    "author": "florianreichelt",
+    "url": "https://freesound.org/people/florianreichelt/sounds/563766/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "fire/fireplace-burning-414482.m4a",
+   "layer": "fire",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 414482,
+    "name": "Fireplace burning",
+    "author": "giddster",
+    "url": "https://freesound.org/people/giddster/sounds/414482/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "fire/crackling-fire-204348.m4a",
+   "layer": "fire",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 204348,
+    "name": "Crackling Fire",
+    "author": "Sauron974",
+    "url": "https://freesound.org/people/Sauron974/sounds/204348/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/leaves-362253-1.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 362253,
+    "name": "leaves.mp3",
+    "author": "DSOADigital",
+    "url": "https://freesound.org/people/DSOADigital/sounds/362253/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/leaves-362253-2.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 362253,
+    "name": "leaves.mp3",
+    "author": "DSOADigital",
+    "url": "https://freesound.org/people/DSOADigital/sounds/362253/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/leaves-rustling-edited-443065.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 443065,
+    "name": "Leaves_Rustling_Edited.wav",
+    "author": "AmberdeMeillon",
+    "url": "https://freesound.org/people/AmberdeMeillon/sounds/443065/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/rustling-leaves-437356.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 437356,
+    "name": "Rustling leaves",
+    "author": "giddster",
+    "url": "https://freesound.org/people/giddster/sounds/437356/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/bushes-rustling-117884-1.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 117884,
+    "name": "Bushes Rustling.WAV",
+    "author": "G.Lamont",
+    "url": "https://freesound.org/people/G.Lamont/sounds/117884/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/bushes-rustling-117884-2.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 117884,
+    "name": "Bushes Rustling.WAV",
+    "author": "G.Lamont",
+    "url": "https://freesound.org/people/G.Lamont/sounds/117884/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/bushes-rustling-117884-3.m4a",
+   "layer": "leaves",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 117884,
+    "name": "Bushes Rustling.WAV",
+    "author": "G.Lamont",
+    "url": "https://freesound.org/people/G.Lamont/sounds/117884/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "leaves/autumn-wind-and-dry-leaves-457318.m4a",
+   "layer": "leaves",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 457318,
+    "name": "Autumn wind and dry leaves.wav",
+    "author": "Stek59",
+    "url": "https://freesound.org/people/Stek59/sounds/457318/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "birds/forest-bird-2-462136.m4a",
+   "layer": "birds",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 462136,
+    "name": "forest-bird (2).WAV",
+    "author": "sama66",
+    "url": "https://freesound.org/people/sama66/sounds/462136/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "birds/bird-chirping-466172.m4a",
+   "layer": "birds",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 466172,
+    "name": "Bird_Chirping.WAV",
+    "author": "georgisound",
+    "url": "https://freesound.org/people/georgisound/sounds/466172/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "birds/the-song-of-an-eurasian-wren-853671.m4a",
+   "layer": "birds",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 853671,
+    "name": "The song of an Eurasian Wren",
+    "author": "hoshisato",
+    "url": "https://freesound.org/people/hoshisato/sounds/853671/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "birds/birds-in-spring-scotland-463903.m4a",
+   "layer": "birds",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 463903,
+    "name": "Birds In Spring (Scotland)",
+    "author": "BurghRecords",
+    "url": "https://freesound.org/people/BurghRecords/sounds/463903/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "birds/dawn-chorus-birdsong-573080.m4a",
+   "layer": "birds",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 573080,
+    "name": "Dawn Chorus Birdsong",
+    "author": "squashy555",
+    "url": "https://freesound.org/people/squashy555/sounds/573080/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "crickets/crickets-at-night-clean-sound-522298.m4a",
+   "layer": "crickets",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 522298,
+    "name": "Crickets At Night - Clean sound",
+    "author": "Defelozedd94",
+    "url": "https://freesound.org/people/Defelozedd94/sounds/522298/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "crickets/night-crickets-back-porch-333221.m4a",
+   "layer": "crickets",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 333221,
+    "name": "Night Crickets Back Porch.aiff",
+    "author": "hdfreema",
+    "url": "https://freesound.org/people/hdfreema/sounds/333221/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "crickets/forest-at-night-crickets-cicadas-and-ins-328293.m4a",
+   "layer": "crickets",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 328293,
+    "name": "Forest at night, crickets, cicadas and insects in the Sian Ka'an Biosphere Reserve",
+    "author": "felix.blume",
+    "url": "https://freesound.org/people/felix.blume/sounds/328293/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "windChimes/wind-chimes-3-quiet-437335.m4a",
+   "layer": "windChimes",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 437335,
+    "name": "Wind chimes 3 (quiet)",
+    "author": "giddster",
+    "url": "https://freesound.org/people/giddster/sounds/437335/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "windChimes/wind-chimes-rough-398495.m4a",
+   "layer": "windChimes",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 398495,
+    "name": "wind chimes - rough.wav",
+    "author": "Anthousai",
+    "url": "https://freesound.org/people/Anthousai/sounds/398495/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "windChimes/wind-chimes-1-437337.m4a",
+   "layer": "windChimes",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 437337,
+    "name": "Wind chimes 1",
+    "author": "giddster",
+    "url": "https://freesound.org/people/giddster/sounds/437337/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "windChimes/wind-chimes-196712.m4a",
+   "layer": "windChimes",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 196712,
+    "name": "Wind Chimes",
+    "author": "Littleboot",
+    "url": "https://freesound.org/people/Littleboot/sounds/196712/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "bells/bell-at-daitokuji-temple-kyoto-131348.m4a",
+   "layer": "bells",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 131348,
+    "name": "Bell at Daitokuji temple,kyoto.wav",
+    "author": "nahmandub",
+    "url": "https://freesound.org/people/nahmandub/sounds/131348/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "bells/temple-bell-002-668647.m4a",
+   "layer": "bells",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 668647,
+    "name": "temple_bell_002.wav",
+    "author": "tec_studio",
+    "url": "https://freesound.org/people/tec_studio/sounds/668647/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "bells/burmabell-94024.m4a",
+   "layer": "bells",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 94024,
+    "name": "BurmaBell.aif",
+    "author": "LozKaye",
+    "url": "https://freesound.org/people/LozKaye/sounds/94024/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "bells/montbell-bonsh-von-japan-397352.m4a",
+   "layer": "bells",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 397352,
+    "name": "Montbell (Bonsh\u014d) von Japan",
+    "author": "Vurca",
+    "url": "https://freesound.org/people/Vurca/sounds/397352/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "singingBowl/singing-bowl-strike-sound-271370.m4a",
+   "layer": "singingBowl",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 271370,
+    "name": "singing bowl strike sound",
+    "author": "inoshirodesign",
+    "url": "https://freesound.org/people/inoshirodesign/sounds/271370/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "singingBowl/tibetan-singing-bowl-1-707797.m4a",
+   "layer": "singingBowl",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 707797,
+    "name": "Tibetan_Singing_bowl_1",
+    "author": "TheGreenEyedGhost",
+    "url": "https://freesound.org/people/TheGreenEyedGhost/sounds/707797/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "singingBowl/singing-bowl-strike-879800.m4a",
+   "layer": "singingBowl",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 879800,
+    "name": "Singing Bowl Strike",
+    "author": "Qvantor",
+    "url": "https://freesound.org/people/Qvantor/sounds/879800/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "singingBowl/neptun-solo-07-tibetan-singing-bowl-240934.m4a",
+   "layer": "singingBowl",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 240934,
+    "name": "NEPTUN-Solo-07 Tibetan Singing Bowl",
+    "author": "the_very_Real_Horst",
+    "url": "https://freesound.org/people/the_very_Real_Horst/sounds/240934/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "singingBowl/singing-bell-hit-2-202017.m4a",
+   "layer": "singingBowl",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 202017,
+    "name": "singing bell hit 2.wav",
+    "author": "ryancacophony",
+    "url": "https://freesound.org/people/ryancacophony/sounds/202017/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-1-785484.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785484,
+    "name": "Munich Guitar note 1",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785484/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-10-785485.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785485,
+    "name": "Munich Guitar note 10",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785485/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-11-785486.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785486,
+    "name": "Munich Guitar note 11",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785486/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-2-785487.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785487,
+    "name": "Munich Guitar note 2",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785487/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-3-785488.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785488,
+    "name": "Munich Guitar note 3",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785488/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-4-785489.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785489,
+    "name": "Munich Guitar note 4",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785489/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-5-785490.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785490,
+    "name": "Munich Guitar note 5",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785490/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-6-785491.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785491,
+    "name": "Munich Guitar note 6",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785491/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-7-785492.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785492,
+    "name": "Munich Guitar note 7",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785492/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-8-785493.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785493,
+    "name": "Munich Guitar note 8",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785493/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "guitar/munich-guitar-note-9-785494.m4a",
+   "layer": "guitar",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 785494,
+    "name": "Munich Guitar note 9",
+    "author": "oliverharlan",
+    "url": "https://freesound.org/people/oliverharlan/sounds/785494/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/frame-drum-oneshot-raw-11-345629.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "low"
+   ],
+   "source": {
+    "id": 345629,
+    "name": "Frame drum_oneshot_RAW_11.wav",
+    "author": "cabled_mess",
+    "url": "https://freesound.org/people/cabled_mess/sounds/345629/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/frame-drum-oneshot-raw-14-345634.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "low"
+   ],
+   "source": {
+    "id": 345634,
+    "name": "Frame drum_oneshot_RAW_14.wav",
+    "author": "cabled_mess",
+    "url": "https://freesound.org/people/cabled_mess/sounds/345634/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/frame-drum-oneshot-raw-13-345636.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "low"
+   ],
+   "source": {
+    "id": 345636,
+    "name": "Frame drum_oneshot_RAW_13.wav",
+    "author": "cabled_mess",
+    "url": "https://freesound.org/people/cabled_mess/sounds/345636/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/djembe-lo-king-54020.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "low"
+   ],
+   "source": {
+    "id": 54020,
+    "name": "DJEMBE_LO_KING.wav",
+    "author": "domingus",
+    "url": "https://freesound.org/people/domingus/sounds/54020/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/djembe-hit-6-hi-rim-158969.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "high"
+   ],
+   "source": {
+    "id": 158969,
+    "name": "Djembe Hit 6 Hi Rim.wav",
+    "author": "carlmartin",
+    "url": "https://freesound.org/people/carlmartin/sounds/158969/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/djembe-hit-6-rim-158968.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "high"
+   ],
+   "source": {
+    "id": 158968,
+    "name": "Djembe Hit 6 Rim.wav",
+    "author": "carlmartin",
+    "url": "https://freesound.org/people/carlmartin/sounds/158968/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/djembe-mid-2-54022.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "high"
+   ],
+   "source": {
+    "id": 54022,
+    "name": "DJEMBE_MID_2.wav",
+    "author": "domingus",
+    "url": "https://freesound.org/people/domingus/sounds/54022/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/bongo01-219157.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "high"
+   ],
+   "source": {
+    "id": 219157,
+    "name": "Bongo01.wav",
+    "author": "Jagadamba",
+    "url": "https://freesound.org/people/Jagadamba/sounds/219157/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/egg-shaker-1-throw-199823.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "shaker"
+   ],
+   "source": {
+    "id": 199823,
+    "name": "Egg Shaker - 1 Throw",
+    "author": "connermusician",
+    "url": "https://freesound.org/people/connermusician/sounds/199823/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "drums/egg-shaker-2-return-199822.m4a",
+   "layer": "drums",
+   "kind": "shot",
+   "tags": [
+    "shaker"
+   ],
+   "source": {
+    "id": 199822,
+    "name": "Egg Shaker - 2 Return",
+    "author": "connermusician",
+    "url": "https://freesound.org/people/connermusician/sounds/199822/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/downtown-la-little-tokyo-late-night-semi-330427.m4a",
+   "layer": "city",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 330427,
+    "name": "Downtown LA, Little Tokyo, late night semi distant traffic.wav",
+    "author": "janbezouska",
+    "url": "https://freesound.org/people/janbezouska/sounds/330427/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/loop-smooth-muffled-rushing-air-tone-sky-454072.m4a",
+   "layer": "city",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 454072,
+    "name": "loop smooth muffled rushing air tone skyline traffic distant wind trees forest.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/454072/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/citystreet3-36734.m4a",
+   "layer": "city",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 36734,
+    "name": "citystreet3.wav",
+    "author": "moxobna",
+    "url": "https://freesound.org/people/moxobna/sounds/36734/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/traffic-medium-city-dry-road-xy-90-degre-110310.m4a",
+   "layer": "city",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 110310,
+    "name": "Traffic medium city dry road xy 90 degrees recording.wav",
+    "author": "nickpursehouse",
+    "url": "https://freesound.org/people/nickpursehouse/sounds/110310/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/busy-city-05-462494.m4a",
+   "layer": "city",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 462494,
+    "name": "busy city 05",
+    "author": "rucisko",
+    "url": "https://freesound.org/people/rucisko/sounds/462494/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/car-passing-by-171447.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "car"
+   ],
+   "source": {
+    "id": 171447,
+    "name": "Car passing by.wav",
+    "author": "hinzebeat",
+    "url": "https://freesound.org/people/hinzebeat/sounds/171447/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/one-car-passing-by-465397.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "car"
+   ],
+   "source": {
+    "id": 465397,
+    "name": "One car passing by",
+    "author": "JPBILLINGSLEYJR",
+    "url": "https://freesound.org/people/JPBILLINGSLEYJR/sounds/465397/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/passing-car-wet-road-462862.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "car"
+   ],
+   "source": {
+    "id": 462862,
+    "name": "Passing Car (Wet road)",
+    "author": "Breviceps",
+    "url": "https://freesound.org/people/Breviceps/sounds/462862/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/transportation-car-pass-by-01-176215.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "car"
+   ],
+   "source": {
+    "id": 176215,
+    "name": "TRANSPORTATION CAR PASS BY 01.wav",
+    "author": "sengjinn",
+    "url": "https://freesound.org/people/sengjinn/sounds/176215/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/car-honking-434878.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "horn"
+   ],
+   "source": {
+    "id": 434878,
+    "name": "Car Honking",
+    "author": "MicktheMicGuy",
+    "url": "https://freesound.org/people/MicktheMicGuy/sounds/434878/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/car-horn-beep-beep-two-beeps-honk-honk-423990.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "horn"
+   ],
+   "source": {
+    "id": 423990,
+    "name": "Car horn beep beep two beeps honk honk",
+    "author": "AmishRob",
+    "url": "https://freesound.org/people/AmishRob/sounds/423990/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "city/jm-transport-ext-horn-01a-car-short-mini-436589.m4a",
+   "layer": "city",
+   "kind": "shot",
+   "tags": [
+    "horn"
+   ],
+   "source": {
+    "id": 436589,
+    "name": "JM_TRANSPORT_EXT_Horn 01a - Car_Short_Mini Countryman.wav",
+    "author": "Julien_Matthey",
+    "url": "https://freesound.org/people/Julien_Matthey/sounds/436589/",
+    "license": "CC0"
+   }
+  }
+ ]
+}

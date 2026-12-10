@@ -156,6 +156,13 @@ public struct Importer: Sendable {
         return ImportedAudio(fileName: destination.lastPathComponent, title: color.title, duration: NoiseGenerator.duration)
     }
 
+    /// Renders a Sound Studio mix to a loop that `LoopBuffer` plays seamlessly.
+    public func generateSoundscape(_ scape: Soundscape, title: String, id: UUID) async throws -> ImportedAudio {
+        let destination = cacheURL(for: id, extension: "wav")
+        try await SoundscapeRenderer.writeLoopInBackground(scape, to: destination)
+        return ImportedAudio(fileName: destination.lastPathComponent, title: title, duration: SoundscapeRenderer.loopDuration)
+    }
+
     /// Keeps files AVFoundation can read; converts anything else to AAC with ffmpeg.
     func makePlayable(
         _ file: URL,
