@@ -105,6 +105,151 @@ struct NoiseGeneratorTests {
     }
 }
 
+// MARK: - Sound Studio
+
+struct SoundscapeTests {
+    private static let frames = Int(4 * SoundscapeRenderer.sampleRate)
+
+    private static func only(_ layer: SoundscapeLayer, seed: UInt32 = 7) -> Soundscape {
+        var scape = Soundscape(seed: seed)
+        scape[layer] = LayerSettings(isOn: true, volume: 1, density: 0.5, tone: 0.5)
+        return scape
+    }
+
+    @Test(arguments: SoundscapeLayer.allCases)
+    func everyLayerMakesSoundAndStaysFinite(_ layer: SoundscapeLayer) {
+        let buffer = SoundscapeRenderer.render(Self.only(layer), frames: Self.frames)
+        let samples = buffer.left + buffer.right
+        #expect(samples.allSatisfy { $0.isFinite && (-1...1).contains($0) })
+        #expect(samples.contains { abs($0) > 0.005 }, "\(layer) is silent")
+    }
+
+    @Test(arguments: SoundscapeLayer.allCases)
+    func synthesizerStillCoversEveryLayerWithoutRecordings(_ layer: SoundscapeLayer) {
+        let buffer = SoundscapeRenderer.renderLayer(layer, of: Self.only(layer), frames: Self.frames, library: nil)
+        let samples = buffer.left + buffer.right
+        #expect(samples.allSatisfy { $0.isFinite })
+        #expect(samples.contains { abs($0) > 0.005 }, "\(layer) is silent")
+    }
+
+    @Test func everyLayerHasRecordingsThatDecode() throws {
+        let library = try #require(SampleLibrary.shared, "no recordings: run assets/sounds/fetch-sounds.py, or open the Sound Studio once to download them")
+        for layer in SoundscapeLayer.allCases {
+            #expect(library.has(layer), "no recordings for \(layer)")
+        }
+        for entry in library.entries where entry.kind == .shot {
+            #expect(library.shot(entry).count > 1000, "\(entry.file) didn't decode")
+        }
+    }
+
+    @Test func pitchIsFoundAndSnappedToTheScale() {
+        // A plucked-string-like tone at 220 Hz: fundamental plus decaying harmonics.
+        let samples = (0..<44_100).map { i -> Float in
+            let t = Float(i) / 44_100
+            return (1...6).reduce(0) { sum, h in sum + sin(2 * .pi * 220 * Float(h) * t) / Float(h) } * exp(-t * 2)
+        }
+        let hz = PitchEstimator.estimate(samples) ?? 0
+        #expect(abs(hz - 220) < 2, "estimated \(hz)")
+        // C major pentatonic: C D E G A. F♯ (66) is equally near E and G; F (65) snaps to E (64).
+        #expect(SoundscapeRenderer.nearestScaleNote(to: 65, key: 0) == 64)
+        #expect(SoundscapeRenderer.nearestScaleNote(to: 70.4, key: 0) == 69)
+        // In D the scale is D E F♯ A B.
+        #expect(SoundscapeRenderer.nearestScaleNote(to: 66.2, key: 2) == 66)
+    }
+
+    @Test func varispeedChangesLengthAndPitch() {
+        let tone = (0..<44_100).map { sin(2 * Float.pi * 440 * Float($0) / 44_100) }
+        let octaveUp = SoundscapeRenderer.resample(tone, speed: 2)
+        #expect(abs(octaveUp.count - 22_049) <= 2)
+        #expect(abs((PitchEstimator.estimate(octaveUp) ?? 0) - 880) < 4)
+    }
+
+    @Test func sameSeedSameSoundAndLayersDontDisturbEachOther() {
+        var scape = Self.only(.windChimes)
+        let first = SoundscapeRenderer.renderLayer(.windChimes, of: scape, frames: Self.frames)
+        // Another layer, the volume and the key of a non-tonal layer don't touch this render.
+        scape[.rain] = LayerSettings(isOn: true, density: 0.9)
+        scape[.windChimes].volume = 0.2
+        #expect(SoundscapeRenderer.renderLayer(.windChimes, of: scape, frames: Self.frames) == first)
+        scape.seed &+= 1
+        #expect(SoundscapeRenderer.renderLayer(.windChimes, of: scape, frames: Self.frames) != first)
+    }
+
+    @Test func savedLoopPlaysBackAsTheSeamlessRender() throws {
+        let directory = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        var scape = Self.only(.wind)
+        scape[.bells] = LayerSettings(isOn: true, volume: 0.8, density: 1, tone: 0.5)
+        let url = directory.appending(path: "studio.wav")
+        try SoundscapeRenderer.writeLoop(scape, duration: 30, to: url)
+
+        // LoopBuffer crossfades the file's last second into its first and drops it; what's left
+        // must be the periodic render itself, so the loop has no seam at all.
+        let played = try LoopBuffer.make(from: url)
+        let period = Int(played.frameLength)
+        #expect(period == Int((30 - 1) * SoundscapeRenderer.sampleRate))
+        let expected = SoundscapeRenderer.render(scape, frames: period)
+        let left = played.floatChannelData![0]
+        var worst: Float = 0
+        for i in 0..<period {
+            worst = max(worst, abs(left[i] - expected.left[i]))
+        }
+        #expect(worst < 0.001, "largest difference \(worst)")
+    }
+
+    @Test func recipeSurvivesTheLibraryAndSkipsUnknownLayers() throws {
+        let scape = SoundscapePreset.all[1].soundscape
+        let sound = Sound(id: UUID(), title: "Storm", fileName: "a.wav", origin: .generated, duration: 90, recipe: scape)
+        let decoded = try JSONDecoder().decode(Sound.self, from: JSONEncoder().encode(sound))
+        #expect(decoded.recipe == scape)
+
+        let future = #"{"layers":{"rain":{"isOn":true,"volume":0.5,"density":0.5,"tone":0.5},"didgeridoo":{"isOn":true,"volume":1,"density":1,"tone":1}},"key":2,"seed":9}"#
+        let recipe = try JSONDecoder().decode(Soundscape.self, from: Data(future.utf8))
+        #expect(recipe.activeLayers == [.rain])
+        #expect(recipe.key == 2)
+    }
+
+    @MainActor
+    @Test func previewRendersPlaysAndFollowsChanges() async throws {
+        let preview = SoundscapePreview()
+        preview.volume = 0
+        var scape = Self.only(.wind)
+        preview.play(scape)
+        #expect(preview.isPlaying)
+        // Debug builds render recordings far slower than the app does, so give it time.
+        try await waitUntilRendered(preview)
+
+        scape[.windChimes] = LayerSettings(isOn: true)
+        preview.update(scape)
+        try await Task.sleep(for: .milliseconds(60))
+        #expect(preview.isPlaying)
+        try await waitUntilRendered(preview)
+
+        preview.stop()
+        #expect(!preview.isPlaying)
+        try await Task.sleep(for: .milliseconds(500))
+    }
+
+    @MainActor
+    private func waitUntilRendered(_ preview: SoundscapePreview) async throws {
+        try await Task.sleep(for: .milliseconds(200))
+        for _ in 0..<150 where preview.isRendering {
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        #expect(!preview.isRendering)
+    }
+
+    @Test func titleNamesTheLoudestLayers() {
+        var scape = Soundscape()
+        #expect(scape.suggestedTitle == "New Sound")
+        scape[.rain] = LayerSettings(isOn: true, volume: 0.9)
+        scape[.windChimes] = LayerSettings(isOn: true, volume: 0.5)
+        scape[.wind] = LayerSettings(isOn: true, volume: 0.7)
+        scape[.birds] = LayerSettings(isOn: true, volume: 0.1)
+        #expect(scape.suggestedTitle == "Rain, Wind & Wind Chimes")
+    }
+}
+
 // MARK: - Store
 
 struct SoundStoreTests {

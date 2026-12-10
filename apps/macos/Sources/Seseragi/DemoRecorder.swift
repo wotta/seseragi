@@ -75,6 +75,7 @@ private final class Recording {
         let view = DemoStageView(stage: stage)
             .environment(model)
             .environment(focus)
+            .environment(StudioModel(sounds: model))
             .environment(\.colorScheme, dark ? .dark : .light)
         hosting = NSHostingView(rootView: AnyView(view))
         hosting.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)

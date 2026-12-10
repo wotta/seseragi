@@ -266,6 +266,13 @@ final class AppModel {
         }
     }
 
+    /// Renders a Sound Studio mix into the library, with an import row while it works.
+    func addSoundscape(_ scape: Soundscape, title: String) {
+        startImport(title: title, origin: .generated, source: nil, recipe: scape) { importer, id, _ in
+            try await importer.generateSoundscape(scape, title: title, id: id)
+        }
+    }
+
     func cancelImport(_ id: UUID) {
         importTasks[id]?.cancel()
     }
@@ -439,7 +446,13 @@ final class AppModel {
         Importer, UUID, @escaping @Sendable (ImportUpdate) -> Void
     ) async throws -> ImportedAudio
 
-    private func startImport(title: String, origin: Sound.Origin, source: URL?, work: @escaping ImportWork) {
+    private func startImport(
+        title: String,
+        origin: Sound.Origin,
+        source: URL?,
+        recipe: Soundscape? = nil,
+        work: @escaping ImportWork
+    ) {
         let id = UUID()
         let importer = Importer(store: store, tools: tools)
         let firstStep = switch origin {
@@ -462,7 +475,8 @@ final class AppModel {
                     fileName: result.fileName,
                     origin: origin,
                     sourceURL: source,
-                    duration: result.duration
+                    duration: result.duration,
+                    recipe: recipe
                 )
                 sounds.insert(sound, at: 0)
                 persist()

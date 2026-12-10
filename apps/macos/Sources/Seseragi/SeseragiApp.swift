@@ -39,12 +39,14 @@ struct SeseragiApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model: AppModel
     @State private var focus: FocusModel
+    @State private var studio: StudioModel
 
     init() {
         Self.adoptLegacySettings()
         let model = AppModel()
         _model = State(initialValue: model)
         _focus = State(initialValue: FocusModel(sounds: model))
+        _studio = State(initialValue: StudioModel(sounds: model))
     }
 
     var body: some Scene {
@@ -52,6 +54,7 @@ struct SeseragiApp: App {
             MenuContentView()
                 .environment(model)
                 .environment(focus)
+                .environment(studio)
         } label: {
             MenuBarLabel(model: model, focus: focus)
         }

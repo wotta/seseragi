@@ -1,0 +1,4 @@
+.downloads/
+__pycache__/
+sounds-v*.zip
+*.m4a

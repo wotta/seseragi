@@ -9,7 +9,7 @@ public struct Sound: Codable, Identifiable, Hashable, Sendable {
         case link
         /// Extracted from a video page (YouTube, SoundCloud, …) with yt-dlp.
         case video
-        /// Rendered by Seseragi itself (white/pink/brown noise).
+        /// Rendered by Seseragi itself: white/pink/brown noise, or a Sound Studio mix (with `recipe`).
         case generated
     }
 
@@ -21,6 +21,8 @@ public struct Sound: Codable, Identifiable, Hashable, Sendable {
     public var sourceURL: URL?
     public var duration: TimeInterval
     public var addedAt: Date
+    /// How a Sound Studio mix was made, so it can be opened there again. Nil for everything else.
+    public var recipe: Soundscape?
 
     public init(
         id: UUID,
@@ -29,7 +31,8 @@ public struct Sound: Codable, Identifiable, Hashable, Sendable {
         origin: Origin,
         sourceURL: URL? = nil,
         duration: TimeInterval,
-        addedAt: Date = .now
+        addedAt: Date = .now,
+        recipe: Soundscape? = nil
     ) {
         self.id = id
         self.title = title
@@ -38,6 +41,7 @@ public struct Sound: Codable, Identifiable, Hashable, Sendable {
         self.sourceURL = sourceURL
         self.duration = duration
         self.addedAt = addedAt
+        self.recipe = recipe
     }
 }
 
