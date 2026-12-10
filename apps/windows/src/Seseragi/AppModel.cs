@@ -18,11 +18,13 @@ public sealed class SoundRow(Sound sound) : Observable
     public string Title => Sound.Title;
     public string Detail => $"{Sound.FormattedDuration} · {Sound.SourceLabel}";
     public bool HasSource => Sound.SourceUrl is not null;
+    public bool HasRecipe => Sound.Recipe is not null;
 
     /// <summary>Segoe Fluent Icons glyph for where the sound came from, or the speaker while it plays.</summary>
     public string Glyph => IsPlaying ? "" : Sound.Origin switch
     {
         SoundOrigin.File => "",
+        SoundOrigin.Generated when Sound.Recipe is not null => "\uE790",
         SoundOrigin.Generated => "",
         SoundOrigin.Link => "",
         _ => "",
@@ -311,6 +313,11 @@ public sealed class AppModel : Observable
     public void AddNoise(NoiseColor color) =>
         StartImport(color.Title(), SoundOrigin.Generated, null, (importer, id, _, _) => importer.GenerateNoiseAsync(color, id));
 
+    /// <summary>Renders a Sound Studio mix into the library, with an import row while it works.</summary>
+    public void AddSoundscape(Soundscape scape, string title) =>
+        StartImport(title, SoundOrigin.Generated, null,
+            (importer, id, _, token) => importer.GenerateSoundscapeAsync(scape, title, id, token), recipe: scape);
+
     public void CancelImport(ImportJob job) => job.Cancellation.Cancel();
 
     public async void InstallYtDlp()
@@ -470,7 +477,7 @@ public sealed class AppModel : Observable
 
     delegate Task<ImportedAudio> ImportWork(Importer importer, Guid id, Action<ImportUpdate> onUpdate, CancellationToken token);
 
-    void StartImport(string title, SoundOrigin origin, Uri? source, ImportWork work)
+    void StartImport(string title, SoundOrigin origin, Uri? source, ImportWork work, Soundscape? recipe = null)
     {
         var firstStep = origin switch
         {
@@ -492,7 +499,7 @@ public sealed class AppModel : Observable
                     var sound = new Sound
                     {
                         Id = Guid.NewGuid(), Title = result.Title, FileName = result.FileName,
-                        Origin = origin, SourceUrl = source, Duration = result.Duration,
+                        Origin = origin, SourceUrl = source, Duration = result.Duration, Recipe = recipe,
                     };
                     sounds.Insert(0, sound);
                     Rows.Insert(0, new SoundRow(sound));

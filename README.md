@@ -34,7 +34,7 @@ settings along. The old `soundfocus` command keeps working if you had it.
   files (10-hour rain videos) stream from disk with the next pass already queued.
 - **Download progress** for every import ("45% of 106 MB · 2 min left"), and a download arrow in
   the menu bar while something is importing.
-- **Sound Studio.** Make a sound of your own: **+ › Create a Sound…** (macOS). See below.
+- **Sound Studio.** Make a sound of your own: **+ › Create a Sound…**. See below.
 - **Focus timer.** A pomodoro timer with a checklist, under the **Focus** tab. See below.
 - Fades on play and pause, a sleep timer, follows output device changes (AirPods and the like),
   open at login.
@@ -61,9 +61,8 @@ folder. Until then, or without a connection, it synthesizes every layer.
 
 `assets/sounds/fetch-sounds.py` downloads, trims and normalises them from a list of Freesound ids,
 so swapping one is a one-line change. `assets/sounds/pack-sounds.py` zips the result for a
-`sounds-v<N>` GitHub release; put its version, size and SHA-256 in `SoundPack.swift`.
-
-The Sound Studio is on macOS for now.
+`sounds-v<N>` GitHub release; put its version, size and SHA-256 in `SoundPack.swift` and
+`SoundPack.cs`. The Mac and Windows apps share the release.
 
 ## Focus timer
 

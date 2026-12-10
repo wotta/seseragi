@@ -130,6 +130,14 @@ public sealed class Importer(SoundStore store, ExternalTools tools, IAudioProbe 
         return Task.FromResult(new ImportedAudio(Path.GetFileName(destination), color.Title(), NoiseGenerator.Duration));
     }
 
+    /// <summary>Renders a Sound Studio mix to a loop the player repeats seamlessly.</summary>
+    public async Task<ImportedAudio> GenerateSoundscapeAsync(Soundscape scape, string title, Guid id, CancellationToken cancellationToken = default)
+    {
+        var destination = CachePath(id, ".wav");
+        await Task.Run(() => SoundscapeRenderer.WriteLoop(scape, destination), cancellationToken);
+        return new ImportedAudio(Path.GetFileName(destination), title, SoundscapeRenderer.LoopDuration);
+    }
+
     /// <summary>Keeps files Windows can play; converts anything else to AAC with ffmpeg.</summary>
     internal async Task<(string File, double Duration)> MakePlayableAsync(
         string file, Guid id, Action<ImportUpdate>? onUpdate, CancellationToken cancellationToken)

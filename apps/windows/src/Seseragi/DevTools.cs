@@ -15,13 +15,13 @@ namespace Seseragi;
 /// </summary>
 static class DevTools
 {
-    public static async Task RenderAsync(string folder, AppModel model, FocusModel focus)
+    public static async Task RenderAsync(string folder, AppModel model, FocusModel focus, StudioModel studio)
     {
         Directory.CreateDirectory(folder);
         // Let the first-run noise seeding finish.
         for (var i = 0; i < 100 && model.Rows.Count < 3; i++) await Task.Delay(100);
 
-        var popup = new PopupWindow(model, focus) { Left = -10000, Top = -10000, ShowActivated = false };
+        var popup = new PopupWindow(model, focus, studio) { Left = -10000, Top = -10000, ShowActivated = false };
         popup.Show();
         await Shot(popup, Path.Combine(folder, "sounds.png"));
 
@@ -59,6 +59,20 @@ static class DevTools
         countdown.Show();
         await Shot(countdown, Path.Combine(folder, "lock.png"));
         countdown.Close();
+
+        // The studio: while the recordings download, once they're in, and remixing a saved sound.
+        studio.Show();
+        var window = studio.Window!;
+        window.Left = window.Top = -10000;
+        await Shot(window, Path.Combine(folder, "studio.png"));
+        for (var i = 0; i < 1200 && studio.IsDownloading; i++) await Task.Delay(100);
+        studio.Apply(SoundscapePreset.All[4]);
+        await Shot(window, Path.Combine(folder, "studio-ready.png"));
+        studio.AddToLibrary();
+        for (var i = 0; i < 600 && model.Jobs.Count > 0; i++) await Task.Delay(100);
+        studio.Close();
+        focus.Pane = Pane.Sounds;
+        await Shot(popup, Path.Combine(folder, "sounds-with-studio.png"));
         popup.Close();
     }
 
@@ -144,6 +158,8 @@ static class DevTools
             Check(player.State == PlayerState.Idle && player.Position is null, "stop goes back to idle");
             player.Dispose();
 
+            await SoundStudioSelfTest(store, Check);
+
             File.WriteAllBytes(Path.Combine(root, "junk.m4a"), [1, 2, 3, 4]);
             Check(new MediaFoundationProbe().PlayableDuration(Path.Combine(root, "junk.m4a")) is null, "a broken file isn't playable");
             log.Add("PASSED");
@@ -153,6 +169,59 @@ static class DevTools
             log.Add($"FAILED: {error}");
         }
         return string.Join(Environment.NewLine, log);
+    }
+
+    /// <summary>The real recordings: downloaded, decoded with Media Foundation, rendered, saved and previewed.</summary>
+    static async Task SoundStudioSelfTest(SoundStore store, Action<bool, string> check)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        if (SampleLibrary.Shared is null) await SoundPack.InstallAsync(store);
+        var library = SampleLibrary.Shared;
+        check(library is { Entries.Count: > 90 }, $"the recordings are there ({library?.Entries.Count ?? 0} files, {clock.Elapsed.TotalSeconds:0.0} s, from {library?.Directory})");
+        foreach (var layer in SoundscapeLayers.All) check(library!.Has(layer), $"recordings for {layer}");
+
+        clock.Restart();
+        var shots = library!.Entries.Where(entry => entry.Kind == SampleKind.Shot).ToList();
+        var short_ = shots.Where(entry => library.Shot(entry).Length < 1000).Select(entry => entry.File).ToList();
+        check(short_.Count == 0, $"Media Foundation decodes all {shots.Count} one-shots ({clock.Elapsed.TotalSeconds:0.0} s){(short_.Count > 0 ? ": not " + string.Join(", ", short_) : "")}");
+        var bed = library.Entries.First(entry => entry.Kind == SampleKind.Bed);
+        var slice = library.Read(bed, 44_100 * 5, 44_100);
+        check(slice is { Left.Length: 44_100 } && library.Length(bed) > 44_100 * 20, $"a slice from the middle of {bed.File}");
+
+        foreach (var layer in SoundscapeLayers.All)
+        {
+            clock.Restart();
+            var scape = new Soundscape(7);
+            scape[layer] = new LayerSettings(true, 1, 0.5, 0.5);
+            var buffer = SoundscapeRenderer.RenderLayer(layer, scape, 30 * 44_100, library);
+            var peak = buffer.Left.Concat(buffer.Right).Max(MathF.Abs);
+            check(float.IsFinite(peak) && peak > 0.01f, $"{layer} from recordings: peak {peak:0.00}, {clock.ElapsedMilliseconds} ms for 30 s");
+        }
+
+        clock.Restart();
+        var path = Path.Combine(store.SoundsDirectory, "studio-self-test.wav");
+        SoundscapeRenderer.WriteLoop(SoundscapePreset.All[1].Soundscape, path);
+        var duration = new MediaFoundationProbe().PlayableDuration(path);
+        check(duration is > 89.9 and < 90.1, $"a 90-second Thunderstorm loop is written and playable ({clock.Elapsed.TotalSeconds:0.0} s)");
+        File.Delete(path);
+
+        var preview = new SoundscapePreview { Volume = 0 };
+        var mix = SoundscapePreset.All[0].Soundscape;
+        clock.Restart();
+        preview.Play(mix);
+        await Task.Delay(200);
+        for (var i = 0; i < 300 && preview.IsRendering; i++) await Task.Delay(100);
+        check(preview.IsPlaying && !preview.IsRendering, $"the preview renders and plays ({clock.Elapsed.TotalSeconds:0.0} s)");
+        mix[SoundscapeLayer.WindChimes] = new LayerSettings(true);
+        clock.Restart();
+        preview.Update(mix);
+        await Task.Delay(200);
+        for (var i = 0; i < 300 && preview.IsRendering; i++) await Task.Delay(100);
+        check(preview.IsPlaying, $"and follows a change ({clock.Elapsed.TotalSeconds:0.0} s)");
+        preview.Stop();
+        await Task.Delay(500);
+        check(!preview.IsPlaying, "and stops");
+        preview.Dispose();
     }
 }
 #endif

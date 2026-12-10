@@ -31,29 +31,7 @@ public static class NoiseGenerator
             Render(color, channels[channel], ref random);
         }
 
-        using var stream = File.Create(path);
-        using var writer = new BinaryWriter(stream);
-        var dataBytes = frames * Channels * 2;
-        writer.Write("RIFF"u8);
-        writer.Write(36 + dataBytes);
-        writer.Write("WAVE"u8);
-        writer.Write("fmt "u8);
-        writer.Write(16);
-        writer.Write((short)1); // PCM
-        writer.Write((short)Channels);
-        writer.Write(SampleRate);
-        writer.Write(SampleRate * Channels * 2);
-        writer.Write((short)(Channels * 2));
-        writer.Write((short)16);
-        writer.Write("data"u8);
-        writer.Write(dataBytes);
-        for (var i = 0; i < frames; i++)
-        {
-            for (var channel = 0; channel < Channels; channel++)
-            {
-                writer.Write((short)Math.Round(Math.Clamp(channels[channel][i], -1f, 1f) * short.MaxValue));
-            }
-        }
+        Wav.WriteStereo16(path, channels[0], channels[1], SampleRate);
     }
 
     internal static void Render(NoiseColor color, float[] samples, ref SplitMix64 random)
@@ -111,4 +89,23 @@ internal struct SplitMix64(ulong seed)
 
     /// <summary>Uniform in -1…1.</summary>
     public float NextSigned() => (float)(Next() >> 40) / (1 << 24) * 2 - 1;
+
+    /// <summary>Uniform in 0..&lt;1.</summary>
+    public float Unit() => (float)(Next() >> 40) / (1 << 24);
+
+    /// <summary>Uniform in <paramref name="low"/>…<paramref name="high"/>.</summary>
+    public float Uniform(float low, float high) => low + (high - low) * Unit();
+
+    /// <summary>Uniform in <paramref name="low"/>..&lt;<paramref name="high"/>.</summary>
+    public int Int(int low, int high) => low + (int)(Next() % (ulong)Math.Max(high - low, 1));
+
+    public bool Chance(float probability) => Unit() < probability;
+
+    /// <summary>How many events at <paramref name="perSecond"/> fit in <paramref name="seconds"/>, rounded at random so low rates still average out right.</summary>
+    public int EventCount(float perSecond, float seconds, int minimum = 0)
+    {
+        var expected = Math.Max(perSecond * seconds, 0);
+        var whole = (int)expected;
+        return Math.Max(minimum, whole + (Chance(expected - whole) ? 1 : 0));
+    }
 }
