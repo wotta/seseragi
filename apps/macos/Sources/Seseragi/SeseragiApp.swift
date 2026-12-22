@@ -7,12 +7,13 @@ import SwiftUI
 @main
 enum Launcher {
     static let usage = """
-        Usage: seseragi [todo | skill] …
+        Usage: seseragi [todo | skill | mcp] …
 
         Without arguments, starts the Seseragi menu bar app.
 
           seseragi todo …    Read and edit the focus checklist. See: seseragi todo help
           seseragi skill …   Install the Claude Code skill for it. See: seseragi skill help
+          seseragi mcp       Let an assistant mix sounds (MCP server). See: seseragi mcp help
         """
 
     @MainActor static func main() {
@@ -22,6 +23,8 @@ enum Launcher {
             exit(TodoCommand.main(Array(arguments.dropFirst())))
         case "skill":
             exit(SkillCommand.main(Array(arguments.dropFirst())))
+        case "mcp":
+            exit(MCPCommand.main(Array(arguments.dropFirst())))
         #if DEBUG
         case "demo":
             DemoRecorder.main(Array(arguments.dropFirst()))

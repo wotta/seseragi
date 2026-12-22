@@ -6,11 +6,18 @@ public enum SoundscapeLayer: String, CaseIterable, Codable, Sendable, Identifiab
     case rain, thunder, wind, ocean, stream, fire, leaves, birds, crickets
     case windChimes, bells, singingBowl, guitar, drums
     case city
+    // New layers go at the end: a layer's place decides its randomness (see `seedSalt`), so
+    // moving one would rearrange every sound people have saved.
+    case crossing, railCrossing, station, cicadas, uguisu, furin, shishiOdoshi, shrine
+    case koto, shamisen, shakuhachi, taiko, matsuri
+    case footsteps, tokyoStreets, oldKyoto
+    case newYork
 
     public enum Group: String, CaseIterable, Sendable, Identifiable {
         case nature = "Nature"
         case instruments = "Instruments"
         case places = "Places"
+        case japan = "Japan"
 
         public var id: String { rawValue }
         public var layers: [SoundscapeLayer] { SoundscapeLayer.allCases.filter { $0.group == self } }
@@ -22,7 +29,8 @@ public enum SoundscapeLayer: String, CaseIterable, Codable, Sendable, Identifiab
         switch self {
         case .rain, .thunder, .wind, .ocean, .stream, .fire, .leaves, .birds, .crickets: .nature
         case .windChimes, .bells, .singingBowl, .guitar, .drums: .instruments
-        case .city: .places
+        case .city, .footsteps, .newYork: .places
+        case .crossing, .railCrossing, .station, .cicadas, .uguisu, .furin, .shishiOdoshi, .shrine, .koto, .shamisen, .shakuhachi, .taiko, .matsuri, .tokyoStreets, .oldKyoto: .japan
         }
     }
 
@@ -43,6 +51,23 @@ public enum SoundscapeLayer: String, CaseIterable, Codable, Sendable, Identifiab
         case .guitar: "Guitar"
         case .drums: "Hand Drums"
         case .city: "City"
+        case .crossing: "Crossing Signal"
+        case .railCrossing: "Rail Crossing"
+        case .station: "Train Station"
+        case .cicadas: "Cicadas"
+        case .uguisu: "Bush Warbler"
+        case .furin: "Fūrin"
+        case .shishiOdoshi: "Shishi-odoshi"
+        case .shrine: "Shrine"
+        case .koto: "Koto"
+        case .shamisen: "Shamisen"
+        case .shakuhachi: "Shakuhachi"
+        case .taiko: "Taiko"
+        case .matsuri: "Matsuri"
+        case .footsteps: "Footsteps"
+        case .tokyoStreets: "Tokyo Streets"
+        case .oldKyoto: "Old Kyoto"
+        case .newYork: "New York"
         }
     }
 
@@ -63,6 +88,23 @@ public enum SoundscapeLayer: String, CaseIterable, Codable, Sendable, Identifiab
         case .guitar: "guitars"
         case .drums: "metronome"
         case .city: "building.2"
+        case .crossing: "figure.walk"
+        case .railCrossing: "light.beacon.max"
+        case .station: "tram"
+        case .cicadas: "sun.max"
+        case .uguisu: "bird.fill"
+        case .furin: "bell.and.waves.left.and.right"
+        case .shishiOdoshi: "drop.triangle"
+        case .shrine: "building.columns"
+        case .koto: "music.quarternote.3"
+        case .shamisen: "guitars.fill"
+        case .shakuhachi: "music.note"
+        case .taiko: "circle.circle"
+        case .matsuri: "party.popper"
+        case .footsteps: "shoeprints.fill"
+        case .tokyoStreets: "building.2.fill"
+        case .oldKyoto: "house.lodge"
+        case .newYork: "car.2.fill"
         }
     }
 
@@ -83,13 +125,33 @@ public enum SoundscapeLayer: String, CaseIterable, Codable, Sendable, Identifiab
         case .guitar: "Notes"
         case .drums: "Tempo"
         case .city: "Traffic"
+        case .crossing: "Signals"
+        case .railCrossing: "Trains"
+        case .station: "Bustle"
+        case .cicadas: "Cicadas"
+        case .uguisu: "Songs"
+        case .furin: "Breeze"
+        case .shishiOdoshi: "Flow"
+        case .shrine: "Visitors"
+        case .koto, .shamisen, .shakuhachi: "Notes"
+        case .taiko: "Tempo"
+        case .matsuri: "Crowd"
+        case .footsteps: "People"
+        case .tokyoStreets: "Bustle"
+        case .oldKyoto: "Visitors"
+        case .newYork: "Traffic"
         }
     }
 
     /// What the third slider changes.
     public var toneLabel: String {
         switch self {
-        case .thunder, .city: "Closeness"
+        case .thunder, .city, .crossing, .railCrossing, .station, .cicadas, .uguisu, .shrine, .matsuri, .tokyoStreets, .oldKyoto, .newYork: "Closeness"
+        // Pavement on the left, gravel on the right.
+        case .footsteps: "Gravel"
+        case .furin, .shishiOdoshi, .taiko: "Pitch"
+        // Left of the middle a darker, very Japanese scale; from the middle on, a brighter one.
+        case .koto, .shamisen, .shakuhachi: "Mood"
         case .wind, .stream, .birds, .crickets, .windChimes, .bells, .singingBowl, .drums: "Pitch"
         case .rain, .ocean, .fire, .leaves, .guitar: "Brightness"
         }
@@ -98,7 +160,7 @@ public enum SoundscapeLayer: String, CaseIterable, Codable, Sendable, Identifiab
     /// Plays notes, so the key matters.
     public var isTonal: Bool {
         switch self {
-        case .windChimes, .bells, .singingBowl, .guitar: true
+        case .windChimes, .bells, .singingBowl, .guitar, .furin, .koto, .shamisen, .shakuhachi: true
         default: false
         }
     }
@@ -227,6 +289,30 @@ public struct SoundscapePreset: Identifiable, Sendable {
         ]),
         SoundscapePreset("Lazy Afternoon", key: 9, [
             (.drums, 0.5, 0.3, 0.4), (.guitar, 0.55, 0.4, 0.55), (.birds, 0.3, 0.3, 0.5), (.wind, 0.25, 0.3, 0.4),
+        ]),
+        SoundscapePreset("Kyoto Garden", key: 2, [
+            (.shishiOdoshi, 0.6, 0.35, 0.5), (.koto, 0.5, 0.25, 0.3), (.uguisu, 0.45, 0.3, 0.4), (.shakuhachi, 0.35, 0.15, 0.3),
+        ]),
+        SoundscapePreset("Tokyo Summer", [
+            (.cicadas, 0.5, 0.45, 0.45), (.crossing, 0.45, 0.4, 0.4), (.railCrossing, 0.4, 0.2, 0.25), (.furin, 0.35, 0.35, 0.5), (.city, 0.4, 0.3, 0.4),
+        ]),
+        SoundscapePreset("Station Platform", [
+            (.station, 0.75, 0.55, 0.6), (.railCrossing, 0.35, 0.2, 0.15),
+        ]),
+        SoundscapePreset("Shrine at Dawn", key: 2, [
+            (.shrine, 0.7, 0.3, 0.5), (.uguisu, 0.4, 0.25, 0.4), (.bells, 0.3, 0.1, 0.25), (.shakuhachi, 0.4, 0.25, 0.3),
+        ]),
+        SoundscapePreset("Evening Walk in Kyoto", [
+            (.oldKyoto, 0.75, 0.25, 0.6), (.footsteps, 0.8, 0.3, 0.8), (.furin, 0.5, 0.25, 0.4),
+        ]),
+        SoundscapePreset("Tokyo After Dark", [
+            (.tokyoStreets, 0.75, 0.3, 0.6), (.footsteps, 0.8, 0.35, 0), (.crossing, 0.6, 0.3, 0.4),
+        ]),
+        SoundscapePreset("Walking in New York", [
+            (.newYork, 0.8, 1, 0.9), (.footsteps, 1, 0.15, 0), (.wind, 0.75, 0.55, 0.4),
+        ]),
+        SoundscapePreset("Matsuri Night", [
+            (.matsuri, 0.7, 0.35, 0.5), (.taiko, 0.55, 0.45, 0.4), (.crickets, 0.25, 0.3, 0.5),
         ]),
     ]
 }

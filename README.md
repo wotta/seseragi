@@ -41,12 +41,19 @@ settings along. The old `soundfocus` command keeps working if you had it.
 
 ## Sound Studio
 
-Mix your own background sound from real recordings: rain, thunder, wind, ocean waves, a stream,
-a campfire, falling leaves, birds and crickets; wind chimes, temple bells, a singing bowl, guitar
-and hand drums; and a city. Each layer has three sliders: volume, how much is going on
-(drops, gusts, strikes, tempo) and its character (pitch, brightness, how close it is). The
-bells, bowl and guitar are retuned to a shared key and play a pentatonic scale, so they never
-clash.
+Mix your own background sound from real recordings: rain, thunder, wind, ocean waves, a stream, a
+campfire, falling leaves, birds and crickets; wind chimes, temple bells, a singing bowl, guitar and
+hand drums; a city, New York with its horns and sirens, and footsteps on pavement or gravel; and
+Japan (below). Each layer has three sliders: volume, how much is going on (drops, gusts, strikes,
+tempo) and its character (pitch, brightness, how close it is). The bells, bowl and guitar are
+retuned to a shared key and play a pentatonic scale, so they never clash.
+
+The **Japan** group has the *piyo-piyo* and *kakkō* of pedestrian signals, a railway crossing, a
+train station, Tokyo's cicadas, the bush warbler (*uguisu*), a glass wind bell (*fūrin*), a
+*shishi-odoshi* knocking in a garden, a shrine, a street festival, the streets of Tokyo, an evening
+in old Kyoto (nightingale floor included), and koto, shamisen, shakuhachi and taiko. The
+instruments' **Mood** slider picks their scale: left of the middle the darker *in* scale of koto
+music, from the middle on the *yo* scale of folk songs, which goes with every other instrument.
 
 Press **Preview** to hear it while you move the sliders, start from a preset, or roll the dice for
 a new variation of the same mix. **Add to Library** renders a 90-second loop that repeats without a
@@ -56,13 +63,35 @@ choose **Open in Sound Studio…** from its menu.
 
 The recordings are CC0, from [Freesound](https://freesound.org): see
 [assets/sounds/CREDITS.md](assets/sounds/CREDITS.md). They aren't in the repository or the app:
-the studio downloads them (about 31 MB) the first time it opens, into `Studio/` in the app's data
+the studio downloads them (about 52 MB) the first time it opens, into `Studio/` in the app's data
 folder. Until then, or without a connection, it synthesizes every layer.
 
 `assets/sounds/fetch-sounds.py` downloads, trims and normalises them from a list of Freesound ids,
 so swapping one is a one-line change. `assets/sounds/pack-sounds.py` zips the result for a
 `sounds-v<N>` GitHub release; put its version, size and SHA-256 in `SoundPack.swift` and
-`SoundPack.cs`. The Mac and Windows apps share the release.
+`SoundPack.cs`.
+
+Japan, New York, footsteps and the MCP server are on macOS for now; the Windows app has the first
+15 layers, and its own, older release of the recordings (`sounds-v1`).
+
+### Let Claude mix (MCP)
+
+`seseragi mcp` is an [MCP](https://modelcontextprotocol.io) server for the Sound Studio. Add it to
+Claude Code once, then ask for things like "make the thunder in my storm sound stand out more":
+
+```sh
+claude mcp add --scope user seseragi -- seseragi mcp
+```
+
+| Tool | What it does |
+|---|---|
+| `list_sounds` | The library, and which sounds have a mix. |
+| `get_mix` | A sound's layers and slider positions, in the percentages the Studio shows. |
+| `list_layers` | Every layer, what its sliders are called, the presets and the keys. |
+| `measure_mix` | Tries a mix without saving: how well each layer is heard over the others. |
+| `save_mix` | Renders a mix as a new sound. A running Seseragi shows it right away. |
+
+It only adds sounds: it can't change, delete or play one.
 
 ## Focus timer
 
@@ -177,6 +206,7 @@ skill in `skills/`, and the logo in `assets/logo`.
     it back together sample for sample.
   - `Importer`, `YTDLP`, `ExternalTools`: getting audio into the cache.
   - `SoundStore`: the library and cache on disk.
+  - `MCPCommand`, `MixMeter`: the MCP server, and how it judges what can be heard.
 - `apps/macos/Sources/Seseragi`: the SwiftUI `MenuBarExtra` app.
 - `assets/logo`: the logo and icon as SVG. `apps/macos/scripts/make-icon.sh` turns `icon.svg` into the app icon.
 - `apps/macos/Support/demo.gif`: rendered, not recorded. A debug build's hidden `demo` mode draws the real

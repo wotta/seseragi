@@ -5,10 +5,10 @@ import Foundation
 /// in git. `assets/sounds/pack-sounds.py` makes the zip; it lives on its own GitHub release.
 /// Each version unpacks into its own folder, so changing the version fetches the new one.
 public enum SoundPack {
-    public static let version = 1
-    public static let url = URL(string: "https://github.com/wotta/seseragi/releases/download/sounds-v1/sounds-v1.zip")!
-    public static let size: Int64 = 31_397_485
-    static let sha256 = "54ad41e34b466706b49ebfccd6855d2a4dface0fc398b5ab96909bd5997cc267"
+    public static let version = 2
+    public static let url = URL(string: "https://github.com/wotta/seseragi/releases/download/sounds-v2/sounds-v2.zip")!
+    public static let size: Int64 = 52_132_739
+    static let sha256 = "b172221eda8b5b83d24c941f03c6c7ae9209719e080ed489944e06d6318cccd1"
 
     /// `Studio/sounds-v<N>` in the app's data folder.
     public static func directory(in store: SoundStore) -> URL {

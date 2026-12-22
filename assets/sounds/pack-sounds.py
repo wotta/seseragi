@@ -24,7 +24,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = 1
+VERSION = 2
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 
 

@@ -9,13 +9,17 @@ Freesound's high-quality preview, then:
         -24 LUFS, and stored as stereo AAC.
   shot  a single event (a bell, a drum hit, a car going by). Leading silence is trimmed,
         it's cut at `length` seconds with a short fade, peak-normalised, and stored as mono
-        AAC. One recording can give several shots through `starts`.
+        AAC. One recording can give several shots through `starts`: seconds, or
+        (start, length) or (start, length, midi) when each differs. `midi` is the note it
+        plays, for instruments the app retunes; without it the app estimates the pitch.
+        `highpass` (Hz) removes the rumble under a recording that has none itself.
 
 It writes sounds.json (what the app reads) and CREDITS.md. Swap a sound by changing its id
 and running the script again:
 
     ~/.config/seseragi/freesound.key   your Freesound API key (freesound.org/apiv2/apply)
     assets/sounds/fetch-sounds.py      needs ffmpeg and afconvert (macOS)
+    assets/sounds/fetch-sounds.py koto taiko   only these layers; the others stay as they are
 """
 
 import json
@@ -131,6 +135,89 @@ SOURCES = [
     ("city", "shot", ["horn"], 434878, {"length": 2}),
     ("city", "shot", ["horn"], 423990, {"length": 2}),
     ("city", "shot", ["horn"], 436589, {"length": 2}),
+    # Japan. Pedestrian signals: piyo-piyo for one direction, kakkou for the other.
+    ("crossing", "shot", ["piyo"], 841809, {"starts": [(0.1, 0.35)], "highpass": 700}),
+    ("crossing", "shot", ["kakkou"], 841810, {"starts": [(0.2, 0.75)], "highpass": 500}),
+    # Railway crossing (fumikiri): bells, a train, and the gate opening again.
+    ("railCrossing", "shot", [], 872621, {"starts": [(6, 44)]}),
+    ("railCrossing", "shot", [], 490524, {"starts": [(1, 34)]}),
+    # Station: waiting trains and announcements, ticket gates, signals and a passing Shinkansen.
+    ("station", "bed", ["light"], 364854, {}),
+    ("station", "bed", ["heavy"], 136417, {}),
+    ("station", "bed", ["heavy"], 361913, {"start": 150}),
+    ("station", "shot", ["gate"], 364877, {"starts": [(0.25, 1.6)]}),
+    ("station", "shot", ["signal"], 364879, {"starts": [(10, 6)], "highpass": 500}),
+    ("station", "shot", ["train"], 17204, {"starts": [(2, 17)]}),
+    ("station", "shot", ["train"], 17205, {"starts": [(1.5, 17)]}),
+    # Cicadas in Tokyo, from one tree to a shrine full of them.
+    ("cicadas", "bed", ["light"], 483360, {}),
+    ("cicadas", "bed", ["light"], 79086, {}),
+    ("cicadas", "bed", ["heavy"], 321589, {}),
+    ("cicadas", "bed", ["heavy"], 670520, {"length": 32}),
+    # Uguisu, the Japanese bush warbler: hoo-hokekyo.
+    ("uguisu", "shot", [], 524526, {"starts": [(0.6, 1.5), (11.5, 1.1), (28.6, 1.5), (54.2, 1.1)], "highpass": 1000}),
+    # Furin, the glass bell that hangs outside in summer.
+    ("furin", "shot", [], 501168, {"starts": [(0.4, 2.3, 108.5)], "highpass": 2500}),
+    # Shishi-odoshi: water filling a bamboo pipe until it tips and knocks.
+    ("shishiOdoshi", "bed", ["light"], 107226, {}),
+    ("shishiOdoshi", "shot", [], 588244, {"length": 2.9}),
+    # Shrine and temple: footsteps on gravel, bells on a rope, coins, a gong, a chanting monk.
+    ("shrine", "bed", ["light"], 22098, {}),
+    ("shrine", "bed", ["heavy"], 473792, {"length": 30}),
+    ("shrine", "shot", ["mokugyo"], 607215, {"length": 1}),
+    ("shrine", "shot", ["bell"], 364846, {"starts": [(7.3, 4.5), (15.4, 5.7)]}),
+    ("shrine", "shot", ["coins"], 364848, {"length": 1}),
+    ("shrine", "shot", ["gong"], 364847, {"starts": [(26.75, 8), (72.6, 8)]}),
+    ("shrine", "shot", ["chant"], 473790, {"starts": [(0, 25)]}),
+    # Koto and shamisen: single plucks picked out of improvisations, chosen for having no other
+    # string ringing along (retuning a note only works when it is one note).
+    ("koto", "shot", [], 364807, {"starts": [
+        (631.471, 2, 50.45), (609.211, 1.3, 55.51), (451.521, 3.2, 57.60), (501.106, 2.6, 62.34),
+        (228.716, 1.3, 67.53), (373.641, 2.1, 70.30), (3.701, 2.6, 75.35)]}),
+    ("koto", "shot", [], 365215, {"starts": [
+        (411.486, 3.3, 63.54), (374.876, 3.3, 67.64), (155.336, 3, 69.46), (30.051, 3, 74.51),
+        (181.946, 1.4, 79.21), (18.506, 3.3, 81.45)]}),
+    ("shamisen", "shot", [], 365262, {"starts": [
+        (284.881, 2.2, 49.74), (435.261, 1.1, 52.35), (164.096, 1.3, 59.40), (311.34, 1, 61.72),
+        (323.58, 2, 63.30), (57.171, 1.2, 66.94), (338.716, 1.1, 69.67)]}),
+    # Shakuhachi: long tones out of one solo.
+    ("shakuhachi", "shot", [], 486487, {"highpass": 250, "starts": [
+        (216.7, 2, 62.61), (53.95, 1.6, 66.62), (181.95, 2.9, 69.73), (260.5, 5, 69.52), (157.05, 2.4, 71.96),
+        (227.95, 1.7, 73.82), (36.106, 2.2, 76.63), (231.646, 1.6, 76.83), (235.97, 2.3, 81.75)]}),
+    # Taiko: the drum, and the rim (ka).
+    ("taiko", "shot", ["don"], 624844, {"starts": [(74.72, 3.2), (53.82, 2.1)]}),
+    ("taiko", "shot", ["ka"], 386888, {"length": 0.5}),
+    # Matsuri: drums and flutes, and a crowd carrying a portable shrine through Asakusa.
+    ("matsuri", "bed", ["light"], 315888, {"start": 24}),
+    ("matsuri", "bed", ["heavy"], 315903, {}),
+    # Footsteps: single steps the app turns into people walking by, over a crowd.
+    ("footsteps", "shot", ["pavement"], 637556, {"starts": [(s, 0.5) for s in (0.66, 1.33, 1.96, 2.47, 3.07, 3.65, 4.28, 4.88)]}),
+    *[("footsteps", "shot", ["gravel"], i, {"length": 0.7}) for i in range(384871, 384881)],
+    ("footsteps", "bed", ["pavement"], 31791, {"start": 40}),
+    ("footsteps", "bed", ["gravel"], 473792, {"length": 30}),
+    # Tokyo streets: Shinagawa after one at night, up to Hiroo, Shibuya crossing and rush hour.
+    ("tokyoStreets", "bed", ["light"], 42195, {}),
+    ("tokyoStreets", "bed", ["heavy"], 315898, {}),
+    ("tokyoStreets", "bed", ["heavy"], 31791, {}),
+    ("tokyoStreets", "bed", ["heavy"], 75271, {}),
+    # Old Kyoto: a quiet evening, people strolling (in Nara), and the nightingale floor of Toji-in.
+    ("oldKyoto", "bed", ["light"], 390306, {"start": 2, "length": 36}),
+    ("oldKyoto", "bed", ["heavy"], 785162, {}),
+    ("oldKyoto", "shot", ["floor"], 46193, {"starts": [(1.2, 8), (9.5, 9.5)], "highpass": 200}),
+    # New York: the busy stretches on purpose, not the steadiest ones.
+    ("newYork", "bed", ["light"], 553915, {"length": 35}),
+    ("newYork", "bed", ["light"], 451069, {}),
+    ("newYork", "bed", ["heavy"], 424404, {"start": 62}),
+    ("newYork", "bed", ["heavy"], 78512, {"start": 48}),
+    ("newYork", "bed", ["heavy"], 451080, {"start": 14}),
+    ("newYork", "bed", ["heavy"], 639703, {"start": 30}),
+    ("newYork", "bed", ["heavy"], 451045, {"start": 95}),
+    ("newYork", "shot", ["horn"], 759088, {"starts": [(2.2, 1.9)], "highpass": 250}),
+    ("newYork", "shot", ["horn"], 553149, {"starts": [(4.5, 0.5)], "highpass": 250}),
+    ("newYork", "shot", ["horn"], 553150, {"starts": [(2.25, 0.45)], "highpass": 250}),
+    ("newYork", "shot", ["siren"], 445344, {"starts": [(0, 38)], "highpass": 250}),
+    ("newYork", "shot", ["siren"], 393661, {"starts": [(0, 17)], "highpass": 250}),
+    ("newYork", "shot", ["siren"], 393668, {"starts": [(3, 15)], "highpass": 250}),
 ]
 
 BED_LENGTH = 40  # seconds
@@ -190,8 +277,9 @@ def to_aac(wav, destination, bitrate):
     run("afconvert", "-f", "m4af", "-d", "aac", "-b", str(bitrate), str(wav), str(destination))
 
 
-def make_bed(source, destination, length):
-    start, length = steadiest_window(source, length)
+def make_bed(source, destination, length, start=None):
+    if start is None:
+        start, length = steadiest_window(source, length)
     with tempfile.TemporaryDirectory() as tmp:
         cut = Path(tmp) / "cut.wav"
         run("ffmpeg", "-y", "-v", "error", "-ss", f"{start}", "-t", f"{length}", "-i", str(source),
@@ -218,13 +306,14 @@ def max_volume(path, *args):
     return float(match.group(1)) if match else None
 
 
-def make_shot(source, destination, start, length):
+def make_shot(source, destination, start, length, highpass=None):
     # Silence is relative to the recording: anything 35 dB below its loudest moment.
     peak = max_volume(source, "-ss", f"{start}", "-t", f"{length + 2}")
     threshold = (peak if peak is not None else 0) - 35
     with tempfile.TemporaryDirectory() as tmp:
         cut = Path(tmp) / "cut.wav"
         run("ffmpeg", "-y", "-v", "error", "-ss", f"{start}", "-i", str(source), "-af",
+            (f"highpass=f={highpass}:p=2,highpass=f={highpass}:p=2," if highpass else "") +
             f"silenceremove=start_periods=1:start_threshold={threshold}dB:start_silence=0.005,"
             f"atrim=duration={length},areverse,afade=t=in:d={min(0.08, length / 4)},areverse",
             "-ac", "1", "-ar", "44100", str(cut))
@@ -250,7 +339,15 @@ def main():
         if not shutil.which(tool):
             sys.exit(f"{tool} is needed")
 
-    ids = sorted({source[3] for source in SOURCES})
+    layers = {source[0] for source in SOURCES}
+    wanted = set(sys.argv[1:]) or layers
+    if wanted - layers:
+        sys.exit(f"No such layer: {', '.join(sorted(wanted - layers))}. Layers: {', '.join(sorted(layers))}")
+    kept = []
+    if wanted != layers:
+        kept = [e for e in json.loads((HERE / "sounds.json").read_text())["sounds"] if e["layer"] not in wanted]
+
+    ids = sorted({source[3] for source in SOURCES if source[0] in wanted})
     meta = {}
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
@@ -260,11 +357,14 @@ def main():
 
     downloads = HERE / ".downloads"
     downloads.mkdir(exist_ok=True)
-    for layer in {source[0] for source in SOURCES}:
+    for layer in wanted:
         shutil.rmtree(HERE / layer, ignore_errors=True)
 
     manifest = []
     for layer, kind, tags, sound_id, options in SOURCES:
+        if layer not in wanted:
+            manifest += [e for e in kept if e["layer"] == layer and e["source"]["id"] == sound_id and e not in manifest]
+            continue
         info = meta.get(sound_id)
         if info is None:
             sys.exit(f"Freesound has no sound {sound_id}")
@@ -278,15 +378,17 @@ def main():
         credit = {"id": sound_id, "name": info["name"], "author": info["username"], "url": info["url"], "license": "CC0"}
         if kind == "bed":
             file = f"{layer}/{name}-{sound_id}.m4a"
-            start, length = make_bed(original, HERE / file, options.get("length", BED_LENGTH))
+            start, length = make_bed(original, HERE / file, options.get("length", BED_LENGTH), options.get("start"))
             manifest.append({"file": file, "layer": layer, "kind": kind, "tags": tags, "source": credit})
             print(f"bed   {file}  from {start:.1f}s, {length:.0f}s")
         else:
             for index, start in enumerate(options.get("starts", [0])):
+                start, length, midi = (*start, None)[:3] if isinstance(start, tuple) else (start, options.get("length", 10), None)
                 suffix = f"-{index + 1}" if "starts" in options else ""
                 file = f"{layer}/{name}-{sound_id}{suffix}.m4a"
-                length = make_shot(original, HERE / file, start, options.get("length", 10))
-                manifest.append({"file": file, "layer": layer, "kind": kind, "tags": tags, "source": credit})
+                length = make_shot(original, HERE / file, start, length, options.get("highpass"))
+                entry = {"file": file, "layer": layer, "kind": kind, "tags": tags, "source": credit}
+                manifest.append(entry if midi is None else {**entry, "midi": midi})
                 print(f"shot  {file}  {length:.1f}s")
 
     (HERE / "sounds.json").write_text(json.dumps({"sounds": manifest}, indent=1) + "\n")

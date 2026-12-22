@@ -68,6 +68,7 @@ final class AppModel {
     @ObservationIgnored private let tools: ExternalTools
     @ObservationIgnored private var importTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var lastProgressRedraw: [UUID: Date] = [:]
+    @ObservationIgnored private var libraryObserver: DistributedObserver?
     @ObservationIgnored private var sleepTask: Task<Void, Never>?
     @ObservationIgnored private var breakPause: BreakPause? {
         didSet {
@@ -99,6 +100,7 @@ final class AppModel {
             .flatMap { try? JSONDecoder().decode(BreakPause.self, from: $0) }
         launchesAtLogin = SMAppService.mainApp.status == .enabled
         loadLibrary()
+        libraryObserver = DistributedObserver(SoundStore.didChangeNotification) { [weak self] in self?.reloadLibrary() }
     }
 
     var currentSound: Sound? {
@@ -383,9 +385,11 @@ final class AppModel {
     func rename(_ sound: Sound, to title: String) {
         renamingID = nil
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !title.isEmpty, let index = sounds.firstIndex(where: { $0.id == sound.id }) else { return }
-        sounds[index].title = title
-        persist()
+        guard !title.isEmpty else { return }
+        changeLibrary { sounds in
+            guard let index = sounds.firstIndex(where: { $0.id == sound.id }) else { return }
+            sounds[index].title = title
+        }
     }
 
     func remove(_ sound: Sound) {
@@ -398,9 +402,8 @@ final class AppModel {
             breakPause = nil
         }
         player.forget(store.fileURL(for: sound))
-        sounds.removeAll { $0.id == sound.id }
+        changeLibrary { $0.removeAll { $0.id == sound.id } }
         store.delete(sound)
-        persist()
         refreshCacheSize()
     }
 
@@ -478,8 +481,7 @@ final class AppModel {
                     duration: result.duration,
                     recipe: recipe
                 )
-                sounds.insert(sound, at: 0)
-                persist()
+                changeLibrary { $0.insert(sound, at: 0) }
             } catch {
                 store.discardFiles(for: id)
                 let latestTitle = jobs.first { $0.id == id }?.title ?? title
@@ -524,8 +526,11 @@ final class AppModel {
         let isFirstRun = !store.hasLibrary
         do {
             try store.prepare()
-            sounds = try store.load()
-            store.removeOrphans(keeping: sounds)
+            // Under the lock, so a sound `seseragi mcp` is just adding isn't taken for an orphan.
+            sounds = try store.update { sounds in
+                store.removeOrphans(keeping: sounds)
+                return sounds
+            }
         } catch {
             show(error, context: "Couldn't read your sound library")
         }
@@ -544,31 +549,43 @@ final class AppModel {
 
     /// First run only: one at a time, so the list reliably reads brown, pink, white.
     private func seedBuiltInNoise() {
-        persist() // Creates library.json right away: this marks the first run as done.
         let importer = Importer(store: store, tools: tools)
         Task {
             for color in NoiseColor.allCases {
                 let id = UUID()
                 do {
                     let noise = try await importer.generateNoise(color, id: id)
-                    sounds.append(Sound(
+                    let sound = Sound(
                         id: id, title: noise.title, fileName: noise.fileName,
                         origin: .generated, duration: noise.duration
-                    ))
+                    )
+                    changeLibrary { $0.append(sound) }
                 } catch {
                     store.discardFiles(for: id)
                 }
             }
-            persist()
             refreshCacheSize()
         }
     }
 
-    private func persist() {
+    /// Every change is made to the library on disk, so sounds added by `seseragi mcp` aren't lost.
+    private func changeLibrary(_ change: (inout [Sound]) -> Void) {
         do {
-            try store.save(sounds)
+            sounds = try store.update { sounds in
+                change(&sounds)
+                return sounds
+            }
         } catch {
             show(error, context: "Couldn't save your sound library")
+        }
+    }
+
+    private func reloadLibrary() {
+        do {
+            sounds = try store.load()
+            refreshCacheSize()
+        } catch {
+            show(error, context: "Couldn't read your sound library")
         }
     }
 

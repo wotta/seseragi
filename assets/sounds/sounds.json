@@ -1385,6 +1385,1552 @@
     "url": "https://freesound.org/people/Julien_Matthey/sounds/436589/",
     "license": "CC0"
    }
+  },
+  {
+   "file": "crossing/chirp-841809-1.m4a",
+   "layer": "crossing",
+   "kind": "shot",
+   "tags": [
+    "piyo"
+   ],
+   "source": {
+    "id": 841809,
+    "name": "Chirp",
+    "author": "_o_utofbounds",
+    "url": "https://freesound.org/people/_o_utofbounds/sounds/841809/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "crossing/cuckoo-841810-1.m4a",
+   "layer": "crossing",
+   "kind": "shot",
+   "tags": [
+    "kakkou"
+   ],
+   "source": {
+    "id": 841810,
+    "name": "Cuckoo",
+    "author": "_o_utofbounds",
+    "url": "https://freesound.org/people/_o_utofbounds/sounds/841810/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "railCrossing/japanese-railroad-crossing-gate-closing--872621-1.m4a",
+   "layer": "railCrossing",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 872621,
+    "name": "Japanese Railroad Crossing - Gate Closing, Train Passing and Opening",
+    "author": "KoimeMatsuchiya",
+    "url": "https://freesound.org/people/KoimeMatsuchiya/sounds/872621/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "railCrossing/train-crossing-japan-3-490524-1.m4a",
+   "layer": "railCrossing",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 490524,
+    "name": "TRAIN CROSSING - JAPAN 3.aif",
+    "author": "muse88",
+    "url": "https://freesound.org/people/muse88/sounds/490524/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/japan-kashiwa-to-matsudo-waiting-idle-an-364854.m4a",
+   "layer": "station",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 364854,
+    "name": "Japan_Kashiwa_to_Matsudo_Waiting_Idle_Annoucements.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364854/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/japanese-train-platform-136417.m4a",
+   "layer": "station",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 136417,
+    "name": "japanese train platform.WAV",
+    "author": "cobwebjoe",
+    "url": "https://freesound.org/people/cobwebjoe/sounds/136417/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/japan-train-station-kashiwa-platform-ann-361913.m4a",
+   "layer": "station",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 361913,
+    "name": "Japan_Train_Station_Kashiwa_Platform_Annoucements_24Bit_96Khz_MS-Stereo.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/361913/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/japan-tokyo-train-station-check-in-out-c-364877-1.m4a",
+   "layer": "station",
+   "kind": "shot",
+   "tags": [
+    "gate"
+   ],
+   "source": {
+    "id": 364877,
+    "name": "Japan_Tokyo_Train_Station_Check_In_Out_Card_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364877/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/japan-tokyo-train-station-double-beep-si-364879-1.m4a",
+   "layer": "station",
+   "kind": "shot",
+   "tags": [
+    "signal"
+   ],
+   "source": {
+    "id": 364879,
+    "name": "Japan_Tokyo_Train_Station_Double_Beep_Signal.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364879/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/bound-for-osaka-17204-1.m4a",
+   "layer": "station",
+   "kind": "shot",
+   "tags": [
+    "train"
+   ],
+   "source": {
+    "id": 17204,
+    "name": "bound_for_osaka.aif",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/17204/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "station/bound-for-tokyo-17205-1.m4a",
+   "layer": "station",
+   "kind": "shot",
+   "tags": [
+    "train"
+   ],
+   "source": {
+    "id": 17205,
+    "name": "bound_for_tokyo.aif",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/17205/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "cicadas/tokyo-cicada-483360.m4a",
+   "layer": "cicadas",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 483360,
+    "name": "Tokyo_Cicada.wav",
+    "author": "sound pro",
+    "url": "https://freesound.org/people/sound%20pro/sounds/483360/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "cicadas/akasakahiejinjacicadas-4mics-79086.m4a",
+   "layer": "cicadas",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 79086,
+    "name": "AkasakaHieJinjaCicadas_4mics.wav",
+    "author": "markystar",
+    "url": "https://freesound.org/people/markystar/sounds/79086/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "cicadas/japanese-cicada-321589.m4a",
+   "layer": "cicadas",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 321589,
+    "name": "Japanese cicada",
+    "author": "macdaddyno1",
+    "url": "https://freesound.org/people/macdaddyno1/sounds/321589/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "cicadas/cicadas-in-japanese-park-20210826-132934-670520.m4a",
+   "layer": "cicadas",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 670520,
+    "name": "Cicadas in Japanese Park 20210826_132934.m4a",
+    "author": "gaijinbuzz",
+    "url": "https://freesound.org/people/gaijinbuzz/sounds/670520/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "uguisu/japanese-bush-warbler-uguisu-in-a-city-a-524526-1.m4a",
+   "layer": "uguisu",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 524526,
+    "name": "Japanese bush warbler (uguisu) in a city ambiance",
+    "author": "warukunai",
+    "url": "https://freesound.org/people/warukunai/sounds/524526/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "uguisu/japanese-bush-warbler-uguisu-in-a-city-a-524526-2.m4a",
+   "layer": "uguisu",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 524526,
+    "name": "Japanese bush warbler (uguisu) in a city ambiance",
+    "author": "warukunai",
+    "url": "https://freesound.org/people/warukunai/sounds/524526/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "uguisu/japanese-bush-warbler-uguisu-in-a-city-a-524526-3.m4a",
+   "layer": "uguisu",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 524526,
+    "name": "Japanese bush warbler (uguisu) in a city ambiance",
+    "author": "warukunai",
+    "url": "https://freesound.org/people/warukunai/sounds/524526/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "uguisu/japanese-bush-warbler-uguisu-in-a-city-a-524526-4.m4a",
+   "layer": "uguisu",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 524526,
+    "name": "Japanese bush warbler (uguisu) in a city ambiance",
+    "author": "warukunai",
+    "url": "https://freesound.org/people/warukunai/sounds/524526/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "furin/furin-japanese-wind-chime-501168-1.m4a",
+   "layer": "furin",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 501168,
+    "name": "Furin japanese wind chime.wav",
+    "author": "ayustat2001",
+    "url": "https://freesound.org/people/ayustat2001/sounds/501168/",
+    "license": "CC0"
+   },
+   "midi": 108.5
+  },
+  {
+   "file": "shishiOdoshi/water-spout-japanese-garden-botanical-ga-107226.m4a",
+   "layer": "shishiOdoshi",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 107226,
+    "name": "water-spout-japanese-garden-botanical-gardens.wav",
+    "author": "keithpeter",
+    "url": "https://freesound.org/people/keithpeter/sounds/107226/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shishiOdoshi/bamboo-knock-588244.m4a",
+   "layer": "shishiOdoshi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 588244,
+    "name": "Bamboo Knock.wav",
+    "author": "Romeo_Kaleikau",
+    "url": "https://freesound.org/people/Romeo_Kaleikau/sounds/588244/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/silence-22098.m4a",
+   "layer": "shrine",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 22098,
+    "name": "silence.aif",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/22098/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/crowd-walking-on-gravel-towards-temple-473792.m4a",
+   "layer": "shrine",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 473792,
+    "name": "Crowd Walking on Gravel Towards Temple",
+    "author": "timothyd4y",
+    "url": "https://freesound.org/people/timothyd4y/sounds/473792/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/mokugyo-607215.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "mokugyo"
+   ],
+   "source": {
+    "id": 607215,
+    "name": "Mokugyo.wav",
+    "author": "jonopodmore",
+    "url": "https://freesound.org/people/jonopodmore/sounds/607215/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/japan-kashiwa-shrine-ringing-small-bells-364846-1.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "bell"
+   ],
+   "source": {
+    "id": 364846,
+    "name": "Japan_Kashiwa_Shrine_Ringing_Small_Bells.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364846/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/japan-kashiwa-shrine-ringing-small-bells-364846-2.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "bell"
+   ],
+   "source": {
+    "id": 364846,
+    "name": "Japan_Kashiwa_Shrine_Ringing_Small_Bells.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364846/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/japan-kashiwa-shrine-dropping-coins-in-d-364848.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "coins"
+   ],
+   "source": {
+    "id": 364848,
+    "name": "Japan_Kashiwa_Shrine_Dropping_Coins_in_Donation_Box.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364848/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/japan-kashiwa-shrine-hitting-a-small-gon-364847-1.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "gong"
+   ],
+   "source": {
+    "id": 364847,
+    "name": "Japan_Kashiwa_Shrine_Hitting_a_Small_Gong.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364847/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/japan-kashiwa-shrine-hitting-a-small-gon-364847-2.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "gong"
+   ],
+   "source": {
+    "id": 364847,
+    "name": "Japan_Kashiwa_Shrine_Hitting_a_Small_Gong.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364847/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "shrine/monk-chanting-473790-1.m4a",
+   "layer": "shrine",
+   "kind": "shot",
+   "tags": [
+    "chant"
+   ],
+   "source": {
+    "id": 473790,
+    "name": "Monk Chanting",
+    "author": "timothyd4y",
+    "url": "https://freesound.org/people/timothyd4y/sounds/473790/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-1.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 50.45
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-2.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 55.51
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-3.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 57.6
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-4.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 62.34
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-5.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 67.53
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-6.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 70.3
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-1-364807-7.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 364807,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_1.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/364807/",
+    "license": "CC0"
+   },
+   "midi": 75.35
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-2-365215-1.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365215,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365215/",
+    "license": "CC0"
+   },
+   "midi": 63.54
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-2-365215-2.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365215,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365215/",
+    "license": "CC0"
+   },
+   "midi": 67.64
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-2-365215-3.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365215,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365215/",
+    "license": "CC0"
+   },
+   "midi": 69.46
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-2-365215-4.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365215,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365215/",
+    "license": "CC0"
+   },
+   "midi": 74.51
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-2-365215-5.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365215,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365215/",
+    "license": "CC0"
+   },
+   "midi": 79.21
+  },
+  {
+   "file": "koto/japan-koto-my-amateur-improv-session-2-365215-6.m4a",
+   "layer": "koto",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365215,
+    "name": "Japan_Koto_My_Amateur_Improv_Session_2.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365215/",
+    "license": "CC0"
+   },
+   "midi": 81.45
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-1.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 49.74
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-2.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 52.35
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-3.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 59.4
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-4.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 61.72
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-5.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 63.3
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-6.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 66.94
+  },
+  {
+   "file": "shamisen/japan-shamisen-amateur-improv-365262-7.m4a",
+   "layer": "shamisen",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 365262,
+    "name": "Japan_Shamisen_Amateur_Improv.wav",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/people/RutgerMuller/sounds/365262/",
+    "license": "CC0"
+   },
+   "midi": 69.67
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-1.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 62.61
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-2.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 66.62
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-3.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 69.73
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-4.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 69.52
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-5.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 71.96
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-6.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 73.82
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-7.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 76.63
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-8.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 76.83
+  },
+  {
+   "file": "shakuhachi/shakuhachi-flute-play-486487-9.m4a",
+   "layer": "shakuhachi",
+   "kind": "shot",
+   "tags": [],
+   "source": {
+    "id": 486487,
+    "name": "Shakuhachi flute play",
+    "author": "gonzooka",
+    "url": "https://freesound.org/people/gonzooka/sounds/486487/",
+    "license": "CC0"
+   },
+   "midi": 81.75
+  },
+  {
+   "file": "taiko/beat-ethno-drum-body-taiko-japan-624844-1.m4a",
+   "layer": "taiko",
+   "kind": "shot",
+   "tags": [
+    "don"
+   ],
+   "source": {
+    "id": 624844,
+    "name": "Beat Ethno Drum Body Taiko Japan.wav",
+    "author": "szegvari",
+    "url": "https://freesound.org/people/szegvari/sounds/624844/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "taiko/beat-ethno-drum-body-taiko-japan-624844-2.m4a",
+   "layer": "taiko",
+   "kind": "shot",
+   "tags": [
+    "don"
+   ],
+   "source": {
+    "id": 624844,
+    "name": "Beat Ethno Drum Body Taiko Japan.wav",
+    "author": "szegvari",
+    "url": "https://freesound.org/people/szegvari/sounds/624844/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "taiko/bamboo-hit-386888.m4a",
+   "layer": "taiko",
+   "kind": "shot",
+   "tags": [
+    "ka"
+   ],
+   "source": {
+    "id": 386888,
+    "name": "Bamboo hit",
+    "author": "michorvath",
+    "url": "https://freesound.org/people/michorvath/sounds/386888/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "matsuri/tokyo-festival-drums-and-flute-315888.m4a",
+   "layer": "matsuri",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 315888,
+    "name": "Tokyo - Festival Drums and Flute.",
+    "author": "manuke",
+    "url": "https://freesound.org/people/manuke/sounds/315888/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "matsuri/tokyo-chanting-crowd-315903.m4a",
+   "layer": "matsuri",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 315903,
+    "name": "Tokyo - Chanting Crowd",
+    "author": "manuke",
+    "url": "https://freesound.org/people/manuke/sounds/315903/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-1.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-2.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-3.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-4.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-5.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-6.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-7.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/footsteps-shoes-walk-road-asphalt-hard-637556-8.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 637556,
+    "name": "footsteps shoes walk road asphalt hard.flac",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637556/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/left-gravel-footstep-2-384871.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384871,
+    "name": "Left Gravel Footstep 2",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384871/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/left-gravel-footstep-3-384872.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384872,
+    "name": "Left Gravel Footstep 3",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384872/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/left-gravel-footstep-1-384873.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384873,
+    "name": "Left Gravel Footstep 1",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384873/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/left-gravel-footstep-5-384874.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384874,
+    "name": "Left Gravel Footstep 5",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384874/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/left-gravel-footstep-4-384875.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384875,
+    "name": "Left Gravel Footstep 4",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384875/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/right-gravel-footstep-2-384876.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384876,
+    "name": "Right Gravel Footstep 2",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384876/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/right-gravel-footstep-1-384877.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384877,
+    "name": "Right Gravel Footstep 1",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384877/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/right-gravel-footstep-4-384878.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384878,
+    "name": "Right Gravel Footstep 4",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384878/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/right-gravel-footstep-3-384879.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384879,
+    "name": "Right Gravel Footstep 3",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384879/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/right-gravel-footstep-5-384880.m4a",
+   "layer": "footsteps",
+   "kind": "shot",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 384880,
+    "name": "Right Gravel Footstep 5",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384880/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/cross-road-shibuya-31791.m4a",
+   "layer": "footsteps",
+   "kind": "bed",
+   "tags": [
+    "pavement"
+   ],
+   "source": {
+    "id": 31791,
+    "name": "cross_road_shibuya.mp3",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/31791/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "footsteps/crowd-walking-on-gravel-towards-temple-473792.m4a",
+   "layer": "footsteps",
+   "kind": "bed",
+   "tags": [
+    "gravel"
+   ],
+   "source": {
+    "id": 473792,
+    "name": "Crowd Walking on Gravel Towards Temple",
+    "author": "timothyd4y",
+    "url": "https://freesound.org/people/timothyd4y/sounds/473792/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "tokyoStreets/tokyostreetatnight-120-42195.m4a",
+   "layer": "tokyoStreets",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 42195,
+    "name": "TokyoStreetAtNight_120.wav",
+    "author": "markystar",
+    "url": "https://freesound.org/people/markystar/sounds/42195/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "tokyoStreets/tokyo-hiroo-street-315898.m4a",
+   "layer": "tokyoStreets",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 315898,
+    "name": "Tokyo - Hiroo street",
+    "author": "manuke",
+    "url": "https://freesound.org/people/manuke/sounds/315898/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "tokyoStreets/cross-road-shibuya-31791.m4a",
+   "layer": "tokyoStreets",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 31791,
+    "name": "cross_road_shibuya.mp3",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/31791/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "tokyoStreets/busy-tokyo-street-evening-rush-3waves-12-75271.m4a",
+   "layer": "tokyoStreets",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 75271,
+    "name": "busy_tokyo_street_evening_rush_3waves_120.wav",
+    "author": "markystar",
+    "url": "https://freesound.org/people/markystar/sounds/75271/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "oldKyoto/053116-kyoto-evening-390306.m4a",
+   "layer": "oldKyoto",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 390306,
+    "name": "053116 kyoto evening.mp3",
+    "author": "pflanigan",
+    "url": "https://freesound.org/people/pflanigan/sounds/390306/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "oldKyoto/nara-city-center-street-walking-785162.m4a",
+   "layer": "oldKyoto",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 785162,
+    "name": "Nara city center street - walking",
+    "author": "artsnbytes",
+    "url": "https://freesound.org/people/artsnbytes/sounds/785162/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "oldKyoto/uguisbari-46193-1.m4a",
+   "layer": "oldKyoto",
+   "kind": "shot",
+   "tags": [
+    "floor"
+   ],
+   "source": {
+    "id": 46193,
+    "name": "uguisbari.aif",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/46193/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "oldKyoto/uguisbari-46193-2.m4a",
+   "layer": "oldKyoto",
+   "kind": "shot",
+   "tags": [
+    "floor"
+   ],
+   "source": {
+    "id": 46193,
+    "name": "uguisbari.aif",
+    "author": "Heigh-hoo",
+    "url": "https://freesound.org/people/Heigh-hoo/sounds/46193/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/chambers-street-ambiance-manhattan-553915.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 553915,
+    "name": "Chambers Street Ambiance - Manhattan",
+    "author": "ericnorcross81",
+    "url": "https://freesound.org/people/ericnorcross81/sounds/553915/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/skyline-semi-light-dense-nice-passing-tr-451069.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "light"
+   ],
+   "source": {
+    "id": 451069,
+    "name": "skyline semi light dense nice passing traffic birds distant voices horn plane 17th floor balcony NY MS.wav",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/451069/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/canal-street-new-york-a011-424404.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 424404,
+    "name": "CANAL_STREET_NEW_YORK_A011.wav",
+    "author": "G_M_D_THREE",
+    "url": "https://freesound.org/people/G_M_D_THREE/sounds/424404/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/tsq-11-78512.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 78512,
+    "name": "TSQ_11.wav",
+    "author": "cyp79",
+    "url": "https://freesound.org/people/cyp79/sounds/78512/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/traffic-heavy-dense-nice-short-police-si-451080.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 451080,
+    "name": "traffic heavy dense nice short police siren woop NY MS.wav",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/451080/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/times-square-1700-639703.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 639703,
+    "name": "Times square 1700.m4a",
+    "author": "olofgud",
+    "url": "https://freesound.org/people/olofgud/sounds/639703/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/busy-intersection-jewelery-district-vari-451045.m4a",
+   "layer": "newYork",
+   "kind": "bed",
+   "tags": [
+    "heavy"
+   ],
+   "source": {
+    "id": 451045,
+    "name": "busy intersection jewelery district various voices and activity and some passing vehicles 43rd street Manhattan NYC new york city MS.wav",
+    "author": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/451045/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/new-york-city-w-41-st-759088-1.m4a",
+   "layer": "newYork",
+   "kind": "shot",
+   "tags": [
+    "horn"
+   ],
+   "source": {
+    "id": 759088,
+    "name": "New York City W 41 St. at 8th Ave NYC 06:2024",
+    "author": "eyesplice",
+    "url": "https://freesound.org/people/eyesplice/sounds/759088/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/car-horn-honk-02-single-distant-ext-day--553149-1.m4a",
+   "layer": "newYork",
+   "kind": "shot",
+   "tags": [
+    "horn"
+   ],
+   "source": {
+    "id": 553149,
+    "name": "Car Horn Honk 02 - Single, Distant - EXT Day Brooklyn Street corner ambience.wav",
+    "author": "Brett+Butter",
+    "url": "https://freesound.org/people/Brett+Butter/sounds/553149/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/car-horn-honk-01-single-distant-ext-day--553150-1.m4a",
+   "layer": "newYork",
+   "kind": "shot",
+   "tags": [
+    "horn"
+   ],
+   "source": {
+    "id": 553150,
+    "name": "Car Horn Honk 01- Single, Distant - EXT Day Brooklyn Street corner ambience.wav",
+    "author": "Brett+Butter",
+    "url": "https://freesound.org/people/Brett+Butter/sounds/553150/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/ambulance-siren-445344-1.m4a",
+   "layer": "newYork",
+   "kind": "shot",
+   "tags": [
+    "siren"
+   ],
+   "source": {
+    "id": 445344,
+    "name": "Ambulance siren",
+    "author": "stereobrother",
+    "url": "https://freesound.org/people/stereobrother/sounds/445344/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/firetruck-w-horns-0415-393661-1.m4a",
+   "layer": "newYork",
+   "kind": "shot",
+   "tags": [
+    "siren"
+   ],
+   "source": {
+    "id": 393661,
+    "name": "Firetruck w horns 0415.mp3",
+    "author": "chripei",
+    "url": "https://freesound.org/people/chripei/sounds/393661/",
+    "license": "CC0"
+   }
+  },
+  {
+   "file": "newYork/fire-truck-short-good-w-horn-393668-1.m4a",
+   "layer": "newYork",
+   "kind": "shot",
+   "tags": [
+    "siren"
+   ],
+   "source": {
+    "id": 393668,
+    "name": "fire truck short good w horn.mp3",
+    "author": "chripei",
+    "url": "https://freesound.org/people/chripei/sounds/393668/",
+    "license": "CC0"
+   }
   }
  ]
 }

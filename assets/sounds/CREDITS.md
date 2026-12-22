@@ -99,3 +99,68 @@ anyway to everyone who recorded them and gave them away.
 | city | [Car Honking](https://freesound.org/people/MicktheMicGuy/sounds/434878/) | MicktheMicGuy |
 | city | [Car horn beep beep two beeps honk honk](https://freesound.org/people/AmishRob/sounds/423990/) | AmishRob |
 | city | [JM_TRANSPORT_EXT_Horn 01a - Car_Short_Mini Countryman.wav](https://freesound.org/people/Julien_Matthey/sounds/436589/) | Julien_Matthey |
+| crossing | [Chirp](https://freesound.org/people/_o_utofbounds/sounds/841809/) | _o_utofbounds |
+| crossing | [Cuckoo](https://freesound.org/people/_o_utofbounds/sounds/841810/) | _o_utofbounds |
+| railCrossing | [Japanese Railroad Crossing - Gate Closing, Train Passing and Opening](https://freesound.org/people/KoimeMatsuchiya/sounds/872621/) | KoimeMatsuchiya |
+| railCrossing | [TRAIN CROSSING - JAPAN 3.aif](https://freesound.org/people/muse88/sounds/490524/) | muse88 |
+| station | [Japan_Kashiwa_to_Matsudo_Waiting_Idle_Annoucements.wav](https://freesound.org/people/RutgerMuller/sounds/364854/) | RutgerMuller |
+| station | [japanese train platform.WAV](https://freesound.org/people/cobwebjoe/sounds/136417/) | cobwebjoe |
+| station | [Japan_Train_Station_Kashiwa_Platform_Annoucements_24Bit_96Khz_MS-Stereo.wav](https://freesound.org/people/RutgerMuller/sounds/361913/) | RutgerMuller |
+| station | [Japan_Tokyo_Train_Station_Check_In_Out_Card_2.wav](https://freesound.org/people/RutgerMuller/sounds/364877/) | RutgerMuller |
+| station | [Japan_Tokyo_Train_Station_Double_Beep_Signal.wav](https://freesound.org/people/RutgerMuller/sounds/364879/) | RutgerMuller |
+| station | [bound_for_osaka.aif](https://freesound.org/people/Heigh-hoo/sounds/17204/) | Heigh-hoo |
+| station | [bound_for_tokyo.aif](https://freesound.org/people/Heigh-hoo/sounds/17205/) | Heigh-hoo |
+| cicadas | [Tokyo_Cicada.wav](https://freesound.org/people/sound%20pro/sounds/483360/) | sound pro |
+| cicadas | [AkasakaHieJinjaCicadas_4mics.wav](https://freesound.org/people/markystar/sounds/79086/) | markystar |
+| cicadas | [Japanese cicada](https://freesound.org/people/macdaddyno1/sounds/321589/) | macdaddyno1 |
+| cicadas | [Cicadas in Japanese Park 20210826_132934.m4a](https://freesound.org/people/gaijinbuzz/sounds/670520/) | gaijinbuzz |
+| uguisu | [Japanese bush warbler (uguisu) in a city ambiance](https://freesound.org/people/warukunai/sounds/524526/) | warukunai |
+| furin | [Furin japanese wind chime.wav](https://freesound.org/people/ayustat2001/sounds/501168/) | ayustat2001 |
+| shishiOdoshi | [water-spout-japanese-garden-botanical-gardens.wav](https://freesound.org/people/keithpeter/sounds/107226/) | keithpeter |
+| shishiOdoshi | [Bamboo Knock.wav](https://freesound.org/people/Romeo_Kaleikau/sounds/588244/) | Romeo_Kaleikau |
+| shrine | [silence.aif](https://freesound.org/people/Heigh-hoo/sounds/22098/) | Heigh-hoo |
+| shrine | [Crowd Walking on Gravel Towards Temple](https://freesound.org/people/timothyd4y/sounds/473792/) | timothyd4y |
+| shrine | [Mokugyo.wav](https://freesound.org/people/jonopodmore/sounds/607215/) | jonopodmore |
+| shrine | [Japan_Kashiwa_Shrine_Ringing_Small_Bells.wav](https://freesound.org/people/RutgerMuller/sounds/364846/) | RutgerMuller |
+| shrine | [Japan_Kashiwa_Shrine_Dropping_Coins_in_Donation_Box.wav](https://freesound.org/people/RutgerMuller/sounds/364848/) | RutgerMuller |
+| shrine | [Japan_Kashiwa_Shrine_Hitting_a_Small_Gong.wav](https://freesound.org/people/RutgerMuller/sounds/364847/) | RutgerMuller |
+| shrine | [Monk Chanting](https://freesound.org/people/timothyd4y/sounds/473790/) | timothyd4y |
+| koto | [Japan_Koto_My_Amateur_Improv_Session_1.wav](https://freesound.org/people/RutgerMuller/sounds/364807/) | RutgerMuller |
+| koto | [Japan_Koto_My_Amateur_Improv_Session_2.wav](https://freesound.org/people/RutgerMuller/sounds/365215/) | RutgerMuller |
+| shamisen | [Japan_Shamisen_Amateur_Improv.wav](https://freesound.org/people/RutgerMuller/sounds/365262/) | RutgerMuller |
+| shakuhachi | [Shakuhachi flute play](https://freesound.org/people/gonzooka/sounds/486487/) | gonzooka |
+| taiko | [Beat Ethno Drum Body Taiko Japan.wav](https://freesound.org/people/szegvari/sounds/624844/) | szegvari |
+| taiko | [Bamboo hit](https://freesound.org/people/michorvath/sounds/386888/) | michorvath |
+| matsuri | [Tokyo - Festival Drums and Flute.](https://freesound.org/people/manuke/sounds/315888/) | manuke |
+| matsuri | [Tokyo - Chanting Crowd](https://freesound.org/people/manuke/sounds/315903/) | manuke |
+| footsteps | [footsteps shoes walk road asphalt hard.flac](https://freesound.org/people/kyles/sounds/637556/) | kyles |
+| footsteps | [Left Gravel Footstep 2](https://freesound.org/people/Ali_6868/sounds/384871/) | Ali_6868 |
+| footsteps | [Left Gravel Footstep 3](https://freesound.org/people/Ali_6868/sounds/384872/) | Ali_6868 |
+| footsteps | [Left Gravel Footstep 1](https://freesound.org/people/Ali_6868/sounds/384873/) | Ali_6868 |
+| footsteps | [Left Gravel Footstep 5](https://freesound.org/people/Ali_6868/sounds/384874/) | Ali_6868 |
+| footsteps | [Left Gravel Footstep 4](https://freesound.org/people/Ali_6868/sounds/384875/) | Ali_6868 |
+| footsteps | [Right Gravel Footstep 2](https://freesound.org/people/Ali_6868/sounds/384876/) | Ali_6868 |
+| footsteps | [Right Gravel Footstep 1](https://freesound.org/people/Ali_6868/sounds/384877/) | Ali_6868 |
+| footsteps | [Right Gravel Footstep 4](https://freesound.org/people/Ali_6868/sounds/384878/) | Ali_6868 |
+| footsteps | [Right Gravel Footstep 3](https://freesound.org/people/Ali_6868/sounds/384879/) | Ali_6868 |
+| footsteps | [Right Gravel Footstep 5](https://freesound.org/people/Ali_6868/sounds/384880/) | Ali_6868 |
+| footsteps | [cross_road_shibuya.mp3](https://freesound.org/people/Heigh-hoo/sounds/31791/) | Heigh-hoo |
+| tokyoStreets | [TokyoStreetAtNight_120.wav](https://freesound.org/people/markystar/sounds/42195/) | markystar |
+| tokyoStreets | [Tokyo - Hiroo street](https://freesound.org/people/manuke/sounds/315898/) | manuke |
+| tokyoStreets | [busy_tokyo_street_evening_rush_3waves_120.wav](https://freesound.org/people/markystar/sounds/75271/) | markystar |
+| oldKyoto | [053116 kyoto evening.mp3](https://freesound.org/people/pflanigan/sounds/390306/) | pflanigan |
+| oldKyoto | [Nara city center street - walking](https://freesound.org/people/artsnbytes/sounds/785162/) | artsnbytes |
+| oldKyoto | [uguisbari.aif](https://freesound.org/people/Heigh-hoo/sounds/46193/) | Heigh-hoo |
+| newYork | [Chambers Street Ambiance - Manhattan](https://freesound.org/people/ericnorcross81/sounds/553915/) | ericnorcross81 |
+| newYork | [skyline semi light dense nice passing traffic birds distant voices horn plane 17th floor balcony NY MS.wav](https://freesound.org/people/kyles/sounds/451069/) | kyles |
+| newYork | [CANAL_STREET_NEW_YORK_A011.wav](https://freesound.org/people/G_M_D_THREE/sounds/424404/) | G_M_D_THREE |
+| newYork | [TSQ_11.wav](https://freesound.org/people/cyp79/sounds/78512/) | cyp79 |
+| newYork | [traffic heavy dense nice short police siren woop NY MS.wav](https://freesound.org/people/kyles/sounds/451080/) | kyles |
+| newYork | [Times square 1700.m4a](https://freesound.org/people/olofgud/sounds/639703/) | olofgud |
+| newYork | [busy intersection jewelery district various voices and activity and some passing vehicles 43rd street Manhattan NYC new york city MS.wav](https://freesound.org/people/kyles/sounds/451045/) | kyles |
+| newYork | [New York City W 41 St. at 8th Ave NYC 06:2024](https://freesound.org/people/eyesplice/sounds/759088/) | eyesplice |
+| newYork | [Car Horn Honk 02 - Single, Distant - EXT Day Brooklyn Street corner ambience.wav](https://freesound.org/people/Brett+Butter/sounds/553149/) | Brett+Butter |
+| newYork | [Car Horn Honk 01- Single, Distant - EXT Day Brooklyn Street corner ambience.wav](https://freesound.org/people/Brett+Butter/sounds/553150/) | Brett+Butter |
+| newYork | [Ambulance siren](https://freesound.org/people/stereobrother/sounds/445344/) | stereobrother |
+| newYork | [Firetruck w horns 0415.mp3](https://freesound.org/people/chripei/sounds/393661/) | chripei |
+| newYork | [fire truck short good w horn.mp3](https://freesound.org/people/chripei/sounds/393668/) | chripei |

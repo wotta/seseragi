@@ -107,7 +107,7 @@ private struct LayerGroupView: View {
                 Text(group.rawValue)
                     .font(.headline)
                 Spacer()
-                if group == .instruments {
+                if group.layers.contains(where: \.isTonal) {
                     Picker("Key", selection: $studio.soundscape.key) {
                         ForEach(Soundscape.keyNames.indices, id: \.self) { index in
                             Text(Soundscape.keyNames[index]).tag(index)
@@ -115,7 +115,7 @@ private struct LayerGroupView: View {
                     }
                     .fixedSize()
                     .controlSize(.small)
-                    .help("Bells, singing bowl and guitar are tuned to a pentatonic scale in this key, so they never clash")
+                    .help("Everything that plays notes is tuned to this key, here and in the other groups, so it fits together")
                 }
             }
             .padding(.horizontal, 10)
@@ -166,9 +166,16 @@ private struct LayerSlider: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 4) {
+                Text(title)
+                Spacer(minLength: 0)
+                Text(value, format: .percent.precision(.fractionLength(0)))
+                    .monospacedDigit()
+                    .accessibilityHidden(true) // The slider reads out its own value.
+            }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
             Slider(value: $value, in: 0...1) {
                 Text(title)
             }

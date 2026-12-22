@@ -321,7 +321,7 @@ final class FocusModel {
 /// Listens for a notification posted by another process: `seseragi todo`, or the system's
 /// screen unlock. Delivered immediately, so it also arrives while Seseragi is in the background.
 @MainActor
-private final class DistributedObserver: NSObject {
+final class DistributedObserver: NSObject {
     private let action: () -> Void
 
     init(_ name: Notification.Name, action: @escaping () -> Void) {

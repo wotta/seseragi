@@ -142,6 +142,47 @@ struct SoundscapeTests {
         }
     }
 
+    /// A layer's place decides its randomness: moving one rearranges every saved sound.
+    @Test func newLayersGoAtTheEnd() {
+        let names = SoundscapeLayer.allCases.map(\.rawValue)
+        #expect(names.prefix(15) == [
+            "rain", "thunder", "wind", "ocean", "stream", "fire", "leaves", "birds", "crickets",
+            "windChimes", "bells", "singingBowl", "guitar", "drums", "city",
+        ])
+        #expect(names.dropFirst(15).prefix(17) == [
+            "crossing", "railCrossing", "station", "cicadas", "uguisu", "furin", "shishiOdoshi", "shrine",
+            "koto", "shamisen", "shakuhachi", "taiko", "matsuri", "footsteps", "tokyoStreets", "oldKyoto", "newYork",
+        ])
+    }
+
+    /// The renderer asks for beds by tag, so one without a tag would silently never play.
+    @Test func everyJapaneseBedIsLightOrHeavy() throws {
+        let library = try #require(SampleLibrary.shared)
+        for layer in SoundscapeLayer.Group.japan.layers {
+            #expect(library.entries(for: layer, .bed).allSatisfy { $0.tags.contains("light") || $0.tags.contains("heavy") }, "\(layer)")
+        }
+    }
+
+    @Test func recordedNotesKnowTheirPitch() throws {
+        let library = try #require(SampleLibrary.shared)
+        for layer in [SoundscapeLayer.koto, .shamisen, .shakuhachi, .furin] {
+            #expect(library.entries(for: layer, .shot).allSatisfy { $0.midi != nil }, "\(layer)")
+        }
+    }
+
+    @Test func brightMoodSharesTheScaleOfTheOtherInstruments() {
+        for key in 0..<12 {
+            let bright = SoundscapeRenderer.japaneseScale(mood: 0.5, key: key)
+            for step in bright.steps {
+                let note = Float(60 + bright.root + step)
+                #expect(SoundscapeRenderer.nearestScaleNote(to: note, key: key) == note)
+            }
+        }
+        // C's dark scale is A B C E F: only white keys.
+        let dark = SoundscapeRenderer.japaneseScale(mood: 0.2, key: 0)
+        #expect(dark.steps.map { ($0 + dark.root + 12) % 12 } == [9, 11, 0, 4, 5])
+    }
+
     @Test func pitchIsFoundAndSnappedToTheScale() {
         // A plucked-string-like tone at 220 Hz: fundamental plus decaying harmonics.
         let samples = (0..<44_100).map { i -> Float in
@@ -250,6 +291,140 @@ struct SoundscapeTests {
     }
 }
 
+// MARK: - MCP
+
+struct MixMeterTests {
+    @Test func countsMomentsOnceUntilTheySinkBack() {
+        let reading = MixMeter.reading(.thunder, own: [1, 10, 10, 2, 10, 0.5, 10, 1], others: .init(repeating: 1, count: 8))
+        #expect(reading.clearMoments == 2)
+        #expect(reading.onTop == 5.0 / 8)
+    }
+
+    @Test func bassCountsForLess() {
+        func tone(_ hertz: Float) -> StereoBuffer {
+            var buffer = StereoBuffer(count: 44_100)
+            buffer.left = (0..<44_100).map { sin(2 * .pi * hertz * Float($0) / 44_100) }
+            buffer.right = buffer.left
+            return buffer
+        }
+        #expect(MixMeter.energy(tone(2000))[1] > 300 * MixMeter.energy(tone(50))[1])
+    }
+}
+
+struct MCPCommandTests {
+    private func server(_ sounds: [Sound] = []) throws -> MCPCommand {
+        let store = SoundStore(root: try temporaryDirectory())
+        try store.prepare()
+        try store.save(sounds)
+        var server = MCPCommand(store: store)
+        server.loopDuration = 4
+        server.notifyApp = {}
+        return server
+    }
+
+    private func send(_ server: MCPCommand, _ method: String, _ params: JSONValue = [:]) throws -> JSONValue {
+        let request: JSONValue = ["jsonrpc": "2.0", "id": 7, "method": .string(method), "params": params]
+        let reply = try #require(server.reply(to: request.text()))
+        #expect(!reply.contains("\n"), "one message per line")
+        let value = try JSONDecoder().decode(JSONValue.self, from: Data(reply.utf8))
+        #expect(value["id"] == 7)
+        return value
+    }
+
+    private func call(_ server: MCPCommand, _ tool: String, _ arguments: JSONValue = [:]) throws -> (value: JSONValue, text: String, isError: Bool) {
+        let result = try #require(try send(server, "tools/call", ["name": .string(tool), "arguments": arguments])["result"])
+        let text = try #require(result["content"]?.array?.first?["text"]?.string)
+        return ((try? JSONDecoder().decode(JSONValue.self, from: Data(text.utf8))) ?? .null, text, result["isError"] == true)
+    }
+
+    private var storm: Sound {
+        var scape = Soundscape(key: 2, seed: 4_000_000_000)
+        scape[.thunder] = LayerSettings(isOn: true, volume: 0.55, density: 0.99, tone: 0.25)
+        scape[.fire] = LayerSettings(isOn: true, volume: 0.7)
+        return Sound(id: UUID(), title: "Storm", fileName: "storm.wav", origin: .generated, duration: 90, recipe: scape)
+    }
+
+    @Test func shakesHandsAndListsTools() throws {
+        let server = try server()
+        #expect(try send(server, "initialize", ["protocolVersion": "2025-06-18"])["result"]?["protocolVersion"] == "2025-06-18")
+        #expect(try send(server, "initialize", ["protocolVersion": "1999-01-01"])["result"]?["protocolVersion"] == "2025-11-25")
+        #expect(try send(server, "ping")["result"] == [:])
+        let names = try send(server, "tools/list")["result"]?["tools"]?.array?.compactMap { $0["name"]?.string }
+        #expect(names == ["list_sounds", "get_mix", "list_layers", "measure_mix", "save_mix"])
+        #expect(try call(server, "list_layers").value["layers"]?.array?.count == SoundscapeLayer.allCases.count)
+    }
+
+    @Test func answersBadMessagesAndIgnoresNotifications() throws {
+        let server = try server()
+        #expect(server.reply(to: "") == nil)
+        #expect(server.reply(to: #"{"jsonrpc":"2.0","method":"notifications/initialized"}"#) == nil)
+        #expect(try #require(server.reply(to: "nope")).contains("-32700"))
+        #expect(try #require(server.reply(to: "[]")).contains("-32600"))
+        #expect(try send(server, "resources/list")["error"]?["code"] == .number(-32601))
+        #expect(try send(server, "tools/call", ["name": "format_disk"])["error"]?["code"] == .number(-32602))
+    }
+
+    @Test func savingAChangeAddsASoundAndLeavesTheOriginal() throws {
+        let original = storm
+        let server = try server([original])
+        let mix = try call(server, "get_mix", ["sound": "storm"]).value["mix"]
+        #expect(mix?["layers"]?["thunder"] == ["volume": 55, "density": 99, "tone": 25])
+
+        let saved = try call(server, "save_mix", [
+            "sound": .string(original.id.uuidString), "title": "Louder", "layers": ["thunder": ["volume": 85], "fire": ["on": false]],
+        ])
+        #expect(!saved.isError, "\(saved.text)")
+        let sounds = try server.store.load()
+        #expect(sounds.map(\.title) == ["Louder", "Storm"])
+        #expect(sounds[1].recipe == original.recipe)
+        let recipe = try #require(sounds[0].recipe)
+        #expect(recipe[.thunder] == LayerSettings(isOn: true, volume: 0.85, density: 0.99, tone: 0.25))
+        #expect(recipe.activeLayers == [.thunder])
+        #expect(recipe.key == 2)
+        #expect(recipe.seed == original.recipe?.seed)
+        #expect(Importer.playableDuration(of: server.store.fileURL(for: sounds[0])) == 4)
+    }
+
+    @Test func measuringSavesNothing() throws {
+        let server = try server([storm])
+        let measured = try call(server, "measure_mix", ["sound": "Storm"])
+        #expect(measured.value["layers"]?.array?.compactMap { $0["name"]?.string } == ["thunder", "fire"], "\(measured.text)")
+        #expect(measured.value["mix"]?["seed"] == .number(4_000_000_000))
+        #expect(try server.store.load().count == 1)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: server.store.soundsDirectory.path(percentEncoded: false)).isEmpty)
+    }
+
+    @Test(arguments: [
+        #"{"layers":{"didgeridoo":{}}}"#, #"{"layers":{"rain":{"volume":101}}}"#, #"{"layers":{"rain":{"volume":true}}}"#,
+        #"{"layers":{"rain":{"loudness":5}}}"#, #"{"layers":{"rain":{"on":false}}}"#, #"{"sound":"nothing like it"}"#,
+        #"{"sound":"Storm","preset":"Campfire"}"#, #"{"preset":"Moon"}"#, #"{"preset":"Campfire","seed":-1}"#,
+        #"{"preset":"Campfire","key":"H"}"#, "{}",
+    ])
+    func refusesMixesItCannotMake(_ arguments: String) throws {
+        let server = try server([storm])
+        let result = try call(server, "save_mix", try JSONDecoder().decode(JSONValue.self, from: Data(arguments.utf8)))
+        #expect(result.isError, "\(result.text)")
+        #expect(try server.store.load().count == 1)
+    }
+
+    @Test func saysSoWhenTheRecordingsAreMissing() throws {
+        var server = try server([storm])
+        server.hasRecordings = { false }
+        for tool in ["measure_mix", "save_mix"] {
+            let result = try call(server, tool, ["sound": "Storm"])
+            #expect(result.isError)
+            #expect(result.text.contains("Create a Sound"))
+        }
+        #expect(try server.store.load().count == 1)
+    }
+
+    @Test func leavesTheFirstRunToTheApp() throws {
+        let server = MCPCommand(store: SoundStore(root: try temporaryDirectory()))
+        #expect(try call(server, "save_mix", ["preset": "Campfire"]).isError)
+        #expect(!server.store.hasLibrary)
+    }
+}
+
 // MARK: - Store
 
 struct SoundStoreTests {
@@ -289,6 +464,18 @@ struct SoundStoreTests {
         #expect(!store.hasLibrary)
         try store.save([]) // Removing every sound must not count as a first run again.
         #expect(store.hasLibrary)
+    }
+
+    @Test func simultaneousChangesAreAllKept() async throws {
+        let store = SoundStore(root: try temporaryDirectory())
+        await withTaskGroup(of: Void.self) { group in
+            for n in 0..<40 {
+                group.addTask {
+                    try? store.update { $0.append(Sound(id: UUID(), title: "\(n)", fileName: "\(n).wav", origin: .file, duration: 1)) }
+                }
+            }
+        }
+        #expect(Set(try store.load().map(\.title)) == Set((0..<40).map(String.init)))
     }
 
     @Test func onlyOneProcessCanHoldTheStore() throws {
@@ -557,10 +744,12 @@ struct LoopPlayerTests {
         let player = LoopPlayer()
         player.volume = 0
 
-        try await player.play(url, from: 3)
+        // Early enough that a slow output (Bluetooth) doesn't carry it past the end of the loop,
+        // where the position rightly starts over.
+        try await player.play(url, from: 1)
         // play() returns after its fade-in, a bit over half a second in.
         let started = try #require(player.position)
-        #expect(started >= 3 && started < 4.5)
+        #expect(started >= 1 && started < 2.5)
 
         await player.pause()
         let paused = try #require(player.position)

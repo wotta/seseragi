@@ -44,6 +44,10 @@ public enum SoundscapeRenderer {
         let d = Float(min(max(settings.density, 0), 1))
         let t = Float(min(max(settings.tone, 0), 1))
         let key = ((scape.key % 12) + 12) % 12
+        if layer.group == .japan || layer == .footsteps || layer == .newYork {
+            japan(layer, &canvas, &random, d, t, key: key, library: library.flatMap { $0.has(layer) ? $0 : nil })
+            return canvas.folded(gain: japanTrim(layer))
+        }
         // Real recordings when the library has them; the synthesizer otherwise.
         if let library, library.has(layer) {
             renderSampled(layer, &canvas, &random, d, t, key: key, library: library)
@@ -65,6 +69,8 @@ public enum SoundscapeRenderer {
         case .guitar: guitar(&canvas, &random, d, t, key: key)
         case .drums: drums(&canvas, &random, d, t)
         case .city: city(&canvas, &random, d, t)
+        case .crossing, .railCrossing, .station, .cicadas, .uguisu, .furin, .shishiOdoshi, .shrine, .koto, .shamisen, .shakuhachi, .taiko, .matsuri, .footsteps, .tokyoStreets, .oldKyoto, .newYork:
+            break // Handled above.
         }
         return canvas.folded(gain: trim(layer))
     }
@@ -82,6 +88,7 @@ public enum SoundscapeRenderer {
         case .guitar: 1.6
         case .drums: 0.55
         case .city: 0.85
+        case .crossing, .railCrossing, .station, .cicadas, .uguisu, .furin, .shishiOdoshi, .shrine, .koto, .shamisen, .shakuhachi, .taiko, .matsuri, .footsteps, .tokyoStreets, .oldKyoto, .newYork: japanTrim(layer)
         }
     }
 
@@ -124,14 +131,20 @@ public enum SoundscapeRenderer {
 
     // MARK: Writing
 
+    /// Frames in one pass of a saved loop: the file minus the crossfade `LoopBuffer` folds away.
+    public static func loopPeriod(duration: TimeInterval = loopDuration) -> Int {
+        let total = Int(duration * sampleRate)
+        let fadeFrames = AVAudioFrameCount(LoopBuffer.crossfadeDuration(forLoopOf: Double(total) / sampleRate) * sampleRate)
+        return total - min(Int(fadeFrames), total / 4)
+    }
+
     /// Writes a 16-bit WAV of `duration` seconds that loops perfectly through `LoopBuffer`.
     /// That one crossfades the last second into the first and drops it, so the file carries the
     /// periodic render with its first second split over both ends: sin² + cos² puts it back.
     public static func writeLoop(_ scape: Soundscape, duration: TimeInterval = loopDuration, to url: URL) throws {
         let total = Int(duration * sampleRate)
-        let fadeFrames = AVAudioFrameCount(LoopBuffer.crossfadeDuration(forLoopOf: Double(total) / sampleRate) * sampleRate)
-        let fade = min(Int(fadeFrames), total / 4)
-        let period = total - fade
+        let period = loopPeriod(duration: duration)
+        let fade = total - period
         let loop = render(scape, frames: period)
 
         guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 2),
@@ -397,7 +410,7 @@ struct Wander {
 
 /// Adds `amplitude · e^(-t/decay) · sin(2πft)` to `buffer` with a two-multiply recurrence instead
 /// of a `sin` per sample. Partials above the audible band are skipped, not aliased.
-private func addDecayingSine(to buffer: inout [Float], frequency: Float, amplitude: Float, decay: Float, from start: Int = 0) {
+func addDecayingSine(to buffer: inout [Float], frequency: Float, amplitude: Float, decay: Float, from start: Int = 0) {
     guard frequency > 0, frequency < rate * 0.45, amplitude > 0, decay > 0 else { return }
     let w = 2 * Double.pi * Double(frequency) / Double(rate)
     let r = exp(-1 / (Double(decay) * Double(rate)))
@@ -424,7 +437,7 @@ private func addDecayingSine(to buffer: inout [Float], frequency: Float, amplitu
 }
 
 /// Frequency of a major-pentatonic degree; degrees past 4 climb into the next octave.
-private func pentatonic(key: Int, octave: Int, degree: Int) -> Float {
+func pentatonic(key: Int, octave: Int, degree: Int) -> Float {
     let steps = [0, 2, 4, 7, 9]
     let wrapped = ((degree % 5) + 5) % 5
     let octaveShift = (degree - wrapped) / 5
@@ -433,7 +446,7 @@ private func pentatonic(key: Int, octave: Int, degree: Int) -> Float {
 }
 
 /// Short linear fade at the end of an event buffer, so a truncated tail never clicks.
-private func fadeOutEnd(_ buffer: inout [Float], seconds: Float = 0.05) {
+func fadeOutEnd(_ buffer: inout [Float], seconds: Float = 0.05) {
     let count = min(buffer.count, Int(seconds * rate))
     guard count > 0 else { return }
     let start = buffer.count - count
@@ -912,7 +925,7 @@ extension SoundscapeRenderer {
     }
 
     /// Karplus-Strong: a burst of noise circulating in a tuned, slightly lossy delay line.
-    private static func pluck(frequency: Float, brightness: Float, seconds: Float, _ random: inout SplitMix64) -> [Float] {
+    static func pluck(frequency: Float, brightness: Float, seconds: Float, _ random: inout SplitMix64) -> [Float] {
         let length = Int(seconds * rate)
         var delay = rate / frequency - 0.5
         var whole = Int(delay)

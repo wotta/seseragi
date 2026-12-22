@@ -31,6 +31,8 @@ extension SoundscapeRenderer {
             drumSamples(&c, &random, d, t, library)
         case .city:
             citySamples(&c, &random, d, t, library)
+        case .crossing, .railCrossing, .station, .cicadas, .uguisu, .furin, .shishiOdoshi, .shrine, .koto, .shamisen, .shakuhachi, .taiko, .matsuri, .footsteps, .tokyoStreets, .oldKyoto, .newYork:
+            break // In SoundscapeRenderer+Japan.swift.
         }
     }
 
@@ -45,13 +47,14 @@ extension SoundscapeRenderer {
         case .bells, .singingBowl: 0.55
         case .guitar: 0.3
         case .drums: 0.35
+        case .crossing, .railCrossing, .station, .cicadas, .uguisu, .furin, .shishiOdoshi, .shrine, .koto, .shamisen, .shakuhachi, .taiko, .matsuri, .footsteps, .tokyoStreets, .oldKyoto, .newYork: japanTrim(layer)
         }
     }
 
     // MARK: Textures
 
     /// Light and heavy recordings mixed by `density`, equal power, so the middle isn't quieter.
-    private static func addBlendedBeds(_ c: inout LayerCanvas, _ beds: (light: [SampleLibrary.Entry], heavy: [SampleLibrary.Entry]),
+    static func addBlendedBeds(_ c: inout LayerCanvas, _ beds: (light: [SampleLibrary.Entry], heavy: [SampleLibrary.Entry]),
                                        _ d: Float, speed: Float, _ random: inout SplitMix64, _ library: SampleLibrary) {
         if beds.light.isEmpty || beds.heavy.isEmpty {
             addBed(&c, beds.light + beds.heavy, gain: 0.6 + 0.5 * d, speed: speed, &random, library)
@@ -356,7 +359,7 @@ extension SoundscapeRenderer {
         return output
     }
 
-    private static func fadeEnd(_ samples: inout [Float], seconds: Float = 0.05) {
+    static func fadeEnd(_ samples: inout [Float], seconds: Float = 0.05) {
         let count = min(samples.count, Int(seconds * rate))
         guard count > 0 else { return }
         let start = samples.count - count
@@ -365,7 +368,8 @@ extension SoundscapeRenderer {
         }
     }
 
-    private static func midiNote(of entry: SampleLibrary.Entry, _ samples: [Float], _ library: SampleLibrary) -> Float {
+    static func midiNote(of entry: SampleLibrary.Entry, _ samples: [Float], _ library: SampleLibrary) -> Float {
+        if let midi = entry.midi { return midi }
         let hz = SampleCache.shared.pitch(for: library.url(for: entry)) {
             PitchEstimator.estimate(samples) ?? 261.63
         }

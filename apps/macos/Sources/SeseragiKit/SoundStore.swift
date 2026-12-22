@@ -2,6 +2,9 @@ import Foundation
 
 /// On-disk layout: `library.json`, the cached audio in `Sounds/`, and helper binaries in `Tools/`.
 public struct SoundStore: Sendable {
+    /// Posted (between processes) after `seseragi mcp` adds a sound, so the app reloads the library.
+    public static let didChangeNotification = Notification.Name("app.seseragi.libraryChanged")
+
     public let root: URL
 
     public init(root: URL) {
@@ -70,6 +73,23 @@ public struct SoundStore: Sendable {
     public func save(_ sounds: [Sound]) throws {
         let data = try Self.encoder().encode(sounds)
         try data.write(to: libraryURL, options: .atomic)
+    }
+
+    /// Applies `change` to the latest library on disk and saves the result, under a lock. The app and
+    /// `seseragi mcp` both change the library, and this keeps either from overwriting the other.
+    @discardableResult
+    public func update<Result>(_ change: (inout [Sound]) throws -> Result) throws -> Result {
+        // library.json is replaced on every save, so the lock lives in a file of its own.
+        let lockPath = libraryURL.appendingPathExtension("lock").path(percentEncoded: false)
+        let descriptor = open(lockPath, O_CREAT | O_RDWR, 0o644)
+        guard descriptor >= 0 else { throw CocoaError(.fileWriteNoPermission, userInfo: [NSFilePathErrorKey: lockPath]) }
+        defer { close(descriptor) } // Closing releases the lock.
+        flock(descriptor, LOCK_EX)
+
+        var sounds = try load()
+        let result = try change(&sounds)
+        try save(sounds)
+        return result
     }
 
     public func fileURL(for sound: Sound) -> URL {

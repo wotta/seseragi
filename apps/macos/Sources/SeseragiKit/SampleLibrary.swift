@@ -19,6 +19,8 @@ public struct SampleLibrary: Sendable {
         public let layer: String
         public let kind: Kind
         public let tags: [String]
+        /// The note it plays, as a MIDI number, when that was measured beforehand.
+        public var midi: Float?
     }
 
     private struct Manifest: Codable {
@@ -60,6 +62,11 @@ public struct SampleLibrary: Sendable {
         }
         if let store = try? SoundStore.standard() {
             candidates.append(SoundPack.directory(in: store))
+        }
+        // Started through the ~/.local/bin/seseragi symlink, Bundle.main isn't the app.
+        if let executable = Bundle.main.executableURL?.resolvingSymlinksInPath() {
+            let contents = executable.deletingLastPathComponent().deletingLastPathComponent()
+            candidates.append(contents.appending(path: "Resources/Sounds", directoryHint: .isDirectory))
         }
         // Sources/SeseragiKit/SampleLibrary.swift → the repository root, five folders up.
         var root = URL(filePath: #filePath)
